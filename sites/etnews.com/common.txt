@@ -1,4 +1,3 @@
 ||www.etnews.com/tools/refresh_script.html^$subdocument,domain=www.etnews.com
 www.etnews.com##.ad_728x90
 www.etnews.com##.ad_300x600
-
