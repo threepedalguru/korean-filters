@@ -1,0 +1,3 @@
+www.kookje.co.kr###section_aside a[href*="busan.go.kr"]:has(img)
+www.kookje.co.kr###hs_bnr
+www.kookje.co.kr###main_site dd:has(img[src*="/design/bn_"])

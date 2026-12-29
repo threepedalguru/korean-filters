@@ -1,0 +1,5 @@
+biz.heraldcorp.com##aside > article.hbanner
+||uac.heraldcorp.com/js/sas.js^$script,domain=biz.heraldcorp.com
+||uac.heraldcorp.com/uac/v1/col^$domain=biz.heraldcorp.com
+||hlogger.heraldcorp.com/hlogger/logger.js^$script,domain=biz.heraldcorp.com
+||hlogger.heraldcorp.com/hlogger/logger.hrd^$domain=biz.heraldcorp.com

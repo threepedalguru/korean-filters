@@ -1,0 +1,3 @@
+||image.ajunews.com/content/ads/$image,domain=www.ajunews.com
+www.ajunews.com##.bn_ad_01
+www.ajunews.com##.bn_ad_02

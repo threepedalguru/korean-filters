@@ -1,0 +1,14 @@
+{
+  "page": "https://www.jjan.kr/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js", "type": "script" }],
+  "hide": [".ad_banner > a:not([href*='v.daum.net']):not([href*='www.lpk.kr']) > img", "#mainFooterAd"],
+  "visible": [".jb-nav", ".ad_banner > a[href*='v.daum.net'] > img"]
+}

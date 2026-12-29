@@ -1,0 +1,5 @@
+||send.mci1.co.kr/delivery/$script,domain=www.edaily.co.kr
+www.edaily.co.kr##[id^="div-gpt-ad-"]
+www.edaily.co.kr##.out_right_ad
+www.edaily.co.kr##.ad_600_100
+www.edaily.co.kr##.boxbanner_250x250

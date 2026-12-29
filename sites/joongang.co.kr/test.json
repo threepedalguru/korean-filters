@@ -1,0 +1,28 @@
+{
+  "page": "https://www.joongang.co.kr/",
+  "block": [
+    { "url": "https://js.admaru.com/admaru.js", "type": "script" },
+    { "url": "https://assets.joongang.co.kr/images/banner/footer/samsung_logo.jpg", "type": "image" },
+    { "url": "https://ad.imp.joins.com/html/joongang_p/main/main@main_right_120x600", "type": "subdocument" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://connect.facebook.net/en_US/fbevents.js", "type": "script" },
+    { "url": "https://bc.ds.kakao.com/bc", "type": "xmlhttprequest" },
+    { "url": "https://t1.kakaocdn.net/kas/static/kp.js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://cast.imp.joins.com/trac", "type": "xmlhttprequest" },
+    { "url": "https://cast.imp.joins.com/persona.js", "type": "script" },
+    { "url": "https://lake.joongang.co.kr/jalake.min.js", "type": "script" },
+    { "url": "https://lake.joongang.co.kr/lake.png", "type": "image" }
+  ],
+  "allow": [
+    { "url": "https://assets.joongang.co.kr/jsn/corejs-minified.js", "type": "script" },
+    { "url": "https://assets.joongang.co.kr/images/banner/fortune/bn_img_default.png", "type": "image" },
+    { "url": "https://connect.facebook.net/ko_KR/sdk.js", "type": "script" },
+    { "url": "https://api.joongang.co.kr/api_open/plus.popular.content", "type": "xmlhttprequest" }
+  ],
+  "hide": [".ad_wrap", ".innolab_wrap", "footer .promotion"],
+  "visible": ["#header h1.logo", ".mainnews_wrap .house_banner.sm_hidden"]
+}

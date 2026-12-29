@@ -1,0 +1,2 @@
+||cdn.idomin.com/bannerpop/uploads/js_multi/8.js^$script,domain=www.idomin.com
+www.idomin.com##.rolling-bn.banner-multi-box

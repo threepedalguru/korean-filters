@@ -1,0 +1,18 @@
+{
+  "page": "https://www.nocutnews.co.kr/",
+  "block": [
+    { "url": "https://white.contentsfeed.com/RealMedia/ads/adstream_sx.ads/www.nocutnews.co.kr/main@Right2", "type": "subdocument" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://www.google-analytics.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://clogger.nocutnews.co.kr/api/log/save", "type": "other" },
+    { "url": "https://clogger.nocutnews.co.kr/js/clogger-2.0.0.js", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://img.nocutnews.co.kr/nocut/v3/common/head_logo171201.gif", "type": "image" },
+    { "url": "https://www.nocutnews.co.kr/common/js/loginframe.js", "type": "script" }
+  ],
+  "hide": [".ad_top1", ".r_ad1"],
+  "visible": [".logo_h"]
+}

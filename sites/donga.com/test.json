@@ -1,0 +1,19 @@
+{
+  "page": "https://www.donga.com/",
+  "block": [
+    { "url": "https://yellow.contentsfeed.com/RealMedia/ads/adstream_jx.ads/www.donga.com/main@Top2", "type": "script" },
+    { "url": "https://image.donga.com/adma/donga/banner.jpg", "type": "image" },
+    { "url": "https://d1cykymlllue3h.cloudfront.net/js/donga_hp_admaru.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://dimg.donga.com/acecounter/acecounter_V70.20130719.js", "type": "script" },
+    { "url": "https://gather.donga.com/", "type": "image" }
+  ],
+  "allow": [
+    { "url": "https://image.donga.com/donga/js.v.5.0/swiper-bundle.min.js", "type": "script" },
+    { "url": "https://dimg.donga.com/carriage/NEWS/images/home_left_banner2/series.jpg", "type": "image" }
+  ],
+  "hide": [".right_banner_rolling .swiper-slide:has(a[href$='/se/sssf'])", ".main_small_ad01.adbg", ".main_aside_ad01.adbg", ".mainad_box"],
+  "visible": [".aside_opinion_sec .main_rollig_banner01", ".right_banner_rolling"]
+}

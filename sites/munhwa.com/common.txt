@@ -1,0 +1,7 @@
+www.munhwa.com##.top-banner:has(.horizon-ad)
+www.munhwa.com##.main-page .horizon-ad:not(.banner-slide)
+www.munhwa.com##.main-page .vertical-ad
+www.munhwa.com##.main-page .bottom-banner-area
+www.munhwa.com##.main-page .bottom-promotion-area
+||uac.munhwa.com//js/sas.js^$script,domain=www.munhwa.com
+||uac.munhwa.com//uac/v1/col^$domain=www.munhwa.com

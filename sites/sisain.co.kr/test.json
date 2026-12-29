@@ -1,0 +1,17 @@
+{
+  "page": "https://www.sisain.co.kr/",
+  "block": [
+    { "url": "https://cdn.sisain.co.kr/bannerpop/uploads/js_activity/7.js", "type": "script" },
+    { "url": "https://cdn.sisain.co.kr/bannerpop/uploads/js_activity/8.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://static.ads-twitter.com/uwt.js", "type": "script" },
+    { "url": "https://analytics.twitter.com/i/adsct", "type": "image" }
+  ],
+  "allow": [{ "url": "https://cdn.sisain.co.kr/bannerpop/uploads/js_activity/1.js", "type": "script" }],
+  "hide": ["ins.adsbygoogle", "script[src*=\"/bannerpop/uploads/js_activity/7.js\"] + .banner_event_box", "script[src*=\"/bannerpop/uploads/js_activity/8.js\"] + .banner_event_box"],
+  "visible": ["a.user-logo", "script[src*=\"/bannerpop/uploads/js_activity/1.js\"] + .banner_event_box"]
+}

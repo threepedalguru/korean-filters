@@ -1,0 +1,14 @@
+{
+  "page": "https://www.sportsseoul.com/",
+  "hide": ["#ad_6"],
+  "visible": ["h1.logo", "main#container"],
+  "block": [
+    { "url": "https://ads.sportsseoul.com/RealMedia/ads/adstream_jx.ads/www.sportsseoul.com/main@x10", "type": "script" },
+    { "url": "https://ad.ad4989.co.kr/cgi-bin/PelicanC.dll", "type": "subdocument" },
+    { "url": "https://cdn.nhnace.com/libs/aceat.js", "type": "script" },
+    { "url": "https://www.google-analytics.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://static.sportsseoul.com/js/lib/jquery@1.11.1.min.js", "type": "script" }
+  ]
+}

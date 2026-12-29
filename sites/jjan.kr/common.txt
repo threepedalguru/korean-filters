@@ -1,0 +1,2 @@
+www.jjan.kr##.ad_banner > a:not([href*='v.daum.net']):not([href*='www.lpk.kr']) > img
+www.jjan.kr###mainFooterAd

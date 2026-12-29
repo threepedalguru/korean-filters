@@ -1,0 +1,7 @@
+||d1ap9gbbf77h85.cloudfront.net/js/busan_article_pc_admaru.js^$script,domain=www.busan.com
+www.busan.com##.header_mid .header_left a[href*="bnkfg.com"]
+www.busan.com##.outer_wing a[href*="c1blue.co.kr"]
+www.busan.com###bbTrack
+www.busan.com###houseBillboard a[href*="busan.go.kr"]
+www.busan.com##[id^="div-gpt-ad-"]
+www.busan.com##ins.adsbygoogle

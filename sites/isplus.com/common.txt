@@ -1,0 +1,7 @@
+||isp.edailystatic.com/data/isp/upload/save/banner/*.300x250.$image,domain=isplus.com
+isplus.com##.m_in_ad
+isplus.com##.center_banner
+isplus.com##.banner.item
+isplus.com##.multiple_slider img[alt^='LG']
+isplus.com##[id^='div-gpt-ad-']
+isplus.com##ins.adsbygoogle

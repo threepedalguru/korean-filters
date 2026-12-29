@@ -1,0 +1,18 @@
+{
+  "page": "https://www.segye.com/",
+  "block": [
+    { "url": "https://white.contentsfeed.com/RealMedia/ads/adstream_jx.ads/segye.com/main4@TopLeft", "type": "script" },
+    { "url": "https://img.segye.com/static/2019_segye/resources/images/AD/ad/banner.jpg", "type": "image" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://www.segye.com/static/2026_segye/resources/js/restat/tracker.js", "type": "script" },
+    { "url": "https://collect.segye.com/collect", "type": "other" }
+  ],
+  "allow": [
+    { "url": "https://www.segye.com/today-keywords/keywords.js", "type": "script" },
+    { "url": "https://img.segye.com/static/2019_segye/resources/images/logo.png", "type": "image" }
+  ],
+  "hide": [".wing.ad-ph", ".banner-slot-2"],
+  "visible": ["#siteHeader h1.logo", "#bannerSlotLink"]
+}

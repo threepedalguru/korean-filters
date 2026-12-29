@@ -1,0 +1,13 @@
+{
+  "page": "https://www.mk.co.kr/",
+  "block": [
+    { "url": "https://static.mk.co.kr/2026/js/dist/common/gam.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://static.mk.co.kr/2026/js/dist/common/utils.js", "type": "script" }],
+  "hide": [".ad-slot"],
+  "visible": ["header#header"]
+}

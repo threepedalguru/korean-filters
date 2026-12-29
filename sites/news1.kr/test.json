@@ -1,0 +1,20 @@
+{
+  "page": "https://www.news1.kr/",
+  "block": [
+    { "url": "https://rest.news1.kr/v6/ads/banner/main/pc/9", "type": "xmlhttprequest" },
+    { "url": "https://www.news1.kr/ads/desktop/desktop-main-wing-banner-left.html", "type": "subdocument" },
+    { "url": "https://image.news1.kr/system/ads_t/banner.gif", "type": "image" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://www.news1.kr/ads/snsBanner.json", "type": "xmlhttprequest" },
+    { "url": "https://image.news1.kr/system/resource/news1_www/banners/pc/naver.jpg", "type": "image" },
+    { "url": "https://rest.news1.kr/v6/category/article/ticker-latest", "type": "xmlhttprequest" }
+  ],
+  "hide": ["iframe.ad-iframe[src*=\"/ads/desktop/desktop-main-wing-banner-\"]", ".col-lg-3-none .justify-content-end.mb-1:has(.n1-slider-prev)"],
+  "visible": ["header.main-header"]
+}

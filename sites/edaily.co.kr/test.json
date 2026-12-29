@@ -1,0 +1,17 @@
+{
+  "page": "https://www.edaily.co.kr/",
+  "block": [
+    { "url": "https://send.mci1.co.kr/delivery/js/", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://analytics.edaily.co.kr/matomo.js", "type": "script" },
+    { "url": "https://analytics.edaily.co.kr/matomo.php", "type": "other" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://www.edaily.co.kr/Resource/JS/function-1.3.min.js", "type": "script" },
+    { "url": "https://www.edaily.co.kr/Home/Poll", "type": "xmlhttprequest" }
+  ],
+  "hide": [".ad_600_100:has([id^=\"div-gpt-ad-\"])", ".boxbanner_250x250:has([id^=\"div-gpt-ad-\"])"],
+  "visible": ["h1.title_h1"]
+}

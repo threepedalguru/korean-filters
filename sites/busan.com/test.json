@@ -1,0 +1,14 @@
+{
+  "page": "https://www.busan.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://fs.bizspring.net/insight/Insight_Tracking_ScriptV1.js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://d1ap9gbbf77h85.cloudfront.net/js/busan_article_pc_admaru.js", "type": "script" }
+  ],
+  "allow": [{ "url": "https://www.busan.com/nas/wcms/public/pc/js/jquery-1.12.4.js", "type": "script" }],
+  "hide": [".header_mid .header_left a[href*=\"bnkfg.com\"]", ".outer_wing a[href*=\"c1blue.co.kr\"]", "#bbTrack"],
+  "visible": ["h1.logo"]
+}

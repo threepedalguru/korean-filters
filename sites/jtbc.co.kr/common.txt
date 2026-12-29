@@ -1,0 +1,7 @@
+||cast-imp.jtbc.co.kr/persona.js^$script,domain=news.jtbc.co.kr
+||news-api.jtbc.co.kr/v1/get/template/news-home/banner^$xhr,domain=news.jtbc.co.kr
+news.jtbc.co.kr##.print-hide:has(> [id$="_AD"])
+news.jtbc.co.kr##.MuiBox-root:has(> .swiper .swiper-slide > div > a + a > img[src*="/news/cms/etc/"])
+||nstatic.jtbc.co.kr/news-front/js/news-analysis.js^$script,domain=news.jtbc.co.kr
+||tk.jtbc.co.kr^$image,domain=news.jtbc.co.kr
+||cast-imp.jtbc.co.kr/trac^$xhr,domain=news.jtbc.co.kr

@@ -1,0 +1,8 @@
+||white.contentsfeed.com/RealMedia/ads/$subdocument,domain=www.nocutnews.co.kr
+www.nocutnews.co.kr##.ad_top1
+www.nocutnews.co.kr##.r_ad1
+www.nocutnews.co.kr##.head_adl
+www.nocutnews.co.kr##.head_adr
+www.nocutnews.co.kr##iframe[src*="//white.contentsfeed.com/RealMedia/ads/"]
+||clogger.nocutnews.co.kr/js/clogger-$script,domain=www.nocutnews.co.kr
+||clogger.nocutnews.co.kr/api/log/save^$domain=www.nocutnews.co.kr

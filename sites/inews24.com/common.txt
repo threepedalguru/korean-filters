@@ -1,0 +1,6 @@
+||iframe.inews24.com/adm/$subdocument,domain=www.inews24.com
+www.inews24.com##container.ad-head
+www.inews24.com##.inews-www-ad
+www.inews24.com##main > div.ad
+www.inews24.com##iframe[src*='iframe.inews24.com/adm/']
+www.inews24.com##[id^='div-gpt-ad-']

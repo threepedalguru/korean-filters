@@ -1,0 +1,4 @@
+||compass.adop.cc/assets/js/adop/adopJ.js^$script,domain=www.daejonilbo.com
+www.daejonilbo.com##.custom-roll-wrap .banner_box:has(a:is([href*="ccon.kr"], [href*="osongbaio.or.kr"], [href*="enter.kku.ac.kr"], [href*="chungnam.go.kr"], [href*="xn--539an7vgta625d.com"], [href*="ctp.or.kr"], [href*="ipsi.bu.ac.kr"], [href*="cnbre.go.kr"], [href*="joongbu.ac.kr"], [href*="newstore.or.kr"], [href*="lpk.kr"], [href*="schmc.ac.kr"], [href*="chsu.ac.kr"], [href*="ut.ac.kr"]))
+www.daejonilbo.com##[id^="div-gpt-ad-"]
+www.daejonilbo.com##ins.adsbygoogle

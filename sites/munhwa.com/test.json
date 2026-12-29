@@ -1,0 +1,14 @@
+{
+  "page": "https://www.munhwa.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://uac.munhwa.com//js/sas.js", "type": "script" },
+    { "url": "https://uac.munhwa.com//uac/v1/col", "type": "other" }
+  ],
+  "allow": [{ "url": "https://dps.munhwa.com/msp_api/poll.info", "type": "xmlhttprequest" }],
+  "hide": [".top-banner .horizon-ad", ".right-area .vertical-ad", ".bottom-banner-area", ".bottom-promotion-area"],
+  "visible": ["#header", "#svcad_1.banner-slide"]
+}

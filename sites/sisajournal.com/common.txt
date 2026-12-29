@@ -1,0 +1,4 @@
+||cdn.sisajournal.com/bannerpop/uploads/js_activity/7.js^$script,domain=www.sisajournal.com
+||cdn.sisajournal.com/bannerpop/uploads/js_activity/8.js^$script,domain=www.sisajournal.com
+www.sisajournal.com##script[src*="/bannerpop/uploads/js_activity/7.js"] + .banner_event_box
+www.sisajournal.com##script[src*="/bannerpop/uploads/js_activity/8.js"] + .banner_event_box

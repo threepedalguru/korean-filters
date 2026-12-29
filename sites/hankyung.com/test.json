@@ -1,0 +1,15 @@
+{
+  "page": "https://www.hankyung.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://hkstatic.hankyung.com/resource/www/common/js/gtm/tracking.js", "type": "script" },
+    { "url": "https://hkstatic.hankyung.com/resource/www/common/js/gtm/mainTracking.js", "type": "script" }
+  ],
+  "allow": [{ "url": "https://www.hankyung.com/action/mainVideo", "type": "xmlhttprequest" }],
+  "hide": [".ad-top", ".ad-area"],
+  "visible": ["h1.main-logo"]
+}

@@ -1,0 +1,11 @@
+||js.admaru.com/admaru.js^$script,domain=www.joongang.co.kr
+||assets.joongang.co.kr/images/banner/footer/$image,domain=www.joongang.co.kr
+||ad.imp.joins.com/html/joongang_p/main/$subdocument,domain=www.joongang.co.kr
+www.joongang.co.kr##.ad_wrap
+www.joongang.co.kr##.innolab_wrap
+www.joongang.co.kr##footer .promotion
+||t1.kakaocdn.net/kas/static/kp.js^$script,domain=www.joongang.co.kr
+||cast.imp.joins.com/trac^$xhr,domain=www.joongang.co.kr
+||cast.imp.joins.com/persona.js^$script,domain=www.joongang.co.kr
+||lake.joongang.co.kr/jalake.min.js^$script,domain=www.joongang.co.kr
+||lake.joongang.co.kr/lake.png^$image,domain=www.joongang.co.kr

@@ -1,0 +1,27 @@
+[
+  {
+    "page": "https://biz.chosun.com/",
+    "block": [
+      { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+      { "url": "https://static.chartbeat.com/js/chartbeat.js", "type": "script" },
+      { "url": "https://www.googletagservices.com/tag/js/gpt.js", "type": "script" },
+      { "url": "https://www.google-analytics.com/g/collect", "type": "xmlhttprequest" }
+    ],
+    "allow": [{ "url": "https://biz.chosun.com/pf/api/v3/content/fetch/story-feed", "type": "xmlhttprequest" }],
+    "hide": [".arcad-wrapper"],
+    "visible": ["a.navigator-chosun-logo"]
+  },
+  {
+    "page": "https://www.chosun.com/",
+    "block": [
+      { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+      { "url": "https://static.chartbeat.com/js/chartbeat.js", "type": "script" },
+      { "url": "https://www.googletagservices.com/tag/js/gpt.js", "type": "script" },
+      { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+      { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+    ],
+    "allow": [{ "url": "https://www.chosun.com/pf/api/v3/content/fetch/story-card-by-id", "type": "xmlhttprequest" }],
+    "hide": [".arcad-wrapper.size_300x250_only", ".arcad-wrapper.size_970x250"],
+    "visible": [".layout--header"]
+  }
+]

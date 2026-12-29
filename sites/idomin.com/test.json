@@ -1,0 +1,14 @@
+{
+  "page": "https://www.idomin.com/",
+  "block": [
+    { "url": "https://cdn.idomin.com/bannerpop/uploads/js_multi/8.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://cdn.idomin.com/bannerpop/uploads/js/193563.js", "type": "script" }],
+  "hide": [".rolling-bn.banner-multi-box"],
+  "visible": ["h1.gl-logo", "#floating_banner_right .banner_box"]
+}

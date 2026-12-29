@@ -1,0 +1,5 @@
+||wimg.naeil.com/svc/banner/$image,domain=www.naeil.com
+www.naeil.com##.top-main-wrap > .horizon-ad
+www.naeil.com##.people-wrap .vertical-ad
+||uac.naeil.com/js/sas.js^$script,domain=www.naeil.com
+||uac.naeil.com/uac/v1/col^$domain=www.naeil.com

@@ -1,0 +1,7 @@
+||cdn.sisain.co.kr/bannerpop/uploads/js_activity/7.js^$script,domain=www.sisain.co.kr
+||cdn.sisain.co.kr/bannerpop/uploads/js_activity/8.js^$script,domain=www.sisain.co.kr
+www.sisain.co.kr##ins.adsbygoogle
+www.sisain.co.kr##script[src*="/bannerpop/uploads/js_activity/7.js"] + .banner_event_box
+www.sisain.co.kr##script[src*="/bannerpop/uploads/js_activity/8.js"] + .banner_event_box
+||static.ads-twitter.com/uwt.js^$script,domain=www.sisain.co.kr
+||analytics.twitter.com/i/adsct^$image,domain=www.sisain.co.kr

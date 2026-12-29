@@ -1,0 +1,4 @@
+www.dt.co.kr###header .top-banner .horizon-ad
+www.dt.co.kr##.right-area > .horizon-ad
+||uac.dt.co.kr//js/sas.js^$script,domain=www.dt.co.kr
+||uac.dt.co.kr//uac/v1/col^$domain=www.dt.co.kr

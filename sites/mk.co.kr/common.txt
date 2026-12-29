@@ -1,0 +1,2 @@
+||static.mk.co.kr/*/js/dist/common/gam.js^$script,domain=www.mk.co.kr
+www.mk.co.kr##.ad-slot

@@ -1,0 +1,16 @@
+{
+  "page": "https://www.inews24.com/",
+  "block": [
+    { "url": "https://iframe.inews24.com/adm/4360/", "type": "subdocument" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://www.inews24.com/", "type": "subdocument" },
+    { "url": "https://www.inews24.com/api/realtime/index.json", "type": "xmlhttprequest" }
+  ],
+  "hide": ["container.ad-head", ".inews-www-ad", "main > div.ad", "iframe[src*='iframe.inews24.com/adm/']"],
+  "visible": ["nav.inews-www.first .logo-inews24", "h1.inews-top-middle-top"]
+}

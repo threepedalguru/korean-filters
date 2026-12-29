@@ -1,0 +1,6 @@
+||media.yonhapnewstv.co.kr/ad/$image,domain=www.yonhapnewstv.co.kr
+||media.yonhapnewstv.co.kr/banner/$image,domain=www.yonhapnewstv.co.kr
+www.yonhapnewstv.co.kr##.main-banner-ad
+www.yonhapnewstv.co.kr##.culturesports .aside-banner
+www.yonhapnewstv.co.kr##.main-banner-03
+www.yonhapnewstv.co.kr##.main-banner-04

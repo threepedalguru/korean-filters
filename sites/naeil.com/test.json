@@ -1,0 +1,14 @@
+{
+  "page": "https://www.naeil.com/",
+  "block": [
+    { "url": "https://wimg.naeil.com/svc/banner/banner.jpg", "type": "image" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://connect.facebook.net/en_US/fbevents.js", "type": "script" },
+    { "url": "https://www.google-analytics.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://uac.naeil.com/js/sas.js", "type": "script" },
+    { "url": "https://uac.naeil.com/uac/v1/col", "type": "other" }
+  ],
+  "allow": [{ "url": "https://wimg.naeil.com/svc/news/photo.jpg", "type": "image" }],
+  "hide": [".top-main-wrap > .horizon-ad", ".people-wrap .vertical-ad"],
+  "visible": [".opinion-box > header", ".ad-top-main a"]
+}

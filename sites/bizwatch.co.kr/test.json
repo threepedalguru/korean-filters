@@ -1,0 +1,22 @@
+{
+  "page": "https://news.bizwatch.co.kr/",
+  "block": [
+    { "url": "https://cdn.bizwatch.co.kr/ads/banner.jpg", "type": "image" },
+    { "url": "https://ad.ad4989.co.kr/cgi-bin/PelicanC.dll", "type": "script" },
+    { "url": "https://ad.ad4989.co.kr/cgi-bin/PelicanC.dll", "type": "subdocument" },
+    { "url": "https://js.ad4989.co.kr/common/js/tend.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://connect.facebook.net/en_US/fbevents.js", "type": "script" },
+    { "url": "https://bc.ds.kakao.com/bc", "type": "xmlhttprequest" },
+    { "url": "https://t1.daumcdn.net/adfit/static/kp.js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://news.bizwatch.co.kr/images/logo_top_2023.png", "type": "image" },
+    { "url": "https://news.bizwatch.co.kr/js/common_page.js", "type": "script" }
+  ],
+  "hide": [".ad_bizwatch_title"],
+  "visible": ["header span.logo"]
+}

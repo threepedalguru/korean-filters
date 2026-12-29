@@ -1,0 +1,18 @@
+{
+  "page": "https://www.jejusori.net/",
+  "block": [
+    { "url": "https://cdn.jejusori.net/bannerpop/uploads/js_multi/7.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://jejusoritv.mycafe24.com/api/player_hit.php", "type": "other" }
+  ],
+  "allow": [
+    { "url": "https://cdn.jejusori.net/bannerpop/uploads/js/6311.js", "type": "script" },
+    { "url": "https://jejusoritv.mycafe24.com/api/player_data.php", "type": "xmlhttprequest" }
+  ],
+  "hide": ["#floating_banner_left", "#floating_banner_right", ".rolling-bn.banner-multi-box", "#ndBottomFloatBar"],
+  "visible": ["h1.gl-logo", ".banner_box a[href*='interactive.jejusori.net']"]
+}

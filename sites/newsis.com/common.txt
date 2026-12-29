@@ -1,0 +1,5 @@
+||image.newsis.com/h_www/advertise/$image,domain=www.newsis.com
+||img1.newsis.com/h_www/advertise/$image,domain=www.newsis.com
+www.newsis.com##.adBox4
+www.newsis.com##.adBox
+www.newsis.com##.joinCompany:has(img[src*="/h_www/advertise/"])

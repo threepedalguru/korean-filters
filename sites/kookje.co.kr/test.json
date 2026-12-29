@@ -1,0 +1,12 @@
+{
+  "page": "https://www.kookje.co.kr/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://www.google-analytics.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://www.kookje.co.kr/jquery/jquery-2.2.3.min.js", "type": "script" }],
+  "hide": ["#section_aside a[href*=\"busan.go.kr\"]:has(img)", "#hs_bnr"],
+  "visible": ["h1#logo"]
+}

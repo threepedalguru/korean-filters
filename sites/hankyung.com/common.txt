@@ -1,0 +1,4 @@
+www.hankyung.com##.ad-top
+www.hankyung.com##.ad-area
+||hkstatic.hankyung.com/resource/www/common/js/gtm/tracking.js^$script,domain=www.hankyung.com
+||hkstatic.hankyung.com/resource/www/common/js/gtm/mainTracking.js^$script,domain=www.hankyung.com

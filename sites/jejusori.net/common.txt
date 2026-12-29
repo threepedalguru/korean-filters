@@ -1,0 +1,10 @@
+||cdn.jejusori.net/bannerpop/uploads/js_multi/7.js^$script,domain=www.jejusori.net
+www.jejusori.net###floating_banner_left
+www.jejusori.net###floating_banner_right
+www.jejusori.net##.rolling-bn.banner-multi-box
+www.jejusori.net###ndBottomFloatBar
+www.jejusori.net##.index-sticky .banner_box a[href*='jeju.chest.or.kr']
+www.jejusori.net##.index-sticky .banner_box a[href*='youtube.com']
+www.jejusori.net##.index-sticky .banner_box a[href*='/event/event']
+www.jejusori.net##.index-sticky .banner_box img[alt*='리프레임']
+||jejusoritv.mycafe24.com/api/player_hit.php^$domain=www.jejusori.net

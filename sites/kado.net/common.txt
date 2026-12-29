@@ -1,0 +1,8 @@
+||cdn.kado.net/bannerpop/uploads/js_multi/1.js^$script,domain=www.kado.net
+www.kado.net##.grid-1 > .banner_box
+www.kado.net##.grid-3 > .banner_box
+www.kado.net##.grid-4 > .banner_box
+www.kado.net##.grid-5 > .banner_box
+www.kado.net##.rolling-bn.banner-multi-box
+www.kado.net##.banner_box a[href*='www.kopo.ac.kr/']
+www.kado.net##.banner_box a[href*='kyowonlife.co.kr/']

@@ -1,0 +1,3 @@
+||www.yeongnam.com/web/comm/_counter_check.php^$subdocument,domain=www.yeongnam.com
+www.yeongnam.com##.main-aside-ad li:has(#ad_1109, #ad_332)
+www.yeongnam.com##.banner-box li.banner:has(img[id^="ad_"]):not(:has(a[href*="yeongnam.com"]))

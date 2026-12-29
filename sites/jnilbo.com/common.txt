@@ -1,0 +1,2 @@
+||cdn.jnilbo.com/bannerpop/uploads/js_multi/2.js^$script,domain=www.jnilbo.com
+www.jnilbo.com###rollBanner-2

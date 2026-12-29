@@ -1,0 +1,14 @@
+{
+  "page": "https://www.kmib.co.kr/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://fs.bizspring.net/insight/Insight_Tracking_ScriptV1.js", "type": "script" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://3f3bm4nnaefgwrtq8izg16625.edge.naverncp.com/data1/KR/resources/pc/common/js/statistics.js", "type": "script" },
+    { "url": "https://statapi.kmib.co.kr/scriptStat/statistics", "type": "other" }
+  ],
+  "allow": [{ "url": "https://www.kmib.co.kr/comment/rest/initService", "type": "xmlhttprequest" }],
+  "hide": ["#header .banner_count[id^='ad_wrap_group']", ".ad_wrap > .banner_count[id^='ad_wrap_group']"],
+  "visible": ["#header h1.logo", "#MORE_SERIES_BANNER_banner_list"]
+}

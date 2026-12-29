@@ -1,0 +1,17 @@
+{
+  "page": "https://www.incheonilbo.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://cdn.incheonilbo.com/bannerpop/up_kfaiw/js_multi/15.js", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://cdn.incheonilbo.com/script/jquery.min.js", "type": "script" },
+    { "url": "https://cdn.incheonilbo.com/bannerpop/up_kfaiw/js_multi/20.js", "type": "script" }
+  ],
+  "hide": ["#user-nav .vote_banner_box:has(a[href*=\"sarangeuro.co.kr\"])", "#rollBanner-15"],
+  "visible": [".user-logo h1"]
+}

@@ -1,0 +1,16 @@
+{
+  "page": "https://www.inews365.com/",
+  "block": [
+    { "url": "https://www.inews365.com/data/banner/banner_1797379251.gif", "type": "image" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://www.inews365.com/weblog/gtracker.js", "type": "script" },
+    { "url": "https://www.inews365.com/weblog/gtracker.php", "type": "image" }
+  ],
+  "allow": [{ "url": "https://www.inews365.com/data/skin/content/1/ext_506/images/tag_banner_04.jpg", "type": "image" }],
+  "hide": [".aside_box .com_ban"],
+  "visible": [".head_top h1"]
+}

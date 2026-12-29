@@ -1,0 +1,4 @@
+www.kyeonggi.com###ad_wrap_group60, #ad_wrap_group61, #ad_wrap_group62, #ad_wrap_group63
+www.kyeonggi.com###ad_wrap_group17, #ad_wrap_group3
+www.kyeonggi.com###ad_wrap_group1 .cycle-slide:has(a[href*="incheonutd.com"], a[href*="gttc.gtp.or.kr"])
+www.kyeonggi.com##[id^="div-gpt-ad-"]

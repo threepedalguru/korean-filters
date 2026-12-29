@@ -1,0 +1,17 @@
+{
+  "page": "https://biz.heraldcorp.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://uac.heraldcorp.com/js/sas.js", "type": "script" },
+    { "url": "https://uac.heraldcorp.com/uac/v1/col", "type": "other" },
+    { "url": "https://hlogger.heraldcorp.com/hlogger/logger.js", "type": "script" },
+    { "url": "https://hlogger.heraldcorp.com/hlogger/logger.hrd", "type": "other" }
+  ],
+  "allow": [{ "url": "https://static.heraldcorp.com/wbazic/members/js/sso/core.js", "type": "script" }],
+  "hide": ["aside > article.hbanner"],
+  "visible": ["main.site_main.div_layout"]
+}

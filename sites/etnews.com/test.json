@@ -1,0 +1,16 @@
+{
+  "page": "https://www.etnews.com/",
+  "block": [
+    { "url": "https://yellow.contentsfeed.com/RealMedia/ads/adstream_jx.ads", "type": "script" },
+    { "url": "https://www.etnews.com/tools/refresh_script.html", "type": "subdocument" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://www.etnews.com/static/js/common.js", "type": "script" },
+    { "url": "https://www.etnews.com/", "type": "subdocument" }
+  ],
+  "hide": [".ad_728x90", ".ad_300x600"],
+  "visible": ["h1.logo"]
+}

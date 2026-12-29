@@ -1,0 +1,25 @@
+{
+  "page": "https://www.khan.co.kr/",
+  "block": [
+    { "url": "https://adv.khan.co.kr/RealMedia/ads/adstream_jx.ads/www.khan.co.kr/mainpage@Top1", "type": "script" },
+    { "url": "https://advimg.khan.co.kr/RealMedia/ads/Creatives/khan/banner.jpg", "type": "image" },
+    { "url": "https://img.khan.co.kr/ads/admanager/banner.webp", "type": "image" },
+    { "url": "https://adv.khan.co.kr/RealMedia/ads/adstream_sx.ads/www.khan.co.kr/mainpage@x01", "type": "subdocument" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://cdn.nhnace.com/libs/aceat.js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://uac.khan.co.kr/js/sas.js", "type": "script" },
+    { "url": "https://uac.khan.co.kr/uac/v1/col", "type": "other" },
+    { "url": "https://imp.khan.co.kr/imp/ad_imp.php", "type": "image" },
+    { "url": "https://imp.khan.co.kr/imp/khan_imp.php", "type": "xmlhttprequest" },
+    { "url": "https://static.khan.co.kr/GA/GA4/GoldenPlanet/WEB_GoogleAnalyticsBuilder.js", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://static.khan.co.kr/plugin/jquery/jquery-3.6.0.min.js", "type": "script" },
+    { "url": "https://img.khan.co.kr/images/khan/pc/bg-pub80-bnr.jpg", "type": "image" },
+    { "url": "https://static.khan.co.kr/js/khan/home.js", "type": "script" }
+  ],
+  "hide": [".banner-section:has(.ad-bnr-list)", ".banner-right-wing"],
+  "visible": ["main"]
+}

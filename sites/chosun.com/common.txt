@@ -1,0 +1,3 @@
+biz.chosun.com##.arcad-wrapper
+
+www.chosun.com##.arcad-wrapper

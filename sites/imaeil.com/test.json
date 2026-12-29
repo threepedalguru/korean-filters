@@ -1,0 +1,11 @@
+{
+  "page": "https://www.imaeil.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://www.imaeil.com/assets/js/jquery-1.12.4.min.js", "type": "script" }],
+  "hide": [".wcms_banner:has(a:is([href*=\"dgb.co.kr\"], [href*=\"sangju.go.kr\"], [href*=\"news.samsung.com\"], [href*=\"gbdc.co.kr\"], [href*=\"dalseong.daegu.kr\"], [href*=\"kepco-enc.com\"], [href*=\"yd.go.kr\"], [href*=\"busanpa.com\"], [href*=\"gc.go.kr\"], [href*=\"suseong.kr\"], [href*=\"dhc.ac.kr\"], [href*=\"newstore.or.kr\"], [href*=\"iphak.hosan.ac.kr\"], [href*=\"enter.dcu.ac.kr\"]))"],
+  "visible": ["h1.logo"]
+}

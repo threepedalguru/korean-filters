@@ -1,0 +1,3 @@
+www.kmib.co.kr##.banner_count[id^="ad_wrap_group"]
+||edge.naverncp.com/data1/KR/resources/pc/common/js/statistics.js^$script,domain=www.kmib.co.kr
+||statapi.kmib.co.kr/scriptStat/statistics^$domain=www.kmib.co.kr

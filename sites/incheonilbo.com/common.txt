@@ -1,0 +1,3 @@
+||cdn.incheonilbo.com/bannerpop/up_kfaiw/js_multi/15.js^$script,domain=www.incheonilbo.com
+www.incheonilbo.com###user-nav .vote_banner_box:has(a[href*="sarangeuro.co.kr"])
+www.incheonilbo.com###rollBanner-15

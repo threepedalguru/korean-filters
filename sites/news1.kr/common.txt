@@ -1,0 +1,6 @@
+||rest.news1.kr/v6/ads/banner/main/pc/$xhr,domain=www.news1.kr
+||www.news1.kr/ads/desktop/desktop-main-wing-banner-$subdocument,domain=www.news1.kr
+||image.news1.kr/system/ads_t/$image,domain=www.news1.kr
+www.news1.kr##.slick-slider:has(img.thumb-lg-h250[width="300"])
+www.news1.kr##.col-lg-3-none .justify-content-end.mb-1:has(.n1-slider-prev)
+www.news1.kr##iframe.ad-iframe[src*="/ads/desktop/desktop-main-wing-banner-"]

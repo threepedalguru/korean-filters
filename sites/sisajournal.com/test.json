@@ -1,0 +1,15 @@
+{
+  "page": "https://www.sisajournal.com/",
+  "block": [
+    { "url": "https://cdn.sisajournal.com/bannerpop/uploads/js_activity/7.js", "type": "script" },
+    { "url": "https://cdn.sisajournal.com/bannerpop/uploads/js_activity/8.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://cdn.sisajournal.com/bannerpop/uploads/js/3004.js", "type": "script" }],
+  "hide": ["script[src*=\"/bannerpop/uploads/js_activity/7.js\"] + .banner_event_box", "script[src*=\"/bannerpop/uploads/js_activity/8.js\"] + .banner_event_box"],
+  "visible": ["h1.user-logo", "#floating_banner_right .widget-cover"]
+}

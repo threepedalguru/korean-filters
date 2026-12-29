@@ -1,0 +1,14 @@
+{
+  "page": "https://www.kado.net/",
+  "block": [
+    { "url": "https://cdn.kado.net/bannerpop/uploads/js_multi/1.js", "type": "script" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://cdn.kado.net/bannerpop/uploads/js/1954.js", "type": "script" }],
+  "hide": [".grid-1 > .banner_box", ".grid-3 > .banner_box", ".grid-4 > .banner_box", ".grid-5 > .banner_box", ".rolling-bn.banner-multi-box"],
+  "visible": ["h1.gl-logo", ".banner_box a[href*='media.naver.com']"]
+}

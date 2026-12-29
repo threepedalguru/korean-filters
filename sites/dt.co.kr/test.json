@@ -1,0 +1,14 @@
+{
+  "page": "https://www.dt.co.kr/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://uac.dt.co.kr//js/sas.js", "type": "script" },
+    { "url": "https://uac.dt.co.kr//uac/v1/col", "type": "other" }
+  ],
+  "allow": [{ "url": "https://static.dt.co.kr/js/tp/jquery-3.6.1.min.js", "type": "script" }],
+  "hide": ["#header .top-banner .horizon-ad", ".right-area > .horizon-ad"],
+  "visible": ["#gnb", ".left-area > .horizon-ad"]
+}

@@ -1,0 +1,14 @@
+{
+  "page": "https://www.yeongnam.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://www.yeongnam.com/web/comm/_counter_check.php", "type": "subdocument" }
+  ],
+  "allow": [{ "url": "https://code.jquery.com/jquery-1.12.4.min.js", "type": "script" }],
+  "hide": [".main-aside-ad li:has(#ad_1109, #ad_332)"],
+  "visible": ["h1#logo"]
+}

@@ -1,0 +1,18 @@
+{
+  "page": "https://news.jtbc.co.kr/",
+  "block": [
+    { "url": "https://cast-imp.jtbc.co.kr/persona.js", "type": "script" },
+    { "url": "https://news-api.jtbc.co.kr/v1/get/template/news-home/banner", "type": "xmlhttprequest" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://nstatic.jtbc.co.kr/news-front/js/news-analysis.js", "type": "script" },
+    { "url": "https://tk.jtbc.co.kr/", "type": "image" },
+    { "url": "https://cast-imp.jtbc.co.kr/trac", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://news-api.jtbc.co.kr/v1/get/template/news-home/selection", "type": "xmlhttprequest" },
+    { "url": "https://news-api.jtbc.co.kr/v2/get/article/gnb-newsflash", "type": "xmlhttprequest" }
+  ],
+  "hide": [".print-hide:has(> [id$=\"_AD\"])"],
+  "visible": [".header__logoArea"]
+}

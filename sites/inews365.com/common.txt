@@ -1,0 +1,5 @@
+||www.inews365.com/data/banner/banner_$image,domain=www.inews365.com
+www.inews365.com##.aside_box .com_ban
+www.inews365.com##ins.adsbygoogle
+||www.inews365.com/weblog/gtracker.js^$script,domain=www.inews365.com
+||www.inews365.com/weblog/gtracker.php^$domain=www.inews365.com

@@ -1,0 +1,5 @@
+! 상단·양 날개·기사 목록 사이 배너 및 광고 전용 이미지와 지면
+www.sportsseoul.com##div[id^="ad_"]
+||file.sportsseoul.com/svc/banner/$image,domain=www.sportsseoul.com
+||ads.sportsseoul.com/RealMedia/ads/$script,subdocument,domain=www.sportsseoul.com
+||ad.ad4989.co.kr/cgi-bin/PelicanC.dll^$script,subdocument,domain=www.sportsseoul.com

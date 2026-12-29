@@ -1,0 +1,11 @@
+||adv.khan.co.kr/RealMedia/ads/$script,subdocument,domain=www.khan.co.kr
+||advimg.khan.co.kr/RealMedia/ads/Creatives/$image,domain=www.khan.co.kr
+||img.khan.co.kr/ads/admanager/$image,domain=www.khan.co.kr
+www.khan.co.kr##.banner-section:has(.ad-wrapper)
+www.khan.co.kr##.banner-right-wing:has(.ad-wrapper)
+www.khan.co.kr##.ad-wrapper
+||uac.khan.co.kr/js/sas.js^$script,domain=www.khan.co.kr
+||uac.khan.co.kr/uac/v1/col^$domain=www.khan.co.kr
+||imp.khan.co.kr/imp/ad_imp.php^$image,domain=www.khan.co.kr
+||imp.khan.co.kr/imp/khan_imp.php^$xhr,domain=www.khan.co.kr
+||static.khan.co.kr/GA/GA4/GoldenPlanet/WEB_GoogleAnalyticsBuilder.js^$script,domain=www.khan.co.kr

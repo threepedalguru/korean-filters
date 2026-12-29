@@ -1,0 +1,13 @@
+{
+  "page": "https://www.dailian.co.kr/",
+  "block": [
+    { "url": "https://ad.ad4989.co.kr/cgi-bin/PelicanC.dll", "type": "subdocument" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://static.dable.io/dist/plugin.min.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://www.dailian.co.kr/newCommon/logo/logo-top-dailian.svg", "type": "image" }],
+  "hide": ["iframe[src*=\"//ad.ad4989.co.kr/cgi-bin/PelicanC.dll\"]"],
+  "visible": ["div.logo", ".bannerIconContainer"]
+}

@@ -1,0 +1,14 @@
+{
+  "page": "https://www.ajunews.com/",
+  "block": [
+    { "url": "https://image.ajunews.com/content/ads/2026/banner.png", "type": "image" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://image.ajunews.com/images/site/news/kr/v2/img/v2/logo.png", "type": "image" }],
+  "hide": [".bn_ad_01", ".bn_ad_02"],
+  "visible": ["header#header"]
+}

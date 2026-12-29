@@ -1,0 +1,11 @@
+{
+  "page": "https://www.kyeonggi.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://www.kyeonggi.com/rest/media", "type": "xmlhttprequest" }],
+  "hide": ["#ad_wrap_group60, #ad_wrap_group61, #ad_wrap_group62, #ad_wrap_group63"],
+  "visible": [".header_wrap h1", "#ad_wrap_group6"]
+}

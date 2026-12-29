@@ -1,0 +1,2 @@
+www.imaeil.com##.wcms_banner:has(a:is([href*="dgb.co.kr"], [href*="sangju.go.kr"], [href*="news.samsung.com"], [href*="gbdc.co.kr"], [href*="dalseong.daegu.kr"], [href*="kepco-enc.com"], [href*="yd.go.kr"], [href*="busanpa.com"], [href*="gc.go.kr"], [href*="suseong.kr"], [href*="dhc.ac.kr"], [href*="newstore.or.kr"], [href*="iphak.hosan.ac.kr"], [href*="enter.dcu.ac.kr"]))
+www.imaeil.com##ins.adsbygoogle

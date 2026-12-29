@@ -1,0 +1,12 @@
+{
+  "page": "https://www.newsis.com/",
+  "block": [
+    { "url": "https://image.newsis.com/h_www/advertise/banner.jpg", "type": "image" },
+    { "url": "https://img1.newsis.com/h_www/advertise/banner.jpg", "type": "image" },
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://www.google-analytics.com/g/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [{ "url": "https://image.newsis.com/n_www/images/banner300_newszip.png", "type": "image" }],
+  "hide": [".adBox4", ".adBox", ".joinCompany:has(img[src*=\"/h_www/advertise/\"])"],
+  "visible": ["div.logo", ".banner640"]
+}

@@ -1,0 +1,17 @@
+{
+  "page": "https://www.jnilbo.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+    { "url": "https://wcs.naver.com/b", "type": "other" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://cdn.jnilbo.com/bannerpop/uploads/js_multi/2.js", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://cdn.jnilbo.com/script/jquery.min.js", "type": "script" },
+    { "url": "https://cdn.jnilbo.com/bannerpop/uploads/js_multi/4.js", "type": "script" }
+  ],
+  "hide": ["#rollBanner-2"],
+  "visible": ["h1.gl-logo"]
+}

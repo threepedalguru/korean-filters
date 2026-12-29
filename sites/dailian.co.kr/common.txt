@@ -1,0 +1,4 @@
+||ad.ad4989.co.kr/cgi-bin/PelicanC.dll^$subdocument,domain=www.dailian.co.kr
+www.dailian.co.kr##iframe[src*="//ad.ad4989.co.kr/cgi-bin/PelicanC.dll"]
+www.dailian.co.kr##.contentsBanner:has(> iframe[src*="//ad.ad4989.co.kr/cgi-bin/PelicanC.dll"])
+

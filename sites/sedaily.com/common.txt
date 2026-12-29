@@ -1,0 +1,4 @@
+www.sedaily.com##.vertical-ad
+www.sedaily.com##.horizontal-ad
+||uac.sedaily.com/js/sas.js^$script,domain=www.sedaily.com
+||uac.sedaily.com/uac/v1/col^$domain=www.sedaily.com

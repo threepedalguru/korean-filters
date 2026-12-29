@@ -1,0 +1,16 @@
+{
+  "page": "https://www.daejonilbo.com/",
+  "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
+    { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
+    { "url": "https://www.google-analytics.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://compass.adop.cc/assets/js/adop/adopJ.js", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://cdn.daejonilbo.com/script/jquery.min.js", "type": "script" },
+    { "url": "https://cdn.daejonilbo.com/bannerpop/uploads/js_multi/1.js", "type": "script" }
+  ],
+  "hide": [".custom-roll-wrap .banner_box:has(a:is([href*=\"ccon.kr\"], [href*=\"osongbaio.or.kr\"], [href*=\"enter.kku.ac.kr\"], [href*=\"chungnam.go.kr\"], [href*=\"xn--539an7vgta625d.com\"], [href*=\"ctp.or.kr\"], [href*=\"ipsi.bu.ac.kr\"], [href*=\"cnbre.go.kr\"], [href*=\"joongbu.ac.kr\"], [href*=\"newstore.or.kr\"], [href*=\"lpk.kr\"], [href*=\"schmc.ac.kr\"], [href*=\"chsu.ac.kr\"], [href*=\"ut.ac.kr\"]))"],
+  "visible": ["h1.user-logo", ".partner-banner"]
+}
