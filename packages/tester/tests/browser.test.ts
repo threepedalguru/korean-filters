@@ -11,7 +11,7 @@ import { buildUserscript } from '../../userscript/src/build.ts';
 import { inspectSite } from '../src/browser.ts';
 import { loadCases } from '../src/cases.ts';
 
-test('Chromium applies built network, cosmetic and userscript rules without losing content', async t => {
+test('Chromium checks filters alone even when a userscript can hide the same ad', async t => {
   const root = mkdtempSync(join(tmpdir(), 'browser-'));
   t.after(() => rmSync(root, { recursive: true }));
   const host = '127.0.0.1';
@@ -76,21 +76,26 @@ test('Chromium applies built network, cosmetic and userscript rules without losi
   buildFilters(root, dist);
   await buildUserscript(join(root, 'sites'), join(dist, `${project.name}.user.js`));
 
-  const result = await inspectSite(fixture, dist);
+  const standalone = await inspectSite(
+    { ...fixture, hide: ['.ad-banner', '.sponsor'], visible: ['main', '.overlay'] },
+    dist,
+  );
+  assert.equal(standalone.changedPixels, 2 * 64 * 64);
+  const result = await inspectSite(fixture, dist, { userscript: true });
   assert.ok(result.candidates.includes(`${host}##.ad-banner`));
   assert.equal(result.changedPixels, 3 * 64 * 64);
-  assert.equal(adRequests, 1);
-  assert.equal(contentRequests, 2);
+  assert.equal(adRequests, 2);
+  assert.equal(contentRequests, 4);
 
   await assert.rejects(inspectSite({ ...fixture, hide: ['.missing'] }, dist), /hide\[0\].*before/);
   writeFileSync(join(site, 'common.txt'), `${host}##.ad-banner\n`);
   writeFileSync(join(site, 'ubo.txt'), `/ads.js$script,domain=${host}\n`);
   buildFilters(root, dist);
-  await assert.rejects(inspectSite(fixture, dist), /hide\[2\].*after/);
-  await inspectSite({ ...fixture, products: ['ubo'] }, dist);
-  await assert.rejects(inspectSite({ ...fixture, products: ['ubo'] }, dist, undefined, 'adguard'), /not registered/);
+  await assert.rejects(inspectSite(fixture, dist, { userscript: true }), /hide\[2\].*after/);
+  await inspectSite({ ...fixture, products: ['ubo'] }, dist, { userscript: true });
+  await assert.rejects(inspectSite({ ...fixture, products: ['ubo'] }, dist, { product: 'adguard' }), /not registered/);
   rmSync(join(site, 'ubo.txt'));
   writeFileSync(join(site, 'common.txt'), `${rules}${host}##main\n`);
   buildFilters(root, dist);
-  await assert.rejects(inspectSite(fixture, dist), /visible\[0\].*after/);
+  await assert.rejects(inspectSite(fixture, dist, { userscript: true }), /visible\[0\].*after/);
 });

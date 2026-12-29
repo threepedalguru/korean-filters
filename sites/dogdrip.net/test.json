@@ -1,5 +1,6 @@
 {
   "page": "https://www.dogdrip.net/",
+  "products": ["adguard", "ubo", "wblock"],
   "block": [
     { "url": "https://html-load.com/loader.min.js", "type": "script" },
     { "url": "https://ad-delivery.net/px.gif?ch=1", "type": "image" },
@@ -8,7 +9,10 @@
   ],
   "allow": [
     { "url": "https://css-load.com/loader.min.js", "type": "script" },
+    { "url": "https://fb.css-load.com/loader.min.js", "type": "script" },
+    { "url": "https://css-load.com/loader.min.js", "type": "xmlhttprequest" },
     { "url": "https://css-load.com/resources/dogdrip.net-css-bd-2", "type": "stylesheet" },
+    { "url": "https://css-load.com/resources/dogdrip.net-css-bd-2", "type": "xmlhttprequest" },
     { "url": "https://www.dogdrip.net/modules/dnad/assets/js/uf.js", "type": "script" }
   ],
   "hide": [".ddnad"],

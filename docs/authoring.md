@@ -62,7 +62,7 @@ news.test##[data-ad-slot="article-top"]
 
 `document-start`에는 본문이 아직 없을 수 있으므로 DOM이 필요하면 `DOMContentLoaded`를 기다립니다. 보조 함수는 같은 폴더의 `helper.ts`에서 내보내고 `script.ts`에서 `import { apply } from './helper.ts';`처럼 불러옵니다. 보조 파일만으로는 실행되지 않습니다.
 
-`global/script.ts`는 모든 사이트에서 사이트별 `script.ts`보다 먼저 실행됩니다. Ad-Shield 로더를 발견하면 실행 전에 제거하고 사이트의 CSS와 광고 차단 탐지 상태를 복구합니다.
+`global/script.ts`는 모든 사이트에서 사이트별 `script.ts`보다 먼저 실행됩니다. Ad-Shield 로더 중 일부는 사이트 CSS도 불러옵니다. 유저스크립트가 CSS를 복구할 것으로 가정하고 로더를 일괄 차단하거나, 스크립트에만 필요한 허용 규칙을 기본 필터에 추가하지 마세요.
 
 Meta 픽셀과 PostHog는 공통 유저스크립트가 초기화 설정과 요청을 확인합니다. 사이트 자체 주소로 보내는 이벤트를 검사할 때는 필터 없이 유저스크립트만 적용한 결과도 확인하세요.
 
@@ -139,5 +139,5 @@ Meta 픽셀과 PostHog는 공통 유저스크립트가 초기화 설정과 요�
 ## 5. 변경 확인하기
 
 1. 원본을 수정한 뒤 `pnpm check`로 빌드와 회귀 검사를 실행합니다. `pnpm report`로 직전 빌드와 비교해 제품별 추가·삭제 규칙과 영향 사이트를 확인합니다.
-2. `pnpm inspect news.test`와 `pnpm inspect www.news.test`로 호스트별 사례를 확인합니다. [Chromium 화면 비교](verification.md)는 선택한 제품의 요청 판정과 공통 CSS, 유저스크립트를 적용한 모의 검사입니다.
+2. `pnpm inspect news.test`와 `pnpm inspect www.news.test`로 호스트별 사례를 확인합니다. [Chromium 화면 비교](verification.md)는 기본적으로 필터만 적용합니다. 유저스크립트와 관련된 변경은 `--userscript`를 붙여 병행 사용도 확인하세요.
 3. 실제 제품의 필터링 로그에서 광고·추적 요청 차단 여부를 확인하고 화면에서 본문과 이미지를 확인합니다. 정상 콘텐츠까지 사라지면 [원인 규칙 추적](troubleshooting.md)으로 원본 파일과 줄을 찾아 범위를 좁힙니다.

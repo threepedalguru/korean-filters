@@ -5,9 +5,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import project from '../../../package.json' with { type: 'json' };
 import { buildFilters } from '../../filters/src/build.ts';
-import { buildUserscript } from '../../userscript/src/build.ts';
 import { inspectPages } from '../src/browser.ts';
 
 async function collect<T>(pages: AsyncIterable<T>): Promise<T[]> {
@@ -55,9 +53,8 @@ test('registered pages isolate product filters and screenshots and continue afte
   );
   writeFileSync(join(site, 'ubo.txt'), `/ads.js$script,domain=${host}\n${host}##.ad-banner\n`);
   buildFilters(root, dist);
-  await buildUserscript(join(root, 'sites'), join(dist, `${project.name}.user.js`));
 
-  const results = await collect(inspectPages(root, host, true));
+  const results = await collect(inspectPages(root, host, { screenshots: true }));
   const dirs = new Set<string>();
   for (const result of results) {
     if ('screenshots' in result && result.screenshots) dirs.add(result.screenshots);

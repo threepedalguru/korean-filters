@@ -1,6 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import project from '../../../package.json' with { type: 'json' };
 import { candidates } from './candidates.ts';
@@ -30,7 +31,11 @@ function requestType(type: string): Sample['type'] {
 
 class InspectionError extends Error {}
 
-export async function inspectSite(site: SiteCase, dist: string, outputDir?: string, product?: Product) {
+export async function inspectSite(
+  site: SiteCase,
+  dist: string,
+  { outputDir, product, userscript = false }: { outputDir?: string; product?: Product; userscript?: boolean } = {},
+) {
   const url = httpUrl(site.page, 'page');
   if (!product && site.products && site.products.length > 1) {
     throw new InspectionError('Select a product for this browser case');
@@ -57,7 +62,7 @@ export async function inspectSite(site: SiteCase, dist: string, outputDir?: stri
       userAgent:
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
     });
-    if (filtered) await page.addInitScript({ path: join(dist, `${project.name}.user.js`) });
+    if (filtered && userscript) await page.addInitScript({ path: join(dist, `${project.name}.user.js`) });
     await page.route('**/*', route => {
       const request = route.request();
       const target = new URL(request.url());
@@ -164,7 +169,11 @@ export async function inspectSite(site: SiteCase, dist: string, outputDir?: stri
   }
 }
 
-export async function* inspectPages(root: string, target?: string, screenshots = false) {
+export async function* inspectPages(
+  root: string,
+  target?: string,
+  { screenshots, userscript }: { screenshots?: boolean; userscript?: boolean } = {},
+) {
   const dist = join(root, 'dist');
   const sites = loadCases(root).filter(site =>
     target === undefined ? site.hide.length || site.visible.length : new URL(site.page).hostname === target,
@@ -186,7 +195,7 @@ export async function* inspectPages(root: string, target?: string, screenshots =
       let dir: string | undefined;
       try {
         if (screenshots) dir = mkdtempSync(join(tmpdir(), `${project.name}-`));
-        const result = await inspectSite(site, dist, dir, product);
+        const result = await inspectSite(site, dist, { outputDir: dir, product, userscript });
         yield { ...label, ...result, screenshots: dir };
       } catch (error) {
         if (dir) rmSync(dir, { recursive: true, force: true });
@@ -196,18 +205,22 @@ export async function* inspectPages(root: string, target?: string, screenshots =
   }
 }
 
-async function main([command, target, flag, ...extra]: string[]) {
-  const check = command === 'check' && target === undefined;
-  if (
-    !check &&
-    (command !== 'inspect' || !target || (flag !== undefined && flag !== '--screenshots') || extra.length)
-  ) {
-    throw new InspectionError('Usage: pnpm browser | pnpm inspect <HTTP(S) URL or registered host> [--screenshots]');
+async function main([command, ...args]: string[]) {
+  const check = command === 'check';
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: { screenshots: { type: 'boolean' }, userscript: { type: 'boolean' } },
+  });
+  if (check ? positionals.length || values.screenshots : command !== 'inspect' || positionals.length !== 1) {
+    throw new InspectionError(
+      'Usage: pnpm browser [--userscript] | pnpm inspect <HTTP(S) URL or registered host> [--screenshots] [--userscript]',
+    );
   }
   const root = resolve(import.meta.dirname, '../../..');
   const results = [];
   let checked = 0;
-  for await (const result of inspectPages(root, target, !!flag)) {
+  for await (const result of inspectPages(root, positionals[0], values)) {
     checked++;
     if ('error' in result) {
       console.error([result.case, result.product, result.error].filter(Boolean).join(' '));

@@ -2,7 +2,7 @@
 
 korean-filters는 기존 필터가 놓치거나 차단하기 어려운 광고와 추적을 추가로 차단합니다. **다른 국내 광고 차단 필터와 함께 사용하시길 권장합니다.**
 
-광고 차단과 추적 방지를 위해 직접 작성한 규칙을 AdGuard, wBlock, uBlock Origin용 필터로 빌드합니다. 필터만으로 처리하기 어려운 사이트별 동작은 유저스크립트를 통해 처리합니다.
+AdGuard, wBlock, uBlock Origin용 필터는 유저스크립트 없이 사용할 수 있습니다.
 
 > [!IMPORTANT]
 > 차단을 위해 다소 공격적인 규칙을 사용합니다. 일부 사이트에서 정상적인 기능이 동작하지 않을 수 있습니다.
@@ -21,7 +21,7 @@ korean-filters는 기존 필터가 놓치거나 차단하기 어려운 광고와
 
 유저스크립트 관리자가 설치된 브라우저에서 [GitHub Raw 설치 링크](https://raw.githubusercontent.com/threepedalguru/korean-filters/dist/korean-filters.user.js)나 [jsDelivr 설치 링크](https://cdn.jsdelivr.net/gh/threepedalguru/korean-filters@dist/korean-filters.user.js)를 열고 설치를 승인하세요. 공통 스크립트는 모든 웹사이트에서 실행됩니다. 어느 링크로 설치해도 자동 업데이트에는 GitHub Raw를 사용합니다.
 
-공통 유저스크립트는 Meta 픽셀과 PostHog의 추적을 차단합니다. 사이트 자체 주소로 이벤트를 보내더라도 SDK 설정이나 요청 형식으로 식별할 수 있으면 전송을 막습니다. 사이트 서버에서 직접 보내는 이벤트는 차단하지 못합니다.
+유저스크립트는 Ad-Shield의 광고 차단 경고와 페이지 스타일 복구를 처리하고 Gemini에서 노출 기록만 담긴 요청을 차단합니다. Meta 픽셀과 PostHog가 사이트 자체 주소로 이벤트를 보내더라도 SDK 설정이나 요청 형식으로 식별할 수 있으면 전송을 막습니다. 사이트 서버에서 직접 보내는 이벤트는 차단하지 못합니다.
 
 ### 업데이트
 

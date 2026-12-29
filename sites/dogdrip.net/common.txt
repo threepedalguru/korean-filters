@@ -1,6 +1,4 @@
-! Ad-Shield: css-load.com stays reachable for the userscript (loader token + site CSS)
-@@||css-load.com/loader.min.js$script,xhr,domain=dogdrip.net
-@@||css-load.com/resources/dogdrip.net-css-bd-2$stylesheet,xhr,domain=dogdrip.net
+! css-load.com 로더가 본문 CSS도 불러온다. 로더를 강제로 허용하거나 차단하지 않는다.
 ||html-load.com^$script,xhr,domain=dogdrip.net
 ||content-loader.com^$script,xhr,domain=dogdrip.net
 ||img-load.com^$script,xhr,domain=dogdrip.net
