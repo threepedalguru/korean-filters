@@ -9,6 +9,9 @@
 ||html-load.cc/script/$script
 ||content-loader.cc/script/$script
 
+! 채널톡 방문·행동 이벤트. 상담 초기화와 메시지 요청은 유지한다.
+||api.channel.io/front/v*/channels/*/events^
+
 ! 통합검색·도서 광고 노출 요청
 ||ader.naver.com/v1/$image,xhr,domain=search.naver.com|search.shopping.naver.com
 
