@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         korean-filters
 // @namespace    korean-filters
-// @version      0.1.0.1798550799
+// @version      0.1.0.1798575629
 // @updateURL    https://raw.githubusercontent.com/threepedalguru/korean-filters/dist/korean-filters.user.js
 // @downloadURL  https://raw.githubusercontent.com/threepedalguru/korean-filters/dist/korean-filters.user.js
 // @match        *://*/*
@@ -31,6 +31,255 @@
     return to;
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // ../../sites/google.com/gemini.ts
+  function impressionOnly(body) {
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      return false;
+    }
+    const request = data?.variables?.request;
+    if (!request || Object.keys(data.variables).length !== 1) return false;
+    const events = request.engagements;
+    if (Array.isArray(events)) {
+      return Object.keys(request).length === 1 && events.length > 0 && events.every((event) => event?.engagementType === "ENGAGEMENT_IMPRESSION");
+    }
+    return request.bardFeedback === "BARD_FEEDBACK_UNSPECIFIED" && request.miroTelemetry?.signalType === "IMPRESSIONS" && Object.keys(request).every((key) => ["bardFeedback", "miroTelemetry", "requestIdentifiers"].includes(key));
+  }
+  function filterGeminiFetch(fetch2) {
+    return async function(input, init) {
+      const request = input instanceof Request ? input : void 0;
+      if ((init?.method ?? request?.method)?.toUpperCase() !== "POST") return fetch2.call(this, input, init);
+      const url = URL.parse(request ? request.url : String(input), document.baseURI);
+      if (url?.origin !== location.origin || url.pathname !== endpoint) return fetch2.call(this, input, init);
+      let body = init?.body;
+      if (body == null && request?.body && !request.bodyUsed && !request.body.locked) {
+        body = await request.clone().text();
+      }
+      if (body instanceof Blob) body = await body.text();
+      if (body instanceof ArrayBuffer || ArrayBuffer.isView(body)) body = new TextDecoder().decode(body);
+      if (typeof body === "string" && impressionOnly(body)) throw new TypeError("Failed to fetch");
+      return fetch2.call(this, input, init);
+    };
+  }
+  var endpoint;
+  var init_gemini = __esm({
+    "../../sites/google.com/gemini.ts"() {
+      endpoint = "/_/BardChatUi/graphql/schemas/GEMINI_WEB_GRAPHQL/executeQuery";
+    }
+  });
+
+  // ../../global/analytics-matcher.ts
+  function isPostHogKey(value) {
+    return typeof value === "string" && projectKey.test(value);
+  }
+  function learnProxy(host) {
+    if (typeof host !== "string") return;
+    const url = URL.parse(host, document.baseURI);
+    if (url) proxies.add(url.origin + url.pathname.replace(/\/$/, ""));
+  }
+  function metaPixel(params) {
+    return /^\d+$/.test(params.get("id") ?? "") && !!params.get("ev") && !!params.get("dl") && params.has("rl");
+  }
+  function trackingUrl(input) {
+    const raw = input instanceof URL ? input.href : input;
+    if (typeof raw !== "string" || /^(?:data|blob):/i.test(raw)) return false;
+    if (!/facebook\.(?:com|net)|posthog\.com|phc_|[?&]ev=/i.test(raw) && !proxies.size) return false;
+    const url = URL.parse(raw, document.baseURI);
+    return !!url && (metaUrl(url) || postHogUrl(url));
+  }
+  function metaUrl(url) {
+    const { hostname, pathname } = url;
+    if (hostname === "connect.facebook.net" && /\/(?:fbevents\.js$|signals\/config\/)/.test(pathname)) return true;
+    if (/(^|\.)facebook\.com$/.test(hostname) && /^\/tr\/?$/.test(pathname)) return true;
+    return url.search.includes("ev=") && metaPixel(url.searchParams);
+  }
+  function postHogUrl(url) {
+    const { hostname, pathname } = url;
+    const config = configPath.exec(pathname);
+    if (config) {
+      proxies.add(url.origin + pathname.slice(0, config.index));
+      return true;
+    }
+    const endpoint2 = collectionPath.exec(pathname);
+    const posthog = /^(?:(?:us|eu)(?:-assets)?\.i|app|eu)\.posthog\.com$/.test(hostname);
+    if (posthog && /^\/static\/(?:array|recorder|surveys|exception-autocapture)(?:\.|\/)/.test(pathname)) return true;
+    if (!endpoint2) return false;
+    if (posthog || proxies.has(url.origin + pathname.slice(0, endpoint2.index))) return true;
+    return isPostHogKey(url.searchParams.get("token"));
+  }
+  function trackingEvent(value) {
+    if (!value || typeof value !== "object") return false;
+    const event = value;
+    if (typeof event.event_name === "string") {
+      return "event_id" in event && "website_context" in event && "event_meta_info" in event;
+    }
+    if (typeof event.event !== "string" || !event.properties || typeof event.properties !== "object") return false;
+    const props = event.properties;
+    return isPostHogKey(props.token) && "distinct_id" in props;
+  }
+  function trackingBody(body) {
+    if (body instanceof URLSearchParams) return metaPixel(body);
+    if (typeof body !== "string") return false;
+    if (body.includes("ev=") && body.includes("dl=") && metaPixel(new URLSearchParams(body))) return true;
+    if (!body.includes('"event_meta_info"') && !body.includes("phc_")) return false;
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      return false;
+    }
+    const batch = Array.isArray(data) ? data : data?.batch;
+    return Array.isArray(batch) ? batch.length > 0 && batch.every(trackingEvent) : trackingEvent(data);
+  }
+  var proxies, projectKey, configPath, collectionPath;
+  var init_analytics_matcher = __esm({
+    "../../global/analytics-matcher.ts"() {
+      proxies = /* @__PURE__ */ new Set();
+      projectKey = /^phc_[\w-]+$/;
+      configPath = /\/array\/phc_[\w-]+\/config(?:\.js)?\/?$/;
+      collectionPath = /\/(?:e|s|capture|batch|i\/v\d+\/(?:e|logs|metrics)|flags|decide)\/?$/;
+    }
+  });
+
+  // ../../global/analytics-sdk.ts
+  function intercept(target, key, wrap) {
+    const descriptor = Object.getOwnPropertyDescriptor(target, key);
+    if (descriptor && (!descriptor.configurable || !descriptor.writable)) return;
+    if (!descriptor && (key in target || !Object.isExtensible(target))) return;
+    let current = wrap(descriptor?.value);
+    Object.defineProperty(target, key, {
+      configurable: true,
+      enumerable: descriptor?.enumerable ?? false,
+      get: () => current,
+      set: (value) => {
+        current = wrap(value);
+      }
+    });
+  }
+  function interceptMethod(target, key, handler) {
+    intercept(target, key, (value) => typeof value === "function" ? new Proxy(value, handler) : value);
+  }
+  function installMetaHooks() {
+    const blockedCommands = ["init", "track", "trackCustom", "trackSingle", "trackSingleCustom"];
+    for (const key of ["fbq", "_fbq"]) {
+      interceptMethod(window, key, {
+        apply(target, receiver, args) {
+          if (blockedCommands.includes(args[0])) return;
+          return Reflect.apply(target, receiver, args);
+        }
+      });
+    }
+  }
+  function installPostHogHooks() {
+    const privacy = {
+      autocapture: false,
+      capture_pageview: false,
+      capture_pageleave: false,
+      disable_session_recording: true,
+      opt_out_capturing_by_default: true,
+      before_send: () => null
+    };
+    intercept(window, "posthog", (sdk) => {
+      if (!sdk || typeof sdk !== "object" || !(Array.isArray(sdk) || "init" in sdk)) return sdk;
+      interceptMethod(sdk, "init", {
+        apply(target, receiver, args) {
+          if (isPostHogKey(args[0])) {
+            learnProxy(args[1]?.api_host);
+            args[1] = { ...args[1], ...privacy };
+          }
+          return Reflect.apply(target, receiver, args);
+        }
+      });
+      return sdk;
+    });
+    intercept(window, "__PosthogExtensions__", (extensions) => {
+      if (!extensions || typeof extensions !== "object") return extensions;
+      interceptMethod(extensions, "loadExternalDependency", {
+        apply(target, receiver, args) {
+          const config = args[0]?.config;
+          if (args[1] === "remote-config" && isPostHogKey(config?.token)) {
+            learnProxy(config.api_host);
+            if (Object.isExtensible(config)) Object.assign(config, privacy);
+          }
+          return Reflect.apply(target, receiver, args);
+        }
+      });
+      return extensions;
+    });
+  }
+  var init_analytics_sdk = __esm({
+    "../../global/analytics-sdk.ts"() {
+      init_analytics_matcher();
+    }
+  });
+
+  // ../../global/analytics.ts
+  function installRequestHooks() {
+    const nativeFetch = location.hostname === "gemini.google.com" ? filterGeminiFetch(window.fetch) : window.fetch;
+    window.fetch = function(input, init) {
+      if (trackingUrl(input instanceof Request ? input.url : input) || trackingBody(init?.body)) {
+        return Promise.reject(new TypeError("Failed to fetch"));
+      }
+      return nativeFetch.call(this, input, init);
+    };
+    const beacon = Navigator.prototype.sendBeacon;
+    if (beacon) {
+      Navigator.prototype.sendBeacon = function(url, data) {
+        if (trackingUrl(url) || trackingBody(data)) return false;
+        return beacon.call(this, url, data);
+      };
+    }
+    const blocked = /* @__PURE__ */ new WeakSet();
+    const xhr = XMLHttpRequest.prototype;
+    xhr.open = new Proxy(xhr.open, {
+      apply(open, request, args) {
+        if (trackingUrl(args[1])) blocked.add(request);
+        else blocked.delete(request);
+        return Reflect.apply(open, request, args);
+      }
+    });
+    const send = xhr.send;
+    xhr.send = function(body) {
+      if (!blocked.has(this) && !trackingBody(body)) return send.call(this, body);
+      this.abort();
+      this.dispatchEvent(new ProgressEvent("abort"));
+      this.dispatchEvent(new ProgressEvent("loadend"));
+    };
+  }
+  function installSourceHooks() {
+    for (const prototype of [HTMLScriptElement.prototype, HTMLImageElement.prototype]) {
+      const src = Object.getOwnPropertyDescriptor(prototype, "src");
+      if (!src?.configurable || !src.set) continue;
+      const set = src.set;
+      Object.defineProperty(prototype, "src", {
+        ...src,
+        set(value) {
+          if (!trackingUrl(value)) set.call(this, value);
+        }
+      });
+    }
+    const setAttribute = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function(name, value) {
+      if ((this instanceof HTMLScriptElement || this instanceof HTMLImageElement) && name.toLowerCase() === "src" && trackingUrl(value)) {
+        return;
+      }
+      setAttribute.call(this, name, value);
+    };
+  }
+  var init_analytics = __esm({
+    "../../global/analytics.ts"() {
+      init_gemini();
+      init_analytics_matcher();
+      init_analytics_sdk();
+      installMetaHooks();
+      installPostHogHooks();
+      installRequestHooks();
+      installSourceHooks();
+    }
+  });
 
   // ../../global/adshield-tables.ts
   var PROFILE_TABLES;
@@ -810,6 +1059,7 @@ XLurypqA8[eIw-DR|kbB`,
   var AD_HOST, LOADER_SRC, AD_HINT, ATTR_NAMES, CSS_LOAD, CACHE_PREFIX, CACHE_MAX_AGE, REFRESH_AGE, STYLE_ID, WALL_TEXT, HIDDEN_ATTR, KEPT_ATTR, PROBE_HASH, AD_SLOT_TOKEN, loaderAttrs, handled, restoreRequested, wallPatched, blockNextReload, cachedSession, cssBuffer, cacheTimer, restoredLoaders, capturedPubkeys, observer, cleanupTimer, adCleanupTimer, storagePatched, innerHTMLPatched, guardPageClearUntil, loaderSourceCache;
   var init_script = __esm({
     "../../global/script.ts"() {
+      init_analytics();
       init_adshield_tables();
       AD_HOST = /(?:^|\.)(?:css-load\.(?:com|cc)|html-load\.(?:com|cc)|content-loader\.(?:com|cc)|img-load\.(?:com|cc)|07c225f3\.online)$/i;
       LOADER_SRC = /(?:loader\.min\.js|\/sdk\.js|themeBundle|\/app_bundle\/|\/preloadChunks\/|\/script\/)/i;
@@ -899,14 +1149,14 @@ XLurypqA8[eIw-DR|kbB`,
     }
   });
 
-  // ../../sites/www.dogdrip.net/script.ts
+  // ../../sites/dogdrip.net/script.ts
   var script_exports2 = {};
   function removeAdSlots() {
     for (const element of document.querySelectorAll(SELECTOR)) element.remove();
   }
   var SELECTOR, style;
   var init_script2 = __esm({
-    "../../sites/www.dogdrip.net/script.ts"() {
+    "../../sites/dogdrip.net/script.ts"() {
       SELECTOR = ".ddnad, .clayerbox-left, .clayerbox-left-ad, .clayerbox-right-ad";
       style = document.createElement("style");
       style.textContent = `${SELECTOR}{display:none!important}`;

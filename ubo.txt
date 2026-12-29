@@ -1,8 +1,8 @@
 [Adblock Plus 2.0]
 ! Title: korean-filters — uBlock Origin
-! Version: 0.1.0.1798550799
+! Version: 0.1.0.1798575629
 ! 세 제품에 공통으로 적용할 네트워크 규칙
-! Ad-Shield: 유저스크립트가 로더를 선제 제거한다. 탐지·복구 요청만 남겨 둔다.
+! Ad-Shield: 사이트 CSS를 불러오는 로더와 구분해 광고·탐지·복구 요청을 차단한다.
 ||ad-delivery.net^$image,xhr
 ||error-report.com^$subdocument,xhr
 ||css-load.com/script/$script
@@ -11,16 +11,183 @@
 ||css-load.cc/script/$script
 ||html-load.cc/script/$script
 ||content-loader.cc/script/$script
+! 채널톡 방문·행동 이벤트. 상담 초기화와 메시지 요청은 유지한다.
+||api.channel.io/front/v*/channels/*/events^
+! 통합검색·도서 광고 노출 요청
+||ader.naver.com/v1/$image,xhr,domain=search.naver.com|search.shopping.naver.com
+! Google 방문·전환 측정. 일반 태그도 실행하는 GTM 컨테이너는 확인한 사이트에만 적용한다.
+||www.googletagmanager.com/gtag/$script
+||www.googletagmanager.com/gtm.js^$script,domain=biz.chosun.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.dailian.co.kr|www.donga.com|www.etnews.com|www.etoday.co.kr|www.hankyung.com|www.imaeil.com|www.jejusori.net|www.jnilbo.com|www.joongang.co.kr|www.khan.co.kr|www.mk.co.kr|www.munhwa.com|www.naeil.com|www.news1.kr|www.newsis.com|www.nocutnews.co.kr|www.sedaily.com|www.segye.com
+||google-analytics.com^
+||analytics.google.com/g/collect^
+||www.google.com/g/collect^
+||stats.g.doubleclick.net/g/collect^
+||www.google.co.kr/ads/ga-audiences^
+||www.google.com/ccm/collect^
+||ad.doubleclick.net/ccm/s/collect^
+||www.google.com/measurement/
+||www.google.com/rmkt/collect/
+||www.google.com/pagead/1p-
+||www.google.co.kr/pagead/1p-
+! 네이버 방문 분석과 브라우저 식별 동기화, 카카오·Meta 픽셀 (공유·로그인 SDK 제외)
+||wcs.naver.net/wcslog.js^$script
+||wcs.naver.com/b^
+||nam.veta.naver.com/nac/2^$xhr
+||t1.daumcdn.net/adfit/static/kp.js^$script
+||t1.kakaocdn.net/kas/static/kp.js^$script
+||t1.kakaocdn.net/adfit/static/kp.js^$script
+||t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html^$subdocument
+||bc.ds.kakao.com/bc^
+||bc.ad.daum.net/bc^$image
+||connect.facebook.net/*/fbevents.js^$script
+||connect.facebook.net/signals/config/$script
+||www.facebook.com/tr/
+||p9d7yl57za5z.cloud.run/events/$xhr
+||static.ads-twitter.com/uwt.js^$script
+||analytics.twitter.com/i/adsct^$image
+||analytics.twitter.com/1/i/adsct^$image
+! 세션 기록, 페이지 체류·스크롤 측정 및 방문자 식별
+||stat.tiara.kakao.com/track^
+||clarity.ms/tag/$script
+||clarity.ms/collect^
+||c.clarity.ms/c.gif^$image
+||c.bing.com/c.gif^$image
+||static.chartbeat.com/js/chartbeat.js^$script
+||rum.beusable.net/load/$script
+||rum.beusable.net/script/$script
+||ba.beusable.net/script/ba/$script
+||websdk.appsflyer.com/?st=$script
+||fs.bizspring.net/insight/$script
+||cdn.nhnace.com/libs/aceat.js^$script
+||cdn.evgnet.com/beacon/$script,domain=www.chosun.com|www.edaily.co.kr
+||evergage.com/api2/event/$xhr,domain=www.chosun.com|www.edaily.co.kr
+||analytics.edaily.co.kr/matomo.js^$script,domain=isplus.com|www.edaily.co.kr
+||analytics.edaily.co.kr/matomo.php^$domain=isplus.com|www.edaily.co.kr
+||www.datadoghq-browser-agent.com/datadog-rum.js^$script
+! SDK 초기화와 기능 설정은 유지하고 이벤트·성능 보고만 차단한다.
+||prodregistryv2.org/v1/rgstr^
+||beyondwickedmapping.org/v1/rgstr^
+||e.notifly.tech/records^$xhr
+||api2.amplitude.com/2/httpapi^$ping,xhr
+||event.hackle.io/api/v2/w/events^$xhr
+||event-api.hackle.io/api/v2/w/events^$xhr
+||event-api.hackle.io/api/v2/w/*/events^$ping,xhr
+||monitoring.hackle.io/metrics^$ping
+||events.launchdarkly.com/events/diagnostic/$xhr
+||ingest.sentry.io/api/*/envelope/$xhr
+||ingest.us.sentry.io/api/*/envelope/$xhr
+||browser-intake-datadoghq.com/api/v2/rum^
+||browser-intake-datadoghq.com/api/v2/logs^
+||static.cloudflareinsights.com/beacon.min.js^$script
+||s.go-mpulse.net/boomerang/$script
+! 쿠팡과 쿠팡플레이가 공유하는 행동 로그
+||ljc.coupang.com/api/v3/web/submit^$xhr,domain=www.coupang.com|www.coupangplay.com
+! 디스플레이 광고. 보상형 광고와 추천 콘텐츠가 섞이는 로더는 적용 사이트를 한정한다.
+||ad.ad4989.co.kr/cgi-bin/PelicanC.dll^$script,subdocument
+||yellow.contentsfeed.com/RealMedia/ads/$script
+||white.contentsfeed.com/RealMedia/ads/$script,subdocument
+||securepubads.g.doubleclick.net/tag/js/gpt.js^$script,domain=isplus.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.inews24.com|www.jejusori.net|www.jjan.kr|www.joongang.co.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com|www.sportsseoul.com
+||www.googletagservices.com/tag/js/gpt.js^$script,domain=biz.chosun.com|www.chosun.com
+||securepubads.g.doubleclick.net/gampad/ads^$domain=biz.chosun.com|isplus.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.inews24.com|www.jejusori.net|www.jjan.kr|www.joongang.co.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com|www.sportsseoul.com
+||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js^$script,xhr
+||static.dable.io/dist/plugin.min.js^$script,xhr,domain=biz.heraldcorp.com|www.chosun.com|www.dailian.co.kr|www.etnews.com|www.etoday.co.kr|www.jejusori.net|www.kmib.co.kr|www.news1.kr|www.nocutnews.co.kr|www.segye.com|www.sportsseoul.com|www.yeongnam.com|www.yonhapnewstv.co.kr
+||cdn.taboola.com/libtrc/$script,domain=www.daejonilbo.com|www.dailian.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com
+! 리타게팅 및 광고 입찰용 식별자·쿠키 동기화
+||static.criteo.net/js/ld/ld.js^$script
+||dynamic.criteo.com/js/ld/ld.js^$script
+||static.criteo.net/js/ld/publishertag.ids.js^$script
+||gum.criteo.com/sid/json^$xhr
+||tags.crwdcntrl.net/lt/$script
+||bcp.crwdcntrl.net/6/map^$xhr
+||cdn.delivrfy.cloud/api/1.0/esp.js^$script
+||id5-sync.com/api/esp/$xhr
+||spadsync.com/sync^$xhr
+||dmp.im-apps.net/secure-signal/provider.js^$script
+||connectid.analytics.yahoo.com/connectId-gpt.js^$script
+||cm.nhnace.com/pixel^$image
+||adx.cubex.kr/media/pixelcp^$image
+||act.ds.kakao.com/match^$image
+||pixel.rubiconproject.com/tap.php^$image
+||www.temu.com/api/adx/cm/pixel-dable^$image
+||t.adx.opera.com/pub/sync^$image
+! 광고 지면에서 호출하는 식별자 연동 스크립트·픽셀
+||oa.openxcdn.net/esp.js^$script
+||ads.pubmatic.com/AdServer/js/google-esp.js^$script
+||cdn.fusion-platform.com/static/js/novatiq_gam_integration.min.js^$script
+||cdn.mgaru.dev/static/myGaruStandalone.js^$script
+||cm.g.doubleclick.net/partnerpixels^
+||cm.g.doubleclick.net/pixel^$image
+||googleads.g.doubleclick.net/pagead/id^$xhr
+||match.adsrvr.org/track/$image
+||astg.widerplanet.com/delivery/wpp.php^$image
+||api.dable.io/rlog/$script,image,xhr
+! koads·magsrv 광고 (koyadong, javharu)
+||magsrv.com^$domain=koyadong.net|javharu.com
+||koads.net^$image,domain=koyadong.net|javharu.com
 ! 세 제품에 공통으로 적용할 요소 숨김 규칙
-! 뉴토끼 상단·상세 배너 광고 묶음
-toki00.com,toki01.com,toki02.com,toki03.com,toki04.com,toki05.com,toki06.com,toki07.com,toki08.com,toki09.com,toki10.com,toki11.com,toki12.com,toki13.com,toki14.com,toki15.com,toki16.com,toki17.com,toki18.com,toki19.com,toki20.com,toki21.com,toki22.com,toki23.com,toki24.com,toki25.com,toki26.com,toki27.com,toki28.com,toki29.com,toki30.com,toki31.com,toki32.com,toki33.com,toki34.com,toki35.com,toki36.com,toki37.com,toki38.com,toki39.com,toki40.com,toki41.com,toki42.com,toki43.com,toki44.com,toki45.com,toki46.com,toki47.com,toki48.com,toki49.com,toki50.com,toki51.com,toki52.com,toki53.com,toki54.com,toki55.com,toki56.com,toki57.com,toki58.com,toki59.com,toki60.com,toki61.com,toki62.com,toki63.com,toki64.com,toki65.com,toki66.com,toki67.com,toki68.com,toki69.com,toki70.com,toki71.com,toki72.com,toki73.com,toki74.com,toki75.com,toki76.com,toki77.com,toki78.com,toki79.com,toki80.com,toki81.com,toki82.com,toki83.com,toki84.com,toki85.com,toki86.com,toki87.com,toki88.com,toki89.com,toki90.com,toki91.com,toki92.com,toki93.com,toki94.com,toki95.com,toki96.com,toki97.com,toki98.com,toki99.com##section[data-br]
-! 닫기 전에 화면을 덮는 팝업 광고 오버레이
-toki00.com,toki01.com,toki02.com,toki03.com,toki04.com,toki05.com,toki06.com,toki07.com,toki08.com,toki09.com,toki10.com,toki11.com,toki12.com,toki13.com,toki14.com,toki15.com,toki16.com,toki17.com,toki18.com,toki19.com,toki20.com,toki21.com,toki22.com,toki23.com,toki24.com,toki25.com,toki26.com,toki27.com,toki28.com,toki29.com,toki30.com,toki31.com,toki32.com,toki33.com,toki34.com,toki35.com,toki36.com,toki37.com,toki38.com,toki39.com,toki40.com,toki41.com,toki42.com,toki43.com,toki44.com,toki45.com,toki46.com,toki47.com,toki48.com,toki49.com,toki50.com,toki51.com,toki52.com,toki53.com,toki54.com,toki55.com,toki56.com,toki57.com,toki58.com,toki59.com,toki60.com,toki61.com,toki62.com,toki63.com,toki64.com,toki65.com,toki66.com,toki67.com,toki68.com,toki69.com,toki70.com,toki71.com,toki72.com,toki73.com,toki74.com,toki75.com,toki76.com,toki77.com,toki78.com,toki79.com,toki80.com,toki81.com,toki82.com,toki83.com,toki84.com,toki85.com,toki86.com,toki87.com,toki88.com,toki89.com,toki90.com,toki91.com,toki92.com,toki93.com,toki94.com,toki95.com,toki96.com,toki97.com,toki98.com,toki99.com##[data-pm-ov]
-! whoas.xyz 실시간 접속·페이지뷰 분석 스크립트와 비콘
-||whoas.xyz^$domain=toki00.com|toki01.com|toki02.com|toki03.com|toki04.com|toki05.com|toki06.com|toki07.com|toki08.com|toki09.com|toki10.com|toki11.com|toki12.com|toki13.com|toki14.com|toki15.com|toki16.com|toki17.com|toki18.com|toki19.com|toki20.com|toki21.com|toki22.com|toki23.com|toki24.com|toki25.com|toki26.com|toki27.com|toki28.com|toki29.com|toki30.com|toki31.com|toki32.com|toki33.com|toki34.com|toki35.com|toki36.com|toki37.com|toki38.com|toki39.com|toki40.com|toki41.com|toki42.com|toki43.com|toki44.com|toki45.com|toki46.com|toki47.com|toki48.com|toki49.com|toki50.com|toki51.com|toki52.com|toki53.com|toki54.com|toki55.com|toki56.com|toki57.com|toki58.com|toki59.com|toki60.com|toki61.com|toki62.com|toki63.com|toki64.com|toki65.com|toki66.com|toki67.com|toki68.com|toki69.com|toki70.com|toki71.com|toki72.com|toki73.com|toki74.com|toki75.com|toki76.com|toki77.com|toki78.com|toki79.com|toki80.com|toki81.com|toki82.com|toki83.com|toki84.com|toki85.com|toki86.com|toki87.com|toki88.com|toki89.com|toki90.com|toki91.com|toki92.com|toki93.com|toki94.com|toki95.com|toki96.com|toki97.com|toki98.com|toki99.com
-! Ad-Shield: css-load.com stays reachable for the userscript (loader token + site CSS)
-@@||css-load.com/loader.min.js$script,xhr,domain=dogdrip.net
-@@||css-load.com/resources/dogdrip.net-css-bd-2$stylesheet,xhr,domain=dogdrip.net
+! javharu 상단 배너 광고 묶음
+kr.javharu.com##div.mt-5.mb-0.w-full.bg-bg
+! sendBeacon과 XHR로 같은 경로에 보낸다.
+||dataplatform-collector.29cm.co.kr/api/track^$ping,xhr,domain=www.29cm.co.kr
+||api.a-bly.com/api/v2/goods/*/mid_related_recommend_ad_goods/$xhr,domain=m.a-bly.com|mobile.a-bly.com
+||all.adot.ai/api/aog^$xhr,domain=all.adot.ai
+||ai4all.go.kr/assets/js/counter.js^$script
+||ai4all.go.kr/api/visit^$xhr
+||image.ajunews.com/content/ads/$image,domain=www.ajunews.com
+www.ajunews.com##.bn_ad_01
+www.ajunews.com##.bn_ad_02
+||gw-api-mart.baemin.com/front-api/v1/abtest/log^$xhr,domain=mart.baemin.com
+||gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_$xhr,domain=mart.baemin.com
+||weblog.woowa.in/v2/jsonlog/log-ceo-site/RELEASE^$xhr,domain=ceo.baemin.com
+||cdn.bizwatch.co.kr/ads/$image,domain=news.bizwatch.co.kr
+||js.ad4989.co.kr/common/js/tend.js^$script,domain=news.bizwatch.co.kr
+news.bizwatch.co.kr##.ad_bizwatch_title
+news.bizwatch.co.kr##.right_bnr
+||static.hotjar.com/c/$script,domain=news.bizwatch.co.kr
+! 상단 메뉴 광고 링크 (보증토토·인증업체·블루티비)
+||djs.gotubex.com/poster_js/22.js^$script,domain=blacktoon571.com
+||djs.gotubex.com/poster_js/25.js^$script,domain=blacktoon571.com
+||djs.gotubex.com/poster_js/26.js^$script,domain=blacktoon571.com
+blacktoon571.com##a.nav-link[target="_blank"]
+! 상단 메뉴 광고 링크 (보증토토·인증업체·블루티비)
+||djs.gotubex.com/poster_js/22.js^$script,domain=blacktoon573.com
+||djs.gotubex.com/poster_js/25.js^$script,domain=blacktoon573.com
+||djs.gotubex.com/poster_js/26.js^$script,domain=blacktoon573.com
+blacktoon573.com##a.nav-link[target="_blank"]
+! 보증토토 배너와 바로가기 버튼
+bluetv77.com##.top-img-posian
+bluetv77.com##a.btn-warning
+||common.brandi.biz/tracker/event^$xhr,domain=www.brandi.co.kr
+||d1ap9gbbf77h85.cloudfront.net/js/busan_article_pc_admaru.js^$script,domain=www.busan.com
+www.busan.com##.header_mid .header_left a[href*="bnkfg.com"]
+www.busan.com##.outer_wing a[href*="c1blue.co.kr"]
+www.busan.com###bbTrack
+www.busan.com###houseBillboard a[href*="busan.go.kr"]
+www.busan.com##[id^="div-gpt-ad-"]
+www.busan.com##ins.adsbygoogle
+||chatgpt.com/ces/v1/rgstr^$xhr,domain=chatgpt.com
+biz.chosun.com##.arcad-wrapper
+www.chosun.com##.arcad-wrapper
+! Segment 설정 조회는 유지하고 광고 연동 스크립트와 이벤트 전송만 차단한다.
+||cdn-segment.class101.net/next-integrations/$script,domain=class101.net
+||api-segment.class101.net/v1/$domain=class101.net
+||capig.class101.net/events/$xhr,domain=class101.net
+! 자체 호스팅 픽셀과 성능 수집
+||class101.net/vendor/kp.js^$script,domain=class101.net
+||class101.net/vendor/nabus.js^$script,domain=class101.net
+||otel-collector.class101.net/v1/traces^$domain=class101.net
+||obs.coupangstreaming.com/web/collect^$xhr,domain=www.coupangplay.com
+||adot.dabi.kr/aegra/v1/analytics/visits^$xhr,domain=adot.dabi.kr
+||compass.adop.cc/assets/js/adop/adopJ.js^$script,domain=www.daejonilbo.com
+www.daejonilbo.com##.custom-roll-wrap .banner_box:has(a:is([href*="ccon.kr"], [href*="osongbaio.or.kr"], [href*="enter.kku.ac.kr"], [href*="chungnam.go.kr"], [href*="xn--539an7vgta625d.com"], [href*="ctp.or.kr"], [href*="ipsi.bu.ac.kr"], [href*="cnbre.go.kr"], [href*="joongbu.ac.kr"], [href*="newstore.or.kr"], [href*="lpk.kr"], [href*="schmc.ac.kr"], [href*="chsu.ac.kr"], [href*="ut.ac.kr"]))
+www.daejonilbo.com##[id^="div-gpt-ad-"]
+www.daejonilbo.com##ins.adsbygoogle
+www.dailian.co.kr##iframe[src*="//ad.ad4989.co.kr/cgi-bin/PelicanC.dll"]
+www.dailian.co.kr##.contentsBanner:has(> iframe[src*="//ad.ad4989.co.kr/cgi-bin/PelicanC.dll"])
+||sl.ai.daum.net/lgs/opal-renderedlog^$xhr,domain=eeumcube.daum.net
+||sl.ai.daum.net/lgs/opal-actionlog^$xhr,domain=eeumcube.daum.net
+||sl.ai.daum.net/lgs/opal-feedbacklog^$xhr,domain=eeumcube.daum.net
+! css-load.com 로더가 본문 CSS도 불러온다. 로더를 강제로 허용하거나 차단하지 않는다.
 ||html-load.com^$script,xhr,domain=dogdrip.net
 ||content-loader.com^$script,xhr,domain=dogdrip.net
 ||img-load.com^$script,xhr,domain=dogdrip.net
@@ -32,4 +199,255 @@ www.dogdrip.net##.clayerbox-left
 www.dogdrip.net##.clayerbox-left-ad
 www.dogdrip.net##.clayerbox-right-ad
 www.dogdrip.net##iframe[src*="error-report.com"]
+||image.donga.com/adma/donga/$image,domain=www.donga.com
+||d1cykymlllue3h.cloudfront.net/js/donga_hp_admaru.js^$script,domain=www.donga.com
+www.donga.com##.right_banner_rolling .swiper-slide:has(a[href$="/se/sssf"])
+www.donga.com##.dongmain_wrap .adbg
+www.donga.com##.dongmain_wrap .mainad_box
+||dimg.donga.com/acecounter/$script,domain=www.donga.com
+||gather.donga.com^$image,domain=www.donga.com
+www.dt.co.kr###header .top-banner .horizon-ad
+www.dt.co.kr##.right-area > .horizon-ad
+||uac.dt.co.kr//js/sas.js^$script,domain=www.dt.co.kr
+||uac.dt.co.kr//uac/v1/col^$domain=www.dt.co.kr
+||send.mci1.co.kr/delivery/$script,domain=www.edaily.co.kr
+www.edaily.co.kr##[id^="div-gpt-ad-"]
+www.edaily.co.kr##.out_right_ad
+www.edaily.co.kr##.ad_600_100
+www.edaily.co.kr##.boxbanner_250x250
+||www.etnews.com/tools/refresh_script.html^$subdocument,domain=www.etnews.com
+www.etnews.com##.ad_728x90
+www.etnews.com##.ad_300x600
+www.etoday.co.kr##[id^="div-gpt-ad-"]
+www.etoday.co.kr##.ad_bn_cont
+||event-api.everytime.kr/v1/events^$xhr,domain=everytime.kr
+! 상단 배너 광고
+funbe.org##.mobile-banner > div[class^="main_top_bann"]
+funbe.org##.mobile-banner div.banner_m
+||funbe.org/images_fb/$image
+www.hankyung.com##.ad-top
+www.hankyung.com##.ad-area
+||hkstatic.hankyung.com/resource/www/common/js/gtm/tracking.js^$script,domain=www.hankyung.com
+||hkstatic.hankyung.com/resource/www/common/js/gtm/mainTracking.js^$script,domain=www.hankyung.com
+biz.heraldcorp.com##aside > article.hbanner
+||uac.heraldcorp.com/js/sas.js^$script,domain=biz.heraldcorp.com
+||uac.heraldcorp.com/uac/v1/col^$domain=biz.heraldcorp.com
+||hlogger.heraldcorp.com/hlogger/logger.js^$script,domain=biz.heraldcorp.com
+||hlogger.heraldcorp.com/hlogger/logger.hrd^$domain=biz.heraldcorp.com
+! PostHog 설정·스크립트와 이벤트는 같은 출처의 프록시를 거친다.
+||iam-iam.com/ingest/$domain=iam-iam.com
+! 자체 전환 게이트웨이
+||pixel.iam-iam.com/events/$xhr,domain=iam-iam.com
+! 채널톡의 Datadog 연동 모듈
+||cdn.channel.io/plugin/ch-plugin-core.*.vendor-datadog.js^$script,domain=iam-iam.com
+||cdn.idomin.com/bannerpop/uploads/js_multi/8.js^$script,domain=www.idomin.com
+www.idomin.com##.rolling-bn.banner-multi-box
+www.imaeil.com##.wcms_banner:has(a:is([href*="dgb.co.kr"], [href*="sangju.go.kr"], [href*="news.samsung.com"], [href*="gbdc.co.kr"], [href*="dalseong.daegu.kr"], [href*="kepco-enc.com"], [href*="yd.go.kr"], [href*="busanpa.com"], [href*="gc.go.kr"], [href*="suseong.kr"], [href*="dhc.ac.kr"], [href*="newstore.or.kr"], [href*="iphak.hosan.ac.kr"], [href*="enter.dcu.ac.kr"]))
+www.imaeil.com##ins.adsbygoogle
+||cdn.incheonilbo.com/bannerpop/up_kfaiw/js_multi/15.js^$script,domain=www.incheonilbo.com
+www.incheonilbo.com###user-nav .vote_banner_box:has(a[href*="sarangeuro.co.kr"])
+www.incheonilbo.com###rollBanner-15
+||iframe.inews24.com/adm/$subdocument,domain=www.inews24.com
+www.inews24.com##container.ad-head
+www.inews24.com##.inews-www-ad
+www.inews24.com##main > div.ad
+www.inews24.com##iframe[src*='iframe.inews24.com/adm/']
+www.inews24.com##[id^='div-gpt-ad-']
+||www.inews365.com/data/banner/banner_$image,domain=www.inews365.com
+www.inews365.com##.aside_box .com_ban
+www.inews365.com##ins.adsbygoogle
+||www.inews365.com/weblog/gtracker.js^$script,domain=www.inews365.com
+||www.inews365.com/weblog/gtracker.php^$domain=www.inews365.com
+||isp.edailystatic.com/data/isp/upload/save/banner/*.300x250.$image,domain=isplus.com
+isplus.com##.m_in_ad
+isplus.com##.center_banner
+isplus.com##.banner.item
+isplus.com##.multiple_slider img[alt^='LG']
+isplus.com##[id^='div-gpt-ad-']
+isplus.com##ins.adsbygoogle
+! 상단 배너 광고 이미지
+||kr.javharu.com/api/media/ad/$image
+||cdn.jejusori.net/bannerpop/uploads/js_multi/7.js^$script,domain=www.jejusori.net
+www.jejusori.net###floating_banner_left
+www.jejusori.net###floating_banner_right
+www.jejusori.net##.rolling-bn.banner-multi-box
+www.jejusori.net###ndBottomFloatBar
+www.jejusori.net##.index-sticky .banner_box a[href*='jeju.chest.or.kr']
+www.jejusori.net##.index-sticky .banner_box a[href*='youtube.com']
+www.jejusori.net##.index-sticky .banner_box a[href*='/event/event']
+www.jejusori.net##.index-sticky .banner_box img[alt*='리프레임']
+||jejusoritv.mycafe24.com/api/player_hit.php^$domain=www.jejusori.net
+www.jjan.kr##.ad_banner > a:not([href*='v.daum.net']):not([href*='www.lpk.kr']) > img
+www.jjan.kr###mainFooterAd
+||cdn.jnilbo.com/bannerpop/uploads/js_multi/2.js^$script,domain=www.jnilbo.com
+www.jnilbo.com###rollBanner-2
+||js.admaru.com/admaru.js^$script,domain=www.joongang.co.kr
+||assets.joongang.co.kr/images/banner/footer/$image,domain=www.joongang.co.kr
+||ad.imp.joins.com/html/joongang_p/main/$subdocument,domain=www.joongang.co.kr
+www.joongang.co.kr##.ad_wrap
+www.joongang.co.kr##.innolab_wrap
+www.joongang.co.kr##footer .promotion
+||cast.imp.joins.com/trac^$xhr,domain=www.joongang.co.kr
+||cast.imp.joins.com/persona.js^$script,domain=www.joongang.co.kr
+||lake.joongang.co.kr/jalake.min.js^$script,domain=www.joongang.co.kr
+||lake.joongang.co.kr/lake.png^$image,domain=www.joongang.co.kr
+||cast-imp.jtbc.co.kr/persona.js^$script,domain=news.jtbc.co.kr
+||news-api.jtbc.co.kr/v1/get/template/news-home/banner^$xhr,domain=news.jtbc.co.kr
+news.jtbc.co.kr##.print-hide:has(> [id$="_AD"])
+news.jtbc.co.kr##.MuiBox-root:has(> .swiper .swiper-slide > div > a + a > img[src*="/news/cms/etc/"])
+||nstatic.jtbc.co.kr/news-front/js/news-analysis.js^$script,domain=news.jtbc.co.kr
+||tk.jtbc.co.kr^$image,domain=news.jtbc.co.kr
+||cast-imp.jtbc.co.kr/trac^$xhr,domain=news.jtbc.co.kr
+||cdn.kado.net/bannerpop/uploads/js_multi/1.js^$script,domain=www.kado.net
+www.kado.net##.grid-1 > .banner_box
+www.kado.net##.grid-3 > .banner_box
+www.kado.net##.grid-4 > .banner_box
+www.kado.net##.grid-5 > .banner_box
+www.kado.net##.rolling-bn.banner-multi-box
+www.kado.net##.banner_box a[href*='www.kopo.ac.kr/']
+www.kado.net##.banner_box a[href*='kyowonlife.co.kr/']
+||adv.khan.co.kr/RealMedia/ads/$script,subdocument,domain=www.khan.co.kr
+||advimg.khan.co.kr/RealMedia/ads/Creatives/$image,domain=www.khan.co.kr
+||img.khan.co.kr/ads/admanager/$image,domain=www.khan.co.kr
+www.khan.co.kr##.banner-section:has(.ad-wrapper)
+www.khan.co.kr##.banner-right-wing:has(.ad-wrapper)
+www.khan.co.kr##.ad-wrapper
+||uac.khan.co.kr/js/sas.js^$script,domain=www.khan.co.kr
+||uac.khan.co.kr/uac/v1/col^$domain=www.khan.co.kr
+||imp.khan.co.kr/imp/ad_imp.php^$image,domain=www.khan.co.kr
+||imp.khan.co.kr/imp/khan_imp.php^$xhr,domain=www.khan.co.kr
+||static.khan.co.kr/GA/GA4/GoldenPlanet/WEB_GoogleAnalyticsBuilder.js^$script,domain=www.khan.co.kr
+www.kmib.co.kr##.banner_count[id^="ad_wrap_group"]
+||edge.naverncp.com/data1/KR/resources/pc/common/js/statistics.js^$script,domain=www.kmib.co.kr
+||statapi.kmib.co.kr/scriptStat/statistics^$domain=www.kmib.co.kr
+www.kookje.co.kr###section_aside a[href*="busan.go.kr"]:has(img)
+www.kookje.co.kr###hs_bnr
+www.kookje.co.kr###main_site dd:has(img[src*="/design/bn_"])
+! 상단·그리드·하단 광고
+koyadong.net##.nav-ad-strip
+koyadong.net##.grid-banner-card
+koyadong.net##.ad-slot
+||koyadong.net/img/ads/$image
+www.kyeonggi.com###ad_wrap_group60, #ad_wrap_group61, #ad_wrap_group62, #ad_wrap_group63
+www.kyeonggi.com###ad_wrap_group17, #ad_wrap_group3
+www.kyeonggi.com###ad_wrap_group1 .cycle-slide:has(a[href*="incheonutd.com"], a[href*="gttc.gtp.or.kr"])
+www.kyeonggi.com##[id^="div-gpt-ad-"]
+||collect.lge.co.kr/api/v1/track^$xhr,domain=www.lge.co.kr
+||lgestore.co.kr/backpg/add_visit_log.cm^$xhr,domain=lgestore.co.kr
+||static.mk.co.kr/*/js/dist/common/gam.js^$script,domain=www.mk.co.kr
+www.mk.co.kr##.ad-slot
+www.munhwa.com##.top-banner:has(.horizon-ad)
+www.munhwa.com##.main-page .horizon-ad:not(.banner-slide)
+www.munhwa.com##.main-page .vertical-ad
+www.munhwa.com##.main-page .bottom-banner-area
+www.munhwa.com##.main-page .bottom-promotion-area
+||uac.munhwa.com//js/sas.js^$script,domain=www.munhwa.com
+||uac.munhwa.com//uac/v1/col^$domain=www.munhwa.com
+||asset.ads.cxp.musinsa.com/ad-assets/$image,domain=www.musinsa.com
+www.musinsa.com##div[data-ad-tracking]:has(> a > img[src^="https://asset.ads.cxp.musinsa.com/ad-assets/"])
+||wimg.naeil.com/svc/banner/$image,domain=www.naeil.com
+www.naeil.com##.top-main-wrap > .horizon-ad
+www.naeil.com##.people-wrap .vertical-ad
+||uac.naeil.com/js/sas.js^$script,domain=www.naeil.com
+||uac.naeil.com/uac/v1/col^$domain=www.naeil.com
+! 카페 클릭 추적
+||cc.naver.com/cc^$ping,domain=cafe.naver.com
+flight.naver.com###TextBanner:has([id^="tm_travel_flight_main_text_banner_"])
+flight.naver.com##[class^="rollingBanner_RollingBanner__"]:has([id^="tm_travel_flight_main_rolling_image_banner_"])
+m.comic.naver.com###naver_glad_da.section_da
+m.entertain.naver.com##[class^="AdBanner_ad_banner__"]
+m.naver.com##.cc_clip_item:has(> [id^="nmap_home_"])
+m.naver.com##.mfcui_BaseGrid_layout.ad_item
+m.naver.com##.mfcui_TmplFeedMixed_template_body_ad
+m.naver.com##li:has(> .mfcui_ModAdBasic_ad_item)
+! 광고가 있는 클립·피드 묶음만 남은 카드 수에 맞춰 한 줄로 배치한다.
+m.naver.com##:is(.cc_clip_list.type_square, .mfcui_TmplFeedMixed_template_body_list, .mfcui_TmplCommonEmphasis_template_body_list):has(> li > :is([id^="nmap_home_"], .mfcui_ModAdBasic_ad_item)):style(display: flex !important; flex-wrap: nowrap !important;)
+m.naver.com##:is(.cc_clip_list.type_square, .mfcui_TmplFeedMixed_template_body_list, .mfcui_TmplCommonEmphasis_template_body_list):has(> li > :is([id^="nmap_home_"], .mfcui_ModAdBasic_ad_item)) > li:style(flex: 1 1 0 !important; min-width: 0 !important;)
+||ssl.pstatic.net/adimg3.search/imp/nx/power/m/$image,domain=m.search.naver.com
+m.sports.naver.com##[class^="AdBanner_ad_banner__"]
+m.stock.naver.com###content > [class^="AdvertisementBanner_article__"]
+m.stock.naver.com###content > [class^="DividingLine_line__"] + [class^="AdvertisementBanner_article__"] + [class^="DividingLine_line__"]
+||map.naver.com/p/api/ads/brand-marker^$xhr,domain=map.naver.com
+||ssl.pstatic.net/adimg3.search/imp/nx/power/pc/$image,domain=search.naver.com
+search.shopping.naver.com###book_list > ul > li[class*="_type_ad"]:has(a[href^="https://ader.naver.com/v1/"])
+! 네이버 증권 PC 세션·성능 로그
+||fe-collector-pinpoint.navercorp.com/api/rum/envelope/DEFAULT/npay-stock-pc^$xhr,domain=stock.naver.com
+! 하단 버드 배너는 웨일 배너와 별도 데이터로 표시된다.
+www.naver.com##.banner_download.type_bird
+! 광고 요청 차단 뒤 남는 피드와 하단의 빈 공간
+www.naver.com###feed li:has(> [id^="pc-main-ad-div-"])
+www.naver.com##.nbanner_area:has(> #veta_time2)
+||rest.news1.kr/v6/ads/banner/main/pc/$xhr,domain=www.news1.kr
+||www.news1.kr/ads/desktop/desktop-main-wing-banner-$subdocument,domain=www.news1.kr
+||image.news1.kr/system/ads_t/$image,domain=www.news1.kr
+www.news1.kr##.slick-slider:has(img.thumb-lg-h250[width="300"])
+www.news1.kr##.col-lg-3-none .justify-content-end.mb-1:has(.n1-slider-prev)
+www.news1.kr##iframe.ad-iframe[src*="/ads/desktop/desktop-main-wing-banner-"]
+||image.newsis.com/h_www/advertise/$image,domain=www.newsis.com
+||img1.newsis.com/h_www/advertise/$image,domain=www.newsis.com
+www.newsis.com##.adBox4
+www.newsis.com##.adBox
+www.newsis.com##.joinCompany:has(img[src*="/h_www/advertise/"])
+www.nocutnews.co.kr##.ad_top1
+www.nocutnews.co.kr##.r_ad1
+www.nocutnews.co.kr##.head_adl
+www.nocutnews.co.kr##.head_adr
+www.nocutnews.co.kr##iframe[src*="//white.contentsfeed.com/RealMedia/ads/"]
+||clogger.nocutnews.co.kr/js/clogger-$script,domain=www.nocutnews.co.kr
+||clogger.nocutnews.co.kr/api/log/save^$domain=www.nocutnews.co.kr
+! 상단 배너 광고
+a101.ohli24.com##.ot-banners
+||a101.ohli24.com/storage/banners/$image
+||api.dp.oliveyoung.co.kr/v1/log/event^$xhr,domain=m.oliveyoung.co.kr|www.oliveyoung.co.kr
+||receiver.ai.oliveyoung.co.kr/rest/logs^$image,domain=m.oliveyoung.co.kr|www.oliveyoung.co.kr
+www.sedaily.com##.vertical-ad
+www.sedaily.com##.horizontal-ad
+||uac.sedaily.com/js/sas.js^$script,domain=www.sedaily.com
+||uac.sedaily.com/uac/v1/col^$domain=www.sedaily.com
+||img.segye.com/static/2019_segye/resources/images/AD/ad/$image,domain=www.segye.com
+www.segye.com##.wing.ad-ph
+www.segye.com##.banner-slot-2
+||www.segye.com/static/*/resources/js/restat/tracker.js^$script,domain=www.segye.com
+||collect.segye.com/collect^$domain=www.segye.com
+||cdn.sisain.co.kr/bannerpop/uploads/js_activity/7.js^$script,domain=www.sisain.co.kr
+||cdn.sisain.co.kr/bannerpop/uploads/js_activity/8.js^$script,domain=www.sisain.co.kr
+www.sisain.co.kr##ins.adsbygoogle
+www.sisain.co.kr##script[src*="/bannerpop/uploads/js_activity/7.js"] + .banner_event_box
+www.sisain.co.kr##script[src*="/bannerpop/uploads/js_activity/8.js"] + .banner_event_box
+||cdn.sisajournal.com/bannerpop/uploads/js_activity/7.js^$script,domain=www.sisajournal.com
+||cdn.sisajournal.com/bannerpop/uploads/js_activity/8.js^$script,domain=www.sisajournal.com
+www.sisajournal.com##script[src*="/bannerpop/uploads/js_activity/7.js"] + .banner_event_box
+www.sisajournal.com##script[src*="/bannerpop/uploads/js_activity/8.js"] + .banner_event_box
+! 상단·양 날개·기사 목록 사이 배너 및 광고 전용 이미지와 지면
+www.sportsseoul.com##div[id^="ad_"]
+||file.sportsseoul.com/svc/banner/$image,domain=www.sportsseoul.com
+||ads.sportsseoul.com/RealMedia/ads/$script,subdocument,domain=www.sportsseoul.com
+! 뉴토끼 상단·상세 배너 광고 묶음
+toki00.com,toki01.com,toki02.com,toki03.com,toki04.com,toki05.com,toki06.com,toki07.com,toki08.com,toki09.com,toki10.com,toki11.com,toki12.com,toki13.com,toki14.com,toki15.com,toki16.com,toki17.com,toki18.com,toki19.com,toki20.com,toki21.com,toki22.com,toki23.com,toki24.com,toki25.com,toki26.com,toki27.com,toki28.com,toki29.com,toki30.com,toki31.com,toki32.com,toki33.com,toki34.com,toki35.com,toki36.com,toki37.com,toki38.com,toki39.com,toki40.com,toki41.com,toki42.com,toki43.com,toki44.com,toki45.com,toki46.com,toki47.com,toki48.com,toki49.com,toki50.com,toki51.com,toki52.com,toki53.com,toki54.com,toki55.com,toki56.com,toki57.com,toki58.com,toki59.com,toki60.com,toki61.com,toki62.com,toki63.com,toki64.com,toki65.com,toki66.com,toki67.com,toki68.com,toki69.com,toki70.com,toki71.com,toki72.com,toki73.com,toki74.com,toki75.com,toki76.com,toki77.com,toki78.com,toki79.com,toki80.com,toki81.com,toki82.com,toki83.com,toki84.com,toki85.com,toki86.com,toki87.com,toki88.com,toki89.com,toki90.com,toki91.com,toki92.com,toki93.com,toki94.com,toki95.com,toki96.com,toki97.com,toki98.com,toki99.com##section[data-br]
+! 닫기 전에 화면을 덮는 팝업 광고 오버레이
+toki00.com,toki01.com,toki02.com,toki03.com,toki04.com,toki05.com,toki06.com,toki07.com,toki08.com,toki09.com,toki10.com,toki11.com,toki12.com,toki13.com,toki14.com,toki15.com,toki16.com,toki17.com,toki18.com,toki19.com,toki20.com,toki21.com,toki22.com,toki23.com,toki24.com,toki25.com,toki26.com,toki27.com,toki28.com,toki29.com,toki30.com,toki31.com,toki32.com,toki33.com,toki34.com,toki35.com,toki36.com,toki37.com,toki38.com,toki39.com,toki40.com,toki41.com,toki42.com,toki43.com,toki44.com,toki45.com,toki46.com,toki47.com,toki48.com,toki49.com,toki50.com,toki51.com,toki52.com,toki53.com,toki54.com,toki55.com,toki56.com,toki57.com,toki58.com,toki59.com,toki60.com,toki61.com,toki62.com,toki63.com,toki64.com,toki65.com,toki66.com,toki67.com,toki68.com,toki69.com,toki70.com,toki71.com,toki72.com,toki73.com,toki74.com,toki75.com,toki76.com,toki77.com,toki78.com,toki79.com,toki80.com,toki81.com,toki82.com,toki83.com,toki84.com,toki85.com,toki86.com,toki87.com,toki88.com,toki89.com,toki90.com,toki91.com,toki92.com,toki93.com,toki94.com,toki95.com,toki96.com,toki97.com,toki98.com,toki99.com##[data-pm-ov]
+! whoas.xyz 실시간 접속·페이지뷰 분석 스크립트와 비콘
+||whoas.xyz^$domain=toki00.com|toki01.com|toki02.com|toki03.com|toki04.com|toki05.com|toki06.com|toki07.com|toki08.com|toki09.com|toki10.com|toki11.com|toki12.com|toki13.com|toki14.com|toki15.com|toki16.com|toki17.com|toki18.com|toki19.com|toki20.com|toki21.com|toki22.com|toki23.com|toki24.com|toki25.com|toki26.com|toki27.com|toki28.com|toki29.com|toki30.com|toki31.com|toki32.com|toki33.com|toki34.com|toki35.com|toki36.com|toki37.com|toki38.com|toki39.com|toki40.com|toki41.com|toki42.com|toki43.com|toki44.com|toki45.com|toki46.com|toki47.com|toki48.com|toki49.com|toki50.com|toki51.com|toki52.com|toki53.com|toki54.com|toki55.com|toki56.com|toki57.com|toki58.com|toki59.com|toki60.com|toki61.com|toki62.com|toki63.com|toki64.com|toki65.com|toki66.com|toki67.com|toki68.com|toki69.com|toki70.com|toki71.com|toki72.com|toki73.com|toki74.com|toki75.com|toki76.com|toki77.com|toki78.com|toki79.com|toki80.com|toki81.com|toki82.com|toki83.com|toki84.com|toki85.com|toki86.com|toki87.com|toki88.com|toki89.com|toki90.com|toki91.com|toki92.com|toki93.com|toki94.com|toki95.com|toki96.com|toki97.com|toki98.com|toki99.com
+! 토스증권 행동·성능 로그
+||wts-lc.tossinvest.com/api/v2/log/bulk^$xhr,domain=www.tossinvest.com
+||wts-lc.tossinvest.com/api/v1/perf-log/bulk^$xhr,domain=www.tossinvest.com
+||gw-ad.tving.com/v1/events^$xhr,domain=www.tving.com
+||tving-tr.moloco.com/rtb/imp^$xhr,domain=www.tving.com
+||gw.tving.com/ad/display-ads/banner^$xhr,domain=www.tving.com
+||gw.tving.com/ad/outstream^$xhr,domain=www.tving.com
+||mas.tving.com/*/creative/$image,domain=www.tving.com
+tvwiki00.com,tvwiki01.com,tvwiki02.com,tvwiki03.com,tvwiki04.com,tvwiki05.com,tvwiki06.com,tvwiki07.com,tvwiki08.com,tvwiki09.com,tvwiki10.com,tvwiki11.com,tvwiki12.com,tvwiki13.com,tvwiki14.com,tvwiki15.com,tvwiki16.com,tvwiki17.com,tvwiki18.com,tvwiki19.com,tvwiki20.com,tvwiki21.com,tvwiki22.com,tvwiki23.com,tvwiki24.com,tvwiki25.com,tvwiki26.com,tvwiki27.com,tvwiki28.com,tvwiki29.com,tvwiki30.com,tvwiki31.com,tvwiki32.com,tvwiki33.com,tvwiki34.com,tvwiki35.com,tvwiki36.com,tvwiki37.com,tvwiki38.com,tvwiki39.com,tvwiki40.com,tvwiki41.com,tvwiki42.com,tvwiki43.com,tvwiki44.com,tvwiki45.com,tvwiki46.com,tvwiki47.com,tvwiki48.com,tvwiki49.com,tvwiki50.com,tvwiki51.com,tvwiki52.com,tvwiki53.com,tvwiki54.com,tvwiki55.com,tvwiki56.com,tvwiki57.com,tvwiki58.com,tvwiki59.com,tvwiki60.com,tvwiki61.com,tvwiki62.com,tvwiki63.com,tvwiki64.com,tvwiki65.com,tvwiki66.com,tvwiki67.com,tvwiki68.com,tvwiki69.com,tvwiki70.com,tvwiki71.com,tvwiki72.com,tvwiki73.com,tvwiki74.com,tvwiki75.com,tvwiki76.com,tvwiki77.com,tvwiki78.com,tvwiki79.com,tvwiki80.com,tvwiki81.com,tvwiki82.com,tvwiki83.com,tvwiki84.com,tvwiki85.com,tvwiki86.com,tvwiki87.com,tvwiki88.com,tvwiki89.com,tvwiki90.com,tvwiki91.com,tvwiki92.com,tvwiki93.com,tvwiki94.com,tvwiki95.com,tvwiki96.com,tvwiki97.com,tvwiki98.com,tvwiki99.com###advertiseMain.pp-container
+/index.php/ajax/hits?*type=update^$xhr,~third-party,domain=tvwiki00.com|tvwiki01.com|tvwiki02.com|tvwiki03.com|tvwiki04.com|tvwiki05.com|tvwiki06.com|tvwiki07.com|tvwiki08.com|tvwiki09.com|tvwiki10.com|tvwiki11.com|tvwiki12.com|tvwiki13.com|tvwiki14.com|tvwiki15.com|tvwiki16.com|tvwiki17.com|tvwiki18.com|tvwiki19.com|tvwiki20.com|tvwiki21.com|tvwiki22.com|tvwiki23.com|tvwiki24.com|tvwiki25.com|tvwiki26.com|tvwiki27.com|tvwiki28.com|tvwiki29.com|tvwiki30.com|tvwiki31.com|tvwiki32.com|tvwiki33.com|tvwiki34.com|tvwiki35.com|tvwiki36.com|tvwiki37.com|tvwiki38.com|tvwiki39.com|tvwiki40.com|tvwiki41.com|tvwiki42.com|tvwiki43.com|tvwiki44.com|tvwiki45.com|tvwiki46.com|tvwiki47.com|tvwiki48.com|tvwiki49.com|tvwiki50.com|tvwiki51.com|tvwiki52.com|tvwiki53.com|tvwiki54.com|tvwiki55.com|tvwiki56.com|tvwiki57.com|tvwiki58.com|tvwiki59.com|tvwiki60.com|tvwiki61.com|tvwiki62.com|tvwiki63.com|tvwiki64.com|tvwiki65.com|tvwiki66.com|tvwiki67.com|tvwiki68.com|tvwiki69.com|tvwiki70.com|tvwiki71.com|tvwiki72.com|tvwiki73.com|tvwiki74.com|tvwiki75.com|tvwiki76.com|tvwiki77.com|tvwiki78.com|tvwiki79.com|tvwiki80.com|tvwiki81.com|tvwiki82.com|tvwiki83.com|tvwiki84.com|tvwiki85.com|tvwiki86.com|tvwiki87.com|tvwiki88.com|tvwiki89.com|tvwiki90.com|tvwiki91.com|tvwiki92.com|tvwiki93.com|tvwiki94.com|tvwiki95.com|tvwiki96.com|tvwiki97.com|tvwiki98.com|tvwiki99.com
+||web-api.univstore.com/api/v1/banners/impression^$xhr,domain=www.univstore.com
+||www.univstore.com/mp/track^$xhr,domain=www.univstore.com
+||event-api.univstore.com/api/v1/events^$xhr,domain=www.univstore.com
+||www.yeongnam.com/web/comm/_counter_check.php^$subdocument,domain=www.yeongnam.com
+www.yeongnam.com##.main-aside-ad li:has(#ad_1109, #ad_332)
+www.yeongnam.com##.banner-box li.banner:has(img[id^="ad_"]):not(:has(a[href*="yeongnam.com"]))
+||media.yonhapnewstv.co.kr/ad/$image,domain=www.yonhapnewstv.co.kr
+||media.yonhapnewstv.co.kr/banner/$image,domain=www.yonhapnewstv.co.kr
+www.yonhapnewstv.co.kr##.main-banner-ad
+www.yonhapnewstv.co.kr##.culturesports .aside-banner
+www.yonhapnewstv.co.kr##.main-banner-03
+www.yonhapnewstv.co.kr##.main-banner-04
 ! uBlock Origin 전용 규칙
