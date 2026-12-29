@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 import { chromium } from 'playwright';
 import { buildUserscript } from '../../userscript/src/build.ts';
 
-test('userscript blocks Meta and PostHog before transmission without filtering storefront requests', async t => {
+async function analyticsPage(t: TestContext) {
   const dir = mkdtempSync(join(tmpdir(), 'analytics-'));
   t.after(() => rmSync(dir, { recursive: true }));
   const path = join(dir, 'test.user.js');
@@ -25,6 +25,11 @@ test('userscript blocks Meta and PostHog before transmission without filtering s
     requests.push(new URL(request.url()).pathname);
     await route.fulfill({ contentType: 'text/plain', body: 'ok' });
   });
+  return { page, requests };
+}
+
+test('userscript blocks Meta and PostHog before transmission without filtering storefront requests', async t => {
+  const { page, requests } = await analyticsPage(t);
   await page.goto('https://shop.test/');
 
   const calls = await page.evaluate(() => {
@@ -122,4 +127,60 @@ test('userscript blocks Meta and PostHog before transmission without filtering s
     statuses: ['rejected', 'rejected', 'rejected', 'rejected', 'fulfilled', 'fulfilled', 'fulfilled', 'fulfilled'],
   });
   assert.deepEqual(requests.sort(), ['/events', '/graphql', '/orders', '/other/e/', '/proxy/checkout']);
+});
+
+test('Gemini blocks only passive impressions, preserving feedback and shared GraphQL requests', async t => {
+  const { page, requests } = await analyticsPage(t);
+  const endpoint = '/_/BardChatUi/graphql/schemas/GEMINI_WEB_GRAPHQL/executeQuery';
+  const impression = { engagementType: 'ENGAGEMENT_IMPRESSION' };
+  const campaign = { engagements: [impression] };
+  const feedback = { bardFeedback: 'BARD_FEEDBACK_UNSPECIFIED', miroTelemetry: { signalType: 'IMPRESSIONS' } };
+  const body = (request: object) => JSON.stringify({ variables: { request } });
+  await page.goto('https://gemini.google.com/app');
+  const blocked = await page.evaluate(
+    async ({ endpoint, campaign, feedback }) => {
+      const url = new URL(endpoint, location.origin);
+      const method = 'POST';
+      const results = await Promise.allSettled([
+        fetch(endpoint, { method, body: campaign }),
+        fetch(url, { method, body: feedback }),
+        fetch(new Request(url, { method, body: feedback })),
+        fetch(endpoint, { method, body: new TextEncoder().encode(campaign) }),
+        fetch(endpoint, { method, body: new Blob([feedback]) }),
+      ]);
+      return results.map(result => result.status);
+    },
+    { endpoint, campaign: body(campaign), feedback: body(feedback) },
+  );
+  assert.deepEqual(blocked, Array(5).fill('rejected'));
+  assert.deepEqual(requests, []);
+
+  const allowed = [
+    body({ ...feedback, bardFeedback: 'THUMBS_UP' }),
+    body({ ...feedback, miroTelemetry: { signalType: 'CLICK' } }),
+    body({ engagements: [impression, { engagementType: 'ENGAGEMENT_CLICK' }] }),
+    body({ engagements: [] }),
+    body({ prompt: 'ENGAGEMENT_IMPRESSION' }),
+    '{',
+  ];
+  const sent: string[] = [];
+  page.on('request', request => sent.push(request.postData() ?? ''));
+  await page.evaluate(
+    async ({ endpoint, allowed, campaign }) => {
+      const url = new URL(endpoint, location.origin);
+      for (const body of allowed) await fetch(new Request(url, { method: 'POST', body }));
+      await fetch(endpoint, { method: 'PUT', body: campaign });
+      await fetch('/other', { method: 'POST', body: campaign });
+      await fetch(endpoint);
+    },
+    { endpoint, allowed, campaign: body(campaign) },
+  );
+  assert.deepEqual(sent, [...allowed, body(campaign), body(campaign), '']);
+
+  await page.goto('https://other.google.com/app');
+  await page.evaluate(({ endpoint, body }) => fetch(endpoint, { method: 'POST', body }), {
+    endpoint,
+    body: body(campaign),
+  });
+  assert.equal(sent.at(-1), body(campaign));
 });

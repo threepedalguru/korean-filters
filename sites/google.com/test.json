@@ -1,0 +1,4 @@
+{
+  "page": "https://gemini.google.com/app",
+  "visible": ["main", "[role=textbox]"]
+}

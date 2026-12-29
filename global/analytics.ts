@@ -1,8 +1,9 @@
+import { filterGeminiFetch } from '../sites/google.com/gemini.ts';
 import { trackingBody, trackingUrl } from './analytics-matcher.ts';
 import { installMetaHooks, installPostHogHooks } from './analytics-sdk.ts';
 
 function installRequestHooks() {
-  const nativeFetch = window.fetch;
+  const nativeFetch = location.hostname === 'gemini.google.com' ? filterGeminiFetch(window.fetch) : window.fetch;
   window.fetch = function (input, init) {
     if (trackingUrl(input instanceof Request ? input.url : input) || trackingBody(init?.body)) {
       return Promise.reject(new TypeError('Failed to fetch'));
