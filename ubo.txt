@@ -1,0 +1,35 @@
+[Adblock Plus 2.0]
+! Title: korean-filters — uBlock Origin
+! Version: 0.1.0.1798550799
+! 세 제품에 공통으로 적용할 네트워크 규칙
+! Ad-Shield: 유저스크립트가 로더를 선제 제거한다. 탐지·복구 요청만 남겨 둔다.
+||ad-delivery.net^$image,xhr
+||error-report.com^$subdocument,xhr
+||css-load.com/script/$script
+||html-load.com/script/$script
+||content-loader.com/script/$script
+||css-load.cc/script/$script
+||html-load.cc/script/$script
+||content-loader.cc/script/$script
+! 세 제품에 공통으로 적용할 요소 숨김 규칙
+! 뉴토끼 상단·상세 배너 광고 묶음
+toki00.com,toki01.com,toki02.com,toki03.com,toki04.com,toki05.com,toki06.com,toki07.com,toki08.com,toki09.com,toki10.com,toki11.com,toki12.com,toki13.com,toki14.com,toki15.com,toki16.com,toki17.com,toki18.com,toki19.com,toki20.com,toki21.com,toki22.com,toki23.com,toki24.com,toki25.com,toki26.com,toki27.com,toki28.com,toki29.com,toki30.com,toki31.com,toki32.com,toki33.com,toki34.com,toki35.com,toki36.com,toki37.com,toki38.com,toki39.com,toki40.com,toki41.com,toki42.com,toki43.com,toki44.com,toki45.com,toki46.com,toki47.com,toki48.com,toki49.com,toki50.com,toki51.com,toki52.com,toki53.com,toki54.com,toki55.com,toki56.com,toki57.com,toki58.com,toki59.com,toki60.com,toki61.com,toki62.com,toki63.com,toki64.com,toki65.com,toki66.com,toki67.com,toki68.com,toki69.com,toki70.com,toki71.com,toki72.com,toki73.com,toki74.com,toki75.com,toki76.com,toki77.com,toki78.com,toki79.com,toki80.com,toki81.com,toki82.com,toki83.com,toki84.com,toki85.com,toki86.com,toki87.com,toki88.com,toki89.com,toki90.com,toki91.com,toki92.com,toki93.com,toki94.com,toki95.com,toki96.com,toki97.com,toki98.com,toki99.com##section[data-br]
+! 닫기 전에 화면을 덮는 팝업 광고 오버레이
+toki00.com,toki01.com,toki02.com,toki03.com,toki04.com,toki05.com,toki06.com,toki07.com,toki08.com,toki09.com,toki10.com,toki11.com,toki12.com,toki13.com,toki14.com,toki15.com,toki16.com,toki17.com,toki18.com,toki19.com,toki20.com,toki21.com,toki22.com,toki23.com,toki24.com,toki25.com,toki26.com,toki27.com,toki28.com,toki29.com,toki30.com,toki31.com,toki32.com,toki33.com,toki34.com,toki35.com,toki36.com,toki37.com,toki38.com,toki39.com,toki40.com,toki41.com,toki42.com,toki43.com,toki44.com,toki45.com,toki46.com,toki47.com,toki48.com,toki49.com,toki50.com,toki51.com,toki52.com,toki53.com,toki54.com,toki55.com,toki56.com,toki57.com,toki58.com,toki59.com,toki60.com,toki61.com,toki62.com,toki63.com,toki64.com,toki65.com,toki66.com,toki67.com,toki68.com,toki69.com,toki70.com,toki71.com,toki72.com,toki73.com,toki74.com,toki75.com,toki76.com,toki77.com,toki78.com,toki79.com,toki80.com,toki81.com,toki82.com,toki83.com,toki84.com,toki85.com,toki86.com,toki87.com,toki88.com,toki89.com,toki90.com,toki91.com,toki92.com,toki93.com,toki94.com,toki95.com,toki96.com,toki97.com,toki98.com,toki99.com##[data-pm-ov]
+! whoas.xyz 실시간 접속·페이지뷰 분석 스크립트와 비콘
+||whoas.xyz^$domain=toki00.com|toki01.com|toki02.com|toki03.com|toki04.com|toki05.com|toki06.com|toki07.com|toki08.com|toki09.com|toki10.com|toki11.com|toki12.com|toki13.com|toki14.com|toki15.com|toki16.com|toki17.com|toki18.com|toki19.com|toki20.com|toki21.com|toki22.com|toki23.com|toki24.com|toki25.com|toki26.com|toki27.com|toki28.com|toki29.com|toki30.com|toki31.com|toki32.com|toki33.com|toki34.com|toki35.com|toki36.com|toki37.com|toki38.com|toki39.com|toki40.com|toki41.com|toki42.com|toki43.com|toki44.com|toki45.com|toki46.com|toki47.com|toki48.com|toki49.com|toki50.com|toki51.com|toki52.com|toki53.com|toki54.com|toki55.com|toki56.com|toki57.com|toki58.com|toki59.com|toki60.com|toki61.com|toki62.com|toki63.com|toki64.com|toki65.com|toki66.com|toki67.com|toki68.com|toki69.com|toki70.com|toki71.com|toki72.com|toki73.com|toki74.com|toki75.com|toki76.com|toki77.com|toki78.com|toki79.com|toki80.com|toki81.com|toki82.com|toki83.com|toki84.com|toki85.com|toki86.com|toki87.com|toki88.com|toki89.com|toki90.com|toki91.com|toki92.com|toki93.com|toki94.com|toki95.com|toki96.com|toki97.com|toki98.com|toki99.com
+! Ad-Shield: css-load.com stays reachable for the userscript (loader token + site CSS)
+@@||css-load.com/loader.min.js$script,xhr,domain=dogdrip.net
+@@||css-load.com/resources/dogdrip.net-css-bd-2$stylesheet,xhr,domain=dogdrip.net
+||html-load.com^$script,xhr,domain=dogdrip.net
+||content-loader.com^$script,xhr,domain=dogdrip.net
+||img-load.com^$script,xhr,domain=dogdrip.net
+||07c225f3.online^$script,domain=dogdrip.net
+||ad-delivery.net^$image,xhr,domain=dogdrip.net
+||error-report.com^$subdocument,xhr,domain=dogdrip.net
+www.dogdrip.net##.ddnad
+www.dogdrip.net##.clayerbox-left
+www.dogdrip.net##.clayerbox-left-ad
+www.dogdrip.net##.clayerbox-right-ad
+www.dogdrip.net##iframe[src*="error-report.com"]
+! uBlock Origin 전용 규칙
