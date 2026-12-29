@@ -1,0 +1,4 @@
+! 상단 배너 광고
+funbe.org##.mobile-banner > div[class^="main_top_bann"]
+funbe.org##.mobile-banner div.banner_m
+||funbe.org/images_fb/$image

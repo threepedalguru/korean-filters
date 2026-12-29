@@ -1,0 +1,14 @@
+{
+  "page": "https://001.blacktoon573.com/",
+  "block": [
+    { "url": "https://djs.gotubex.com/poster_js/22.js?v=20261225", "type": "script" },
+    { "url": "https://djs.gotubex.com/poster_js/25.js?v=20261225", "type": "script" },
+    { "url": "https://djs.gotubex.com/poster_js/26.js?v=20261225", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://djs.gotubex.com/data/top.js?s=202612300326", "type": "script" },
+    { "url": "https://bjst.gotubex.com/webtoon_1.js?s=202612300326", "type": "script" }
+  ],
+  "hide": ["a.nav-link[target='_blank']"],
+  "visible": ["header.container-full"]
+}

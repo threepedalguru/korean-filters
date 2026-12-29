@@ -1,0 +1,12 @@
+{
+  "page": "https://kr.javharu.com/",
+  "block": [
+    { "url": "https://kr.javharu.com/api/media/ad/evol50-1222-376c6e868e72.gif", "type": "image" },
+    { "url": "https://a.magsrv.com/ad-provider.js", "type": "script" },
+    { "url": "https://s.magsrv.com/v1/api.php", "type": "xmlhttprequest" },
+    { "url": "https://koads.net/media/house/evol22-250evadu-3-2b22a62f45.gif", "type": "image" }
+  ],
+  "allow": [
+    { "url": "https://d.surrit.com/fc2-ppv-4993446/cover-n.jpg", "type": "image" }
+  ]
+}

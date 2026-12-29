@@ -1,0 +1,2 @@
+! 상단 배너 광고 이미지
+||kr.javharu.com/api/media/ad/$image

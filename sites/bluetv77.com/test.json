@@ -1,0 +1,5 @@
+{
+  "page": "https://bluetv77.com/",
+  "hide": [".top-img-posian", "a.btn-warning"],
+  "visible": ["main.container"]
+}

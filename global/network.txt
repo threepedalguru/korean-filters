@@ -128,3 +128,7 @@
 ||match.adsrvr.org/track/$image
 ||astg.widerplanet.com/delivery/wpp.php^$image
 ||api.dable.io/rlog/$script,image,xhr
+
+! koads·magsrv 광고 (koyadong, javharu)
+||magsrv.com^$domain=koyadong.net|javharu.com
+||koads.net^$image,domain=koyadong.net|javharu.com

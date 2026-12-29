@@ -1,0 +1,11 @@
+{
+  "page": "https://a101.ohli24.com/",
+  "block": [
+    { "url": "https://a101.ohli24.com/storage/banners/evol50-20261222-dragon-300x100.gif", "type": "image" }
+  ],
+  "allow": [
+    { "url": "https://a101.ohli24.com/storage/covers/2666-890f5e7dc8.jpg", "type": "image" }
+  ],
+  "hide": [".ot-banners"],
+  "visible": ["header.oh-lnb"]
+}

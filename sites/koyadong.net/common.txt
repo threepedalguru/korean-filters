@@ -1,0 +1,5 @@
+! 상단·그리드·하단 광고
+koyadong.net##.nav-ad-strip
+koyadong.net##.grid-banner-card
+koyadong.net##.ad-slot
+||koyadong.net/img/ads/$image

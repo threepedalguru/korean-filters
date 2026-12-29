@@ -1,0 +1,5 @@
+! 상단 메뉴 광고 링크 (보증토토·인증업체·블루티비)
+||djs.gotubex.com/poster_js/22.js^$script,domain=blacktoon571.com
+||djs.gotubex.com/poster_js/25.js^$script,domain=blacktoon571.com
+||djs.gotubex.com/poster_js/26.js^$script,domain=blacktoon571.com
+blacktoon571.com##a.nav-link[target="_blank"]

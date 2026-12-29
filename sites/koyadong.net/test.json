@@ -1,0 +1,14 @@
+{
+  "page": "https://x02.koyadong.net/",
+  "block": [
+    { "url": "https://x02.koyadong.net/img/ads/2790da254db7a0724bcb0725d703a032.webp", "type": "image" },
+    { "url": "https://a.magsrv.com/ad-provider.js", "type": "script" },
+    { "url": "https://s.magsrv.com/v1/api.php", "type": "xmlhttprequest" },
+    { "url": "https://koads.net/media/house/evol22-250evadu-3-2b22a62f45.gif", "type": "image" }
+  ],
+  "allow": [
+    { "url": "https://thumb-cdn77.xvideos-cdn.com/01f94ad3-78c4-407f-888a-d3b152e63e6e/0/xv_3_t.jpg", "type": "image" }
+  ],
+  "hide": [".nav-ad-strip", ".grid-banner-card", ".ad-slot"],
+  "visible": ["main"]
+}

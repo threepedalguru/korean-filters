@@ -1,0 +1,11 @@
+{
+  "page": "https://021.funbe.org/",
+  "block": [
+    { "url": "https://021.funbe.org/images_fb/yesbet%20460x120_2.gif", "type": "image" }
+  ],
+  "allow": [
+    { "url": "https://021.funbe.org/data/wtoon/thumb-20261229_235855_27313_150x150.jpg", "type": "image" }
+  ],
+  "hide": [".mobile-banner div.banner_m", ".mobile-banner > div[class^='main_top_bann']"],
+  "visible": ["nav.navbar"]
+}

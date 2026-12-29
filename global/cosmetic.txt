@@ -1,1 +1,3 @@
 ! 세 제품에 공통으로 적용할 요소 숨김 규칙
+! javharu 상단 배너 광고 묶음
+kr.javharu.com##div.mt-5.mb-0.w-full.bg-bg

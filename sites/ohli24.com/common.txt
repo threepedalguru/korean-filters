@@ -1,0 +1,3 @@
+! 상단 배너 광고
+a101.ohli24.com##.ot-banners
+||a101.ohli24.com/storage/banners/$image
