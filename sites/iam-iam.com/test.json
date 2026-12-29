@@ -1,0 +1,42 @@
+[
+  {
+    "page": "https://iam-iam.com/",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [
+      { "url": "https://iam-iam.com/ingest/array/example/config.js", "type": "script" },
+      { "url": "https://iam-iam.com/ingest/static/1.450.1/surveys.js", "type": "script" },
+      { "url": "https://iam-iam.com/ingest/e/", "type": "xmlhttprequest" },
+      { "url": "https://connect.facebook.net/en_US/fbevents.js", "type": "script" },
+      { "url": "https://connect.facebook.net/signals/config/1", "type": "script" },
+      { "url": "https://www.facebook.com/tr/?ev=PageView", "type": "image" },
+      { "url": "https://o4510418650464256.ingest.us.sentry.io/api/1/envelope/", "type": "xmlhttprequest" },
+      { "url": "https://api.channel.io/front/v8/channels/1/events", "type": "xmlhttprequest" },
+      { "url": "https://cdn.channel.io/plugin/ch-plugin-core.12345678.vendor-datadog.js", "type": "script" },
+      { "url": "https://browser-intake-datadoghq.com/api/v2/rum", "type": "other" },
+      { "url": "https://browser-intake-datadoghq.com/api/v2/logs", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://iam-iam.com/_next/static/immutable/chunks/main.js", "type": "script" },
+      { "url": "https://v2-api.iam-iam.com/graphql", "type": "xmlhttprequest" },
+      { "url": "https://cdn.channel.io/plugin/ch-plugin-web.js", "type": "script" },
+      { "url": "https://cdn.channel.io/plugin/ch-plugin-core.12345678.vendor.js", "type": "script" },
+      { "url": "https://api.channel.io/front/v8/elastic/plugins/example/boot", "type": "xmlhttprequest" }
+    ],
+    "visible": ["main section[aria-label='맞춤 영양제 만들기']:has(button img)", "main a[href='/products']", "main a[href='/cart']"]
+  },
+  {
+    "page": "https://iam-iam.com/product/FM2308090001",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [
+      { "url": "https://iam-iam.com/ingest/e/", "type": "other" },
+      { "url": "https://www.facebook.com/tr/?ev=ViewContent", "type": "image" },
+      { "url": "https://pixel.iam-iam.com/events/1", "type": "xmlhttprequest" },
+      { "url": "https://p9d7yl57za5z.cloud.run/events/1", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://iam-iam.com/cart", "type": "xmlhttprequest" },
+      { "url": "https://cdn.monolabs.io/products/FM2308090001/tablet.png", "type": "image" }
+    ],
+    "visible": ["main h1", "main a[href='/cart']"]
+  }
+]

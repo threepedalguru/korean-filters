@@ -1,0 +1,8 @@
+! PostHog 설정·스크립트와 이벤트는 같은 출처의 프록시를 거친다.
+||iam-iam.com/ingest/$domain=iam-iam.com
+
+! 자체 전환 게이트웨이
+||pixel.iam-iam.com/events/$xhr,domain=iam-iam.com
+
+! 채널톡의 Datadog 연동 모듈
+||cdn.channel.io/plugin/ch-plugin-core.*.vendor-datadog.js^$script,domain=iam-iam.com
