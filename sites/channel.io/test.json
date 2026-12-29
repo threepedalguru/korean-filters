@@ -2,10 +2,17 @@
   "page": "https://channel.io/kr",
   "products": ["adguard", "ubo", "wblock"],
   "block": [
+    { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+    { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" },
+    { "url": "https://www.clarity.ms/tag/example", "type": "script" },
+    { "url": "https://h.clarity.ms/collect", "type": "other" },
+    { "url": "https://connect.facebook.net/en_US/fbevents.js", "type": "script" },
     { "url": "https://api.channel.io/front/v8/channels/2/events", "type": "xmlhttprequest" },
     { "url": "https://api.channel.io/front/v9/channels/123/events?batch=1", "type": "other" }
   ],
   "allow": [
+    { "url": "https://www.googletagmanager.com/gtm.js", "type": "script" },
+    { "url": "https://cdn.channel.io/plugin/ch-plugin-web.js", "type": "script" },
     { "url": "https://api.channel.io/front/v8/elastic/plugins/example/boot", "type": "xmlhttprequest" },
     { "url": "https://api.channel.io/front/v8/channels/2/operations", "type": "xmlhttprequest" },
     { "url": "https://api.channel.io/front/v7/channels/2/suggested-questions", "type": "xmlhttprequest" }

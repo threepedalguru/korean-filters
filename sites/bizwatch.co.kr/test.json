@@ -9,6 +9,7 @@
     { "url": "https://connect.facebook.net/en_US/fbevents.js", "type": "script" },
     { "url": "https://bc.ds.kakao.com/bc", "type": "xmlhttprequest" },
     { "url": "https://t1.daumcdn.net/adfit/static/kp.js", "type": "script" },
+    { "url": "https://static.cloudflareinsights.com/beacon.min.js/example", "type": "script" },
     { "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js", "type": "script" },
     { "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", "type": "script" },
     { "url": "https://analytics.google.com/g/collect", "type": "xmlhttprequest" }

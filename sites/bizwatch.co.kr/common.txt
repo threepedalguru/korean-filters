@@ -1,8 +1,5 @@
 ||cdn.bizwatch.co.kr/ads/$image,domain=news.bizwatch.co.kr
-||ad.ad4989.co.kr/cgi-bin/PelicanC.dll^$script,subdocument,domain=news.bizwatch.co.kr
 ||js.ad4989.co.kr/common/js/tend.js^$script,domain=news.bizwatch.co.kr
 news.bizwatch.co.kr##.ad_bizwatch_title
 news.bizwatch.co.kr##.right_bnr
-||t1.daumcdn.net/adfit/static/kp.js^$script,domain=news.bizwatch.co.kr
 ||static.hotjar.com/c/$script,domain=news.bizwatch.co.kr
-||static.cloudflareinsights.com/beacon.min.js$script,domain=news.bizwatch.co.kr

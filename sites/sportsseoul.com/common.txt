@@ -2,4 +2,3 @@
 www.sportsseoul.com##div[id^="ad_"]
 ||file.sportsseoul.com/svc/banner/$image,domain=www.sportsseoul.com
 ||ads.sportsseoul.com/RealMedia/ads/$script,subdocument,domain=www.sportsseoul.com
-||ad.ad4989.co.kr/cgi-bin/PelicanC.dll^$script,subdocument,domain=www.sportsseoul.com

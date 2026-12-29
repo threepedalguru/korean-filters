@@ -4,7 +4,6 @@
 www.joongang.co.kr##.ad_wrap
 www.joongang.co.kr##.innolab_wrap
 www.joongang.co.kr##footer .promotion
-||t1.kakaocdn.net/kas/static/kp.js^$script,domain=www.joongang.co.kr
 ||cast.imp.joins.com/trac^$xhr,domain=www.joongang.co.kr
 ||cast.imp.joins.com/persona.js^$script,domain=www.joongang.co.kr
 ||lake.joongang.co.kr/jalake.min.js^$script,domain=www.joongang.co.kr

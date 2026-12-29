@@ -15,75 +15,99 @@
 ! 통합검색·도서 광고 노출 요청
 ||ader.naver.com/v1/$image,xhr,domain=search.naver.com|search.shopping.naver.com
 
-! 언론사 방문·전환 측정. 사이트에서 관찰한 태그와 전송 경로만 지정한다.
-||www.googletagmanager.com/gtag/$script,domain=biz.chosun.com|biz.heraldcorp.com|isplus.com|news.bizwatch.co.kr|news.jtbc.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.dailian.co.kr|www.donga.com|www.dt.co.kr|www.edaily.co.kr|www.etnews.com|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.imaeil.com|www.incheonilbo.com|www.inews24.com|www.inews365.com|www.jejusori.net|www.jjan.kr|www.jnilbo.com|www.joongang.co.kr|www.kado.net|www.khan.co.kr|www.kmib.co.kr|www.kookje.co.kr|www.kyeonggi.com|www.mk.co.kr|www.munhwa.com|www.naeil.com|www.news1.kr|www.newsis.com|www.nocutnews.co.kr|www.sedaily.com|www.segye.com|www.sisain.co.kr|www.sisajournal.com|www.sportsseoul.com|www.yeongnam.com|www.yonhapnewstv.co.kr
+! Google 방문·전환 측정. 일반 태그도 실행하는 GTM 컨테이너는 확인한 사이트에만 적용한다.
+||www.googletagmanager.com/gtag/$script
 ||www.googletagmanager.com/gtm.js^$script,domain=biz.chosun.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.dailian.co.kr|www.donga.com|www.etnews.com|www.etoday.co.kr|www.hankyung.com|www.imaeil.com|www.jejusori.net|www.jnilbo.com|www.joongang.co.kr|www.khan.co.kr|www.mk.co.kr|www.munhwa.com|www.naeil.com|www.news1.kr|www.newsis.com|www.nocutnews.co.kr|www.sedaily.com|www.segye.com
-||google-analytics.com^$domain=biz.chosun.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.dailian.co.kr|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.incheonilbo.com|www.inews365.com|www.jejusori.net|www.jnilbo.com|www.kado.net|www.kookje.co.kr|www.munhwa.com|www.naeil.com|www.newsis.com|www.nocutnews.co.kr|www.sportsseoul.com
-||analytics.google.com/g/collect^$domain=biz.chosun.com|biz.heraldcorp.com|isplus.com|news.bizwatch.co.kr|news.jtbc.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.dailian.co.kr|www.donga.com|www.dt.co.kr|www.edaily.co.kr|www.etnews.com|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.imaeil.com|www.incheonilbo.com|www.inews24.com|www.inews365.com|www.jejusori.net|www.jjan.kr|www.jnilbo.com|www.joongang.co.kr|www.kado.net|www.khan.co.kr|www.kmib.co.kr|www.kyeonggi.com|www.mk.co.kr|www.munhwa.com|www.naeil.com|www.news1.kr|www.sedaily.com|www.segye.com|www.sisain.co.kr|www.sisajournal.com|www.yeongnam.com|www.yonhapnewstv.co.kr
-||www.google.com/g/collect^$domain=biz.chosun.com|www.daejonilbo.com|www.jnilbo.com|www.kookje.co.kr|www.munhwa.com|www.newsis.com|www.nocutnews.co.kr
-||stats.g.doubleclick.net/g/collect^$domain=biz.chosun.com|biz.heraldcorp.com|isplus.com|news.bizwatch.co.kr|news.jtbc.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.dailian.co.kr|www.donga.com|www.dt.co.kr|www.edaily.co.kr|www.etnews.com|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.imaeil.com|www.incheonilbo.com|www.inews24.com|www.inews365.com|www.jejusori.net|www.jjan.kr|www.jnilbo.com|www.joongang.co.kr|www.kado.net|www.khan.co.kr|www.kmib.co.kr|www.kyeonggi.com|www.mk.co.kr|www.munhwa.com|www.naeil.com|www.news1.kr|www.sedaily.com|www.segye.com|www.sisain.co.kr|www.sisajournal.com|www.yeongnam.com|www.yonhapnewstv.co.kr
-||www.google.co.kr/ads/ga-audiences^$domain=biz.chosun.com|biz.heraldcorp.com|isplus.com|news.bizwatch.co.kr|news.jtbc.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.dailian.co.kr|www.donga.com|www.dt.co.kr|www.edaily.co.kr|www.etnews.com|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.imaeil.com|www.incheonilbo.com|www.inews24.com|www.inews365.com|www.jejusori.net|www.jjan.kr|www.jnilbo.com|www.joongang.co.kr|www.kado.net|www.khan.co.kr|www.kmib.co.kr|www.kyeonggi.com|www.mk.co.kr|www.munhwa.com|www.naeil.com|www.news1.kr|www.sedaily.com|www.segye.com|www.sisain.co.kr|www.sisajournal.com|www.yeongnam.com|www.yonhapnewstv.co.kr
-||www.google.com/ccm/collect^$domain=news.bizwatch.co.kr|www.hankyung.com|www.joongang.co.kr|www.naeil.com
-||ad.doubleclick.net/ccm/s/collect^$domain=news.bizwatch.co.kr|www.hankyung.com|www.joongang.co.kr|www.naeil.com
-||www.google.com/measurement/$domain=www.chosun.com|www.hankyung.com|www.joongang.co.kr|www.naeil.com
-||www.google.com/rmkt/collect/$domain=www.joongang.co.kr|www.naeil.com
-||www.google.com/pagead/1p-$domain=www.joongang.co.kr|www.naeil.com
-||www.google.co.kr/pagead/1p-$domain=www.joongang.co.kr|www.naeil.com
+||google-analytics.com^
+||analytics.google.com/g/collect^
+||www.google.com/g/collect^
+||stats.g.doubleclick.net/g/collect^
+||www.google.co.kr/ads/ga-audiences^
+||www.google.com/ccm/collect^
+||ad.doubleclick.net/ccm/s/collect^
+||www.google.com/measurement/
+||www.google.com/rmkt/collect/
+||www.google.com/pagead/1p-
+||www.google.co.kr/pagead/1p-
 
 ! 네이버 방문 분석과 브라우저 식별 동기화, 카카오·Meta 픽셀 (공유·로그인 SDK 제외)
-||wcs.naver.net/wcslog.js^$script,domain=biz.heraldcorp.com|www.ajunews.com|www.dt.co.kr|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.incheonilbo.com|www.inews365.com|www.jjan.kr|www.jnilbo.com|www.joongang.co.kr|www.kado.net|www.kookje.co.kr|www.munhwa.com|www.news1.kr|www.sisain.co.kr|www.sisajournal.com|www.yeongnam.com
-||wcs.naver.com/b^$domain=biz.heraldcorp.com|www.ajunews.com|www.dt.co.kr|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.incheonilbo.com|www.inews365.com|www.jjan.kr|www.jnilbo.com|www.joongang.co.kr|www.kado.net|www.kookje.co.kr|www.munhwa.com|www.news1.kr|www.sisain.co.kr|www.sisajournal.com|www.yeongnam.com
-||nam.veta.naver.com/nac/2^$xhr,domain=biz.heraldcorp.com|www.ajunews.com|www.dt.co.kr|www.etoday.co.kr|www.hankyung.com|www.idomin.com|www.incheonilbo.com|www.inews365.com|www.jjan.kr|www.jnilbo.com|www.joongang.co.kr|www.kado.net|www.kookje.co.kr|www.munhwa.com|www.news1.kr|www.sisain.co.kr|www.sisajournal.com|www.yeongnam.com
-||connect.facebook.net/en_US/fbevents.js^$script,domain=news.bizwatch.co.kr|www.joongang.co.kr|www.naeil.com
-||www.facebook.com/tr/$domain=news.bizwatch.co.kr|www.joongang.co.kr|www.naeil.com
-||bc.ds.kakao.com/bc^$domain=news.bizwatch.co.kr|www.joongang.co.kr
+||wcs.naver.net/wcslog.js^$script
+||wcs.naver.com/b^
+||nam.veta.naver.com/nac/2^$xhr
+||t1.daumcdn.net/adfit/static/kp.js^$script
+||t1.kakaocdn.net/kas/static/kp.js^$script
+||bc.ds.kakao.com/bc^
+||bc.ad.daum.net/bc^$image
+||connect.facebook.net/*/fbevents.js^$script
+||connect.facebook.net/signals/config/$script
+||www.facebook.com/tr/
+||p9d7yl57za5z.cloud.run/events/$xhr
+||static.ads-twitter.com/uwt.js^$script
+||analytics.twitter.com/i/adsct^$image
+||analytics.twitter.com/1/i/adsct^$image
 
 ! 세션 기록, 페이지 체류·스크롤 측정 및 방문자 식별
-||clarity.ms/tag/$script,domain=www.ajunews.com|www.dt.co.kr|www.hankyung.com|www.imaeil.com|www.jejusori.net|www.khan.co.kr|www.kyeonggi.com|www.munhwa.com|www.sisain.co.kr|www.yeongnam.com
-||clarity.ms/collect^$domain=www.ajunews.com|www.dt.co.kr|www.hankyung.com|www.imaeil.com|www.jejusori.net|www.khan.co.kr|www.kyeonggi.com|www.munhwa.com|www.sisain.co.kr|www.yeongnam.com
-||c.clarity.ms/c.gif^$image,domain=www.ajunews.com|www.dt.co.kr|www.hankyung.com|www.imaeil.com|www.jejusori.net|www.khan.co.kr|www.kyeonggi.com|www.munhwa.com|www.sisain.co.kr|www.yeongnam.com
-||c.bing.com/c.gif^$image,domain=www.ajunews.com|www.dt.co.kr|www.hankyung.com|www.imaeil.com|www.jejusori.net|www.khan.co.kr|www.kyeonggi.com|www.munhwa.com|www.sisain.co.kr|www.yeongnam.com
-||static.chartbeat.com/js/chartbeat.js^$script,domain=biz.chosun.com|www.chosun.com
-||rum.beusable.net/load/$script,domain=www.chosun.com|www.donga.com
-||fs.bizspring.net/insight/$script,domain=www.busan.com|www.kmib.co.kr
-||cdn.nhnace.com/libs/aceat.js^$script,domain=www.khan.co.kr|www.sportsseoul.com
+||clarity.ms/tag/$script
+||clarity.ms/collect^
+||c.clarity.ms/c.gif^$image
+||c.bing.com/c.gif^$image
+||static.chartbeat.com/js/chartbeat.js^$script
+||rum.beusable.net/load/$script
+||fs.bizspring.net/insight/$script
+||cdn.nhnace.com/libs/aceat.js^$script
 ||cdn.evgnet.com/beacon/$script,domain=www.chosun.com|www.edaily.co.kr
 ||evergage.com/api2/event/$xhr,domain=www.chosun.com|www.edaily.co.kr
 ||analytics.edaily.co.kr/matomo.js^$script,domain=isplus.com|www.edaily.co.kr
 ||analytics.edaily.co.kr/matomo.php^$domain=isplus.com|www.edaily.co.kr
 
-! 언론사 디스플레이 광고, 입찰용 식별자·쿠키 동기화
+! SDK 초기화와 기능 설정은 유지하고 이벤트·성능 보고만 차단한다.
+||prodregistryv2.org/v1/rgstr^
+||beyondwickedmapping.org/v1/rgstr^
+||e.notifly.tech/records^$xhr
+||ingest.us.sentry.io/api/*/envelope/$xhr
+||browser-intake-datadoghq.com/api/v2/rum^
+||browser-intake-datadoghq.com/api/v2/logs^
+||static.cloudflareinsights.com/beacon.min.js^$script
+||s.go-mpulse.net/boomerang/$script
+
+! 디스플레이 광고. 보상형 광고와 추천 콘텐츠가 섞이는 로더는 적용 사이트를 한정한다.
+||ad.ad4989.co.kr/cgi-bin/PelicanC.dll^$script,subdocument
+||yellow.contentsfeed.com/RealMedia/ads/$script
+||white.contentsfeed.com/RealMedia/ads/$script,subdocument
 ||securepubads.g.doubleclick.net/tag/js/gpt.js^$script,domain=isplus.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.inews24.com|www.jejusori.net|www.jjan.kr|www.joongang.co.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com|www.sportsseoul.com
 ||www.googletagservices.com/tag/js/gpt.js^$script,domain=biz.chosun.com|www.chosun.com
 ||securepubads.g.doubleclick.net/gampad/ads^$domain=biz.chosun.com|isplus.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.inews24.com|www.jejusori.net|www.jjan.kr|www.joongang.co.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com|www.sportsseoul.com
-||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js^$script,xhr,domain=isplus.com|news.bizwatch.co.kr|www.busan.com|www.daejonilbo.com|www.dailian.co.kr|www.idomin.com|www.imaeil.com|www.incheonilbo.com|www.inews24.com|www.inews365.com|www.jejusori.net|www.jjan.kr|www.jnilbo.com|www.kado.net|www.mk.co.kr|www.nocutnews.co.kr|www.sisain.co.kr|www.sisajournal.com
+||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js^$script,xhr
 ||static.dable.io/dist/plugin.min.js^$script,xhr,domain=biz.heraldcorp.com|www.chosun.com|www.dailian.co.kr|www.etnews.com|www.etoday.co.kr|www.jejusori.net|www.kmib.co.kr|www.news1.kr|www.nocutnews.co.kr|www.segye.com|www.sportsseoul.com|www.yeongnam.com|www.yonhapnewstv.co.kr
 ||cdn.taboola.com/libtrc/$script,domain=www.daejonilbo.com|www.dailian.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com
-||static.criteo.net/js/ld/publishertag.ids.js^$script,domain=biz.chosun.com|isplus.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.inews24.com|www.jejusori.net|www.jjan.kr|www.joongang.co.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com
-||gum.criteo.com/sid/json^$xhr,domain=biz.chosun.com|isplus.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.inews24.com|www.jejusori.net|www.jjan.kr|www.joongang.co.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com
-||tags.crwdcntrl.net/lt/$script,domain=biz.chosun.com|www.ajunews.com|www.busan.com|www.chosun.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.khan.co.kr
-||bcp.crwdcntrl.net/6/map^$xhr,domain=biz.chosun.com|www.ajunews.com|www.busan.com|www.chosun.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.khan.co.kr
-||cdn.delivrfy.cloud/api/1.0/esp.js^$script,domain=biz.chosun.com|www.ajunews.com|www.chosun.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.khan.co.kr
-||id5-sync.com/api/esp/$xhr,domain=biz.chosun.com|www.ajunews.com|www.chosun.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.khan.co.kr
-||spadsync.com/sync^$xhr,domain=www.ajunews.com|www.busan.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.khan.co.kr
-||dmp.im-apps.net/secure-signal/provider.js^$script,domain=www.ajunews.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.khan.co.kr
-||connectid.analytics.yahoo.com/connectId-gpt.js^$script,domain=www.ajunews.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.khan.co.kr
-||cm.nhnace.com/pixel^$image,domain=biz.heraldcorp.com|www.chosun.com|www.sportsseoul.com
-||adx.cubex.kr/media/pixelcp^$image,domain=biz.heraldcorp.com|www.chosun.com|www.sportsseoul.com
-||act.ds.kakao.com/match^$image,domain=biz.heraldcorp.com|www.chosun.com|www.sportsseoul.com
-||pixel.rubiconproject.com/tap.php^$image,domain=biz.heraldcorp.com|www.chosun.com|www.sportsseoul.com
-||www.temu.com/api/adx/cm/pixel-dable^$image,domain=biz.heraldcorp.com|www.chosun.com|www.sportsseoul.com
-||t.adx.opera.com/pub/sync^$image,domain=www.busan.com|www.chosun.com|www.daejonilbo.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.kyeonggi.com
 
-! 성능 비콘 및 광고 지면에서 호출하는 식별자 연동 스크립트·픽셀
-||s.go-mpulse.net/boomerang/$script,domain=biz.chosun.com|www.chosun.com
-||oa.openxcdn.net/esp.js^$script,domain=biz.chosun.com|www.ajunews.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr
-||ads.pubmatic.com/AdServer/js/google-esp.js^$script,domain=www.ajunews.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.khan.co.kr
-||cdn.fusion-platform.com/static/js/novatiq_gam_integration.min.js^$script,domain=www.ajunews.com|www.busan.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.khan.co.kr
-||cdn.mgaru.dev/static/myGaruStandalone.js^$script,domain=www.ajunews.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.khan.co.kr
-||cm.g.doubleclick.net/partnerpixels^$domain=biz.chosun.com|isplus.com|news.bizwatch.co.kr|www.ajunews.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.donga.com|www.edaily.co.kr|www.etoday.co.kr|www.hankyung.com|www.inews24.com|www.jejusori.net|www.jjan.kr|www.joongang.co.kr|www.khan.co.kr|www.kyeonggi.com|www.mk.co.kr|www.sedaily.com|www.sportsseoul.com
-||cm.g.doubleclick.net/pixel^$image,domain=biz.heraldcorp.com|www.busan.com|www.chosun.com|www.daejonilbo.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.kyeonggi.com|www.sisain.co.kr|www.sportsseoul.com
-||googleads.g.doubleclick.net/pagead/id^$xhr,domain=www.ajunews.com|www.busan.com|www.dailian.co.kr|www.donga.com|www.etoday.co.kr|www.hankyung.com|www.incheonilbo.com|www.khan.co.kr|www.kmib.co.kr|www.kyeonggi.com|www.sedaily.com|www.sisain.co.kr
-||match.adsrvr.org/track/$image,domain=www.busan.com|www.chosun.com|www.daejonilbo.com|www.edaily.co.kr|www.etoday.co.kr|www.jejusori.net|www.jjan.kr|www.kyeonggi.com
-||astg.widerplanet.com/delivery/wpp.php^$image,domain=biz.heraldcorp.com|www.chosun.com|www.sportsseoul.com
-||api.dable.io/rlog/$script,image,xhr,domain=biz.heraldcorp.com|www.chosun.com|www.dailian.co.kr|www.etnews.com|www.etoday.co.kr|www.jejusori.net|www.kmib.co.kr|www.news1.kr|www.nocutnews.co.kr|www.segye.com|www.sportsseoul.com|www.yeongnam.com|www.yonhapnewstv.co.kr
+! 리타게팅 및 광고 입찰용 식별자·쿠키 동기화
+||static.criteo.net/js/ld/ld.js^$script
+||dynamic.criteo.com/js/ld/ld.js^$script
+||static.criteo.net/js/ld/publishertag.ids.js^$script
+||gum.criteo.com/sid/json^$xhr
+||tags.crwdcntrl.net/lt/$script
+||bcp.crwdcntrl.net/6/map^$xhr
+||cdn.delivrfy.cloud/api/1.0/esp.js^$script
+||id5-sync.com/api/esp/$xhr
+||spadsync.com/sync^$xhr
+||dmp.im-apps.net/secure-signal/provider.js^$script
+||connectid.analytics.yahoo.com/connectId-gpt.js^$script
+||cm.nhnace.com/pixel^$image
+||adx.cubex.kr/media/pixelcp^$image
+||act.ds.kakao.com/match^$image
+||pixel.rubiconproject.com/tap.php^$image
+||www.temu.com/api/adx/cm/pixel-dable^$image
+||t.adx.opera.com/pub/sync^$image
+
+! 광고 지면에서 호출하는 식별자 연동 스크립트·픽셀
+||oa.openxcdn.net/esp.js^$script
+||ads.pubmatic.com/AdServer/js/google-esp.js^$script
+||cdn.fusion-platform.com/static/js/novatiq_gam_integration.min.js^$script
+||cdn.mgaru.dev/static/myGaruStandalone.js^$script
+||cm.g.doubleclick.net/partnerpixels^
+||cm.g.doubleclick.net/pixel^$image
+||googleads.g.doubleclick.net/pagead/id^$xhr
+||match.adsrvr.org/track/$image
+||astg.widerplanet.com/delivery/wpp.php^$image
+||api.dable.io/rlog/$script,image,xhr

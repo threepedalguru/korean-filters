@@ -1,4 +1,3 @@
-||white.contentsfeed.com/RealMedia/ads/$script,domain=www.segye.com
 ||img.segye.com/static/2019_segye/resources/images/AD/ad/$image,domain=www.segye.com
 www.segye.com##.wing.ad-ph
 www.segye.com##.banner-slot-2

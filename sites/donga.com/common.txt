@@ -1,4 +1,3 @@
-||yellow.contentsfeed.com/RealMedia/ads/$script,domain=www.donga.com
 ||image.donga.com/adma/donga/$image,domain=www.donga.com
 ||d1cykymlllue3h.cloudfront.net/js/donga_hp_admaru.js^$script,domain=www.donga.com
 www.donga.com##.right_banner_rolling .swiper-slide:has(a[href$="/se/sssf"])
