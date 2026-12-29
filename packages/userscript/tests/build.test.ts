@@ -51,15 +51,19 @@ test('global script matches every page and runs before site scripts', async t =>
   mkdirSync(join(root, 'global'));
   writeFileSync(join(root, 'global', 'script.ts'), 'record("global");');
   writeFileSync(join(sites, 'one.test', 'script.ts'), 'record("site");');
+  writeFileSync(join(sites, 'one.test', 'hosts.json'), '["www.one.test"]');
   const outfile = join(root, 'test.user.js');
   await buildUserscript(sites, outfile);
   const script = readFileSync(outfile, 'utf8');
   assert.deepEqual(
     [...script.matchAll(/@match\s+(\S+)/g)].map(m => m[1]),
-    ['*://*/*', '*://one.test/*'],
+    ['*://*/*', '*://www.one.test/*'],
   );
   const calls: string[] = [];
   runInNewContext(script, { location: { hostname: 'one.test' }, record: (host: string) => calls.push(host) });
+  assert.deepEqual(calls, ['global']);
+  calls.length = 0;
+  runInNewContext(script, { location: { hostname: 'www.one.test' }, record: (host: string) => calls.push(host) });
   assert.deepEqual(calls, ['global', 'site']);
 });
 

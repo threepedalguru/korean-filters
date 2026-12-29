@@ -1,6 +1,0 @@
-{
-  "page": "https://m.entertain.naver.com/now",
-  "products": ["adguard", "ubo", "wblock"],
-  "hide": ["[class^='AdBanner_ad_banner__']:has(> #entertain_placard)"],
-  "visible": ["#content", "[class^='NewsList_news_list_area__']"]
-}

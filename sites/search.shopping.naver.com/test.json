@@ -1,8 +1,0 @@
-{
-  "page": "https://search.shopping.naver.com/book/search?query=파이썬",
-  "products": ["adguard", "ubo", "wblock"],
-  "block": [{ "url": "https://ader.naver.com/v1/", "type": "image" }],
-  "allow": [{ "url": "https://shopping-phinf.pstatic.net/main_4035408/40354085633.20260331115326.jpg", "type": "image" }],
-  "hide": ["#book_list > ul > li[class*='_type_ad']"],
-  "visible": ["#book_list > ul > li:nth-child(1 of :has(a[href^='https://cr3.shopping.naver.com/']))"]
-}

@@ -1,5 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
+import { siteDomain } from '../../filters/src/site-hosts.ts';
 
 const requestTypes = [
   'script',
@@ -27,7 +28,7 @@ export type SiteCase = {
 };
 
 export function caseLabel(site: SiteCase): string {
-  const file = `sites/${new URL(site.page).hostname}/test.json`;
+  const file = `sites/${siteDomain(new URL(site.page).hostname)}/test.json`;
   return site.caseIndex === undefined ? file : `${file}[${site.caseIndex}]`;
 }
 
@@ -85,8 +86,9 @@ function parseCase(data: unknown, file: string, caseIndex?: number): SiteCase {
   const path = caseIndex === undefined ? file : `${file}[${caseIndex}]`;
   fields(data, path, ['page', 'products', 'block', 'allow', 'hide', 'visible', 'wblockHide']);
   const page = httpUrl(data.page, `${path}: page`);
-  const host = basename(dirname(file));
-  if (page.hostname !== host) throw new Error(`${path}: page hostname must match ${host}`);
+  const domain = basename(dirname(file));
+  if (siteDomain(page.hostname) !== domain)
+    throw new Error(`${path}: page hostname must have ${domain} as its registered domain`);
   const block = array(data.block, `${path}: block`, sample);
   const allow = array(data.allow, `${path}: allow`, sample);
   const hide = array(data.hide, `${path}: hide`, selector);

@@ -1,5 +1,5 @@
 import { basename, dirname } from 'node:path';
-import { siteHosts } from '../../../scripts/site-hosts.ts';
+import { siteHosts } from './site-hosts.ts';
 
 export function expandScopes(file: string, text: string): string {
   if (!text.includes('{{hosts}}')) return text;

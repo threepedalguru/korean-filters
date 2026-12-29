@@ -38,7 +38,7 @@ Rust나 Chromium은 필요하지 않습니다. `global/`과 `sites/`의 소스�
 
 설치 중 내려받는 것은 의존성과 검증 도구입니다. 외부 필터나 사이트 목록은 가져오지 않습니다.
 
-[규칙 작성 안내](authoring.md)에 따라 `sites/<호스트>/test.json`에 페이지 하나 또는 여러 페이지와 검사할 제품을 등록하세요. 실제 페이지의 `hide`와 `visible`은 `pnpm check`에 포함되지 않으므로 [검증 안내](verification.md)에 따라 `pnpm browser`로 따로 확인하세요.
+[규칙 작성 안내](authoring.md)에 따라 `sites/<등록 도메인>/test.json`에 페이지 하나 또는 여러 페이지와 검사할 제품을 등록하세요. 실제 페이지의 `hide`와 `visible`은 `pnpm check`에 포함되지 않으므로 [검증 안내](verification.md)에 따라 `pnpm browser`로 따로 확인하세요.
 
 ## 자동 배포
 

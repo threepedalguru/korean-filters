@@ -1,6 +1,0 @@
-{
-  "page": "https://m.comic.naver.com/",
-  "products": ["adguard", "ubo", "wblock"],
-  "hide": ["#naver_glad_da"],
-  "visible": ["#ct > .section_age", "#ct > .section_rising"]
-}

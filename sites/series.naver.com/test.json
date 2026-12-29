@@ -1,6 +1,0 @@
-{
-  "page": "https://series.naver.com/novel/home.series",
-  "products": ["adguard", "ubo", "wblock"],
-  "block": [{ "url": "https://www.google.co.kr/ads/ga-audiences", "type": "image" }],
-  "allow": [{ "url": "https://ssl.pstatic.net/static/nstore/series/sp_recommend.png", "type": "image" }]
-}

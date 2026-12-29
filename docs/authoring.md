@@ -16,7 +16,7 @@ URL을 직접 넘기면 같은 호스트가 등록돼 있어도 화면 조건을
 
 ## 2. 원본 파일 고르기
 
-`sites/news.test/`처럼 스킴·포트·경로 없이 정확한 소문자 호스트명으로 폴더를 만듭니다. 필요한 파일만 추가하고, 필터에는 헤더 없이 한 줄에 규칙 하나를 씁니다.
+`sites/`에는 등록 도메인별로 폴더를 하나만 만듭니다. `naver.com`, `www.naver.com`, `news.naver.com`은 모두 `sites/naver.com/`에, `www.mk.co.kr`은 `sites/mk.co.kr/`에 둡니다. 필터와 `test.json`의 `page`에는 실제 호스트를 그대로 씁니다. 필요한 파일만 추가하고, 필터에는 헤더 없이 한 줄에 규칙 하나를 씁니다.
 
 | 사이트 폴더 안의 파일 | 용도 | 빌드 결과 |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ URL을 직접 넘기면 같은 호스트가 등록돼 있어도 화면 조건을
 | `wblock.txt` | wBlock 전용 | `dist/wblock.txt` |
 | `ubo.txt` | uBlock Origin 전용 | `dist/ubo.txt` |
 | `script.ts` | 필터로 해결하기 어려운 동작 | `dist/korean-filters.user.js`에 통합 |
-| `hosts.json` | 번호만 다른 사이트의 호스트 범위 | 필터의 `{{hosts}}`와 유저스크립트의 `@match`에 적용 |
+| `hosts.json` | 정확한 호스트 배열 또는 두 자리 번호 범위 | 필터의 `{{hosts}}`와 유저스크립트의 `@match`에 적용 |
 | `test.json` | 페이지와 기대 결과 | 검사용, 배포 파일에 포함되지 않음 |
 
 제품별 목록은 다음 순서로 합칩니다. `<제품>`은 `adguard`, `wblock`, `ubo` 중 하나이며 각 `sites/*` 묶음은 경로순입니다.
@@ -58,7 +58,9 @@ news.test##[data-ad-slot="article-top"]
 ||cdn.test/track/view.gif^$image,domain=news.test
 ```
 
-필터로 부족할 때만 `script.ts` 최상위에 실행 코드를 둡니다. 빌드가 `@match`를 만들고 `location.hostname`이 폴더명과 정확히 일치할 때만 실행합니다. `www.news.test`는 별도 대상입니다. `document-start`에는 본문이 아직 없을 수 있으므로 DOM이 필요하면 `DOMContentLoaded`를 기다립니다. 보조 함수는 같은 폴더의 `helper.ts`에서 내보내고 `script.ts`에서 `import { apply } from './helper.ts';`처럼 불러옵니다. 보조 파일만으로는 실행되지 않습니다.
+필터로 부족할 때만 `script.ts` 최상위에 실행 코드를 둡니다. 기본 실행 대상은 폴더명과 정확히 일치하는 호스트입니다. `www.news.test`에서만 실행하려면 `sites/news.test/hosts.json`에 `["www.news.test"]`를 씁니다. 빌드는 목록에 있는 호스트만 `@match`와 `location.hostname` 검사에 사용합니다.
+
+`document-start`에는 본문이 아직 없을 수 있으므로 DOM이 필요하면 `DOMContentLoaded`를 기다립니다. 보조 함수는 같은 폴더의 `helper.ts`에서 내보내고 `script.ts`에서 `import { apply } from './helper.ts';`처럼 불러옵니다. 보조 파일만으로는 실행되지 않습니다.
 
 `global/script.ts`는 모든 사이트에서 사이트별 `script.ts`보다 먼저 실행됩니다. Ad-Shield 로더를 발견하면 실행 전에 제거하고 사이트의 CSS와 광고 차단 탐지 상태를 복구합니다.
 
@@ -75,7 +77,7 @@ news.test##[data-ad-slot="article-top"]
 
 ## 4. 차단 대상과 정상 항목을 함께 검사하기
 
-위 배너를 숨기는 경우 `sites/news.test/test.json`에 적용 전에는 보이는 광고와 계속 보여야 하는 제목을 지정합니다. `page`의 호스트는 폴더명과 같아야 하며 검사 조건은 하나 이상 필요합니다.
+위 배너를 숨기는 경우 `sites/news.test/test.json`에 적용 전에는 보이는 광고와 계속 보여야 하는 제목을 지정합니다. 같은 등록 도메인의 여러 호스트는 한 배열에 넣고, 각 `page`에 검사 조건을 하나 이상 적습니다. `pnpm inspect`에는 폴더명이 아니라 검사할 호스트를 넘깁니다.
 
 페이지가 하나라면 기존처럼 객체 하나를 씁니다. `products`를 생략하면 요청은 세 제품에서, 화면은 기본값인 AdGuard로 검사합니다.
 
@@ -110,7 +112,7 @@ news.test##[data-ad-slot="article-top"]
     "visible": ["main h1"]
   },
   {
-    "page": "https://news.test/article/42",
+    "page": "https://www.news.test/article/42",
     "products": ["adguard", "ubo"],
     "block": [{ "url": "https://cdn.test/ads/article-top.png", "type": "image" }],
     "allow": [{ "url": "https://cdn.test/articles/cover.png", "type": "image" }]
@@ -129,11 +131,11 @@ news.test##[data-ad-slot="article-top"]
 ### 원본별로 필요한 검사 쌍
 
 - 요청 규칙에는 `block`·`allow`, 화면 규칙과 `script.ts`에는 `hide`·`visible`을 함께 적으세요. 두 종류가 있으면 두 쌍이 필요합니다. `wblock.txt`의 런타임 화면 규칙은 `hide` 대신 `wblockHide`를 쓸 수 있습니다.
-- 제품 전용 파일에는 그 제품을 검사하는 쌍이 필요합니다. `common.txt`는 같은 호스트의 모든 사례를 합쳐 세 제품을 모두 검사해야 합니다. 예를 들어 위 상세 요청 규칙을 `common.txt`로 옮기면 상세 사례에 `wblock`도 넣거나 같은 호스트에 wBlock 요청 쌍을 추가하세요.
+- 제품 전용 파일에는 그 제품을 검사하는 쌍이 필요합니다. `common.txt`는 같은 폴더의 모든 사례를 합쳐 세 제품을 모두 검사해야 합니다. 예를 들어 위 상세 요청 규칙을 `common.txt`로 옮기면 상세 사례에 `wblock`도 넣거나 같은 호스트에 wBlock 요청 쌍을 추가하세요.
 - `global/`도 적용 제품마다 해당 쌍을 갖춘 대표 사례가 필요합니다. 주석이나 `hosts.json`만 있는 폴더는 제외합니다.
 
 ## 5. 변경 확인하기
 
 1. 원본을 수정한 뒤 `pnpm check`로 빌드와 회귀 검사를 실행합니다. `pnpm report`로 직전 빌드와 비교해 제품별 추가·삭제 규칙과 영향 사이트를 확인합니다.
-2. `pnpm inspect news.test`로 등록한 모든 사례를 확인합니다. [Chromium 화면 비교](verification.md)는 선택한 제품의 요청 판정과 공통 CSS, 유저스크립트를 적용한 모의 검사입니다.
+2. `pnpm inspect news.test`와 `pnpm inspect www.news.test`로 호스트별 사례를 확인합니다. [Chromium 화면 비교](verification.md)는 선택한 제품의 요청 판정과 공통 CSS, 유저스크립트를 적용한 모의 검사입니다.
 3. 실제 제품의 필터링 로그에서 광고·추적 요청 차단 여부를 확인하고 화면에서 본문과 이미지를 확인합니다. 정상 콘텐츠까지 사라지면 [원인 규칙 추적](troubleshooting.md)으로 원본 파일과 줄을 찾아 범위를 좁힙니다.

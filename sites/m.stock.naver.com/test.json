@@ -1,9 +1,0 @@
-{
-  "page": "https://m.stock.naver.com/",
-  "products": ["adguard", "ubo", "wblock"],
-  "hide": [
-    "#content > [class^='AdvertisementBanner_article__']",
-    "#content > [class^='AdvertisementBanner_article__'] + [class^='DividingLine_line__']"
-  ],
-  "visible": ["header h1", "#content a[href='/domestic/index/KOSPI/total']"]
-}

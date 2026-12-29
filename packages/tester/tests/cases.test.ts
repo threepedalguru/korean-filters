@@ -26,11 +26,34 @@ test('sites without cases are skipped; network and browser cases work independen
   assert.deepEqual(loadCases(root), [{ page, block: [], allow: [], hide: [], visible: ['main'], wblockHide: [] }]);
 });
 
+test('page hosts share one registered domain folder, including multi-label suffixes', t => {
+  const { root } = fixture(t);
+  for (const domain of ['naver.com', 'mk.co.kr']) {
+    const site = join(root, 'sites', domain);
+    mkdirSync(site);
+    const rows = [domain, `news.${domain}`].map(host => ({ page: `https://${host}/`, visible: ['main'] }));
+    writeFileSync(join(site, 'test.json'), JSON.stringify(rows));
+  }
+  assert.deepEqual(
+    loadCases(root).map(site => [site.page, caseLabel(site)]),
+    [
+      ['https://mk.co.kr/', 'sites/mk.co.kr/test.json[0]'],
+      ['https://news.mk.co.kr/', 'sites/mk.co.kr/test.json[1]'],
+      ['https://naver.com/', 'sites/naver.com/test.json[0]'],
+      ['https://news.naver.com/', 'sites/naver.com/test.json[1]'],
+    ],
+  );
+  const subdomain = join(root, 'sites/news.naver.com');
+  mkdirSync(subdomain);
+  writeFileSync(join(subdomain, 'test.json'), JSON.stringify({ page: 'https://news.naver.com/', visible: ['main'] }));
+  assert.throws(() => loadCases(root), /page hostname/);
+});
+
 test('preserves three pages in order, including separate products on the same URL', t => {
   const { root, file } = fixture(t);
   const rows = [
     { page, products: ['adguard', 'ubo'], block: [script] },
-    { page: `${page}/article`, hide: ['aside'] },
+    { page: 'https://m.news.example.test/article', hide: ['aside'] },
     { page: `${page}/video`, products: ['wblock'], wblockHide: ['.ad'] },
     { page, products: ['wblock'], allow: [script] },
   ];
@@ -91,7 +114,7 @@ test('rejects incomplete, malformed or misdirected assertions at their source', 
     [[], /nonempty array/],
     [{ page, allow: [], hide: [] }, /at least one assertion/],
     [{ page, blocks: [script] }, /unknown field blocks/],
-    [{ page: 'https://sub.example.test', hide: ['aside'] }, /hostname/],
+    [{ page: 'https://notexample.test', hide: ['aside'] }, /hostname/],
     [{ page: 'javascript:void(0)', hide: ['aside'] }, /page: expected an HTTP/],
     [{ page: 'https://user:pass@example.test/', visible: ['main'] }, /credentials/],
     [{ page, block: [{ ...script, url: 'https://cdn.test/?access_token=test' }] }, /block\[0\]\.url: remove secret/],

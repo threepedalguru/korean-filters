@@ -1,1 +1,0 @@
-m.sports.naver.com##[class^="AdBanner_ad_banner__"]

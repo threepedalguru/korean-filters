@@ -49,6 +49,17 @@ test('coverage follows active sources, host and assertion kind, not the number o
   check();
 });
 
+test('subdomains share filter coverage, but screen checks must target a script host', t => {
+  const { site, check, screen, register } = fixture(t);
+  writeFileSync(join(site, 'common.txt'), 'www.news.test##.ad');
+  writeFileSync(join(site, 'script.ts'), 'document.querySelector(".ad")?.remove();');
+  writeFileSync(join(site, 'hosts.json'), '["www.news.test"]');
+  register({ page: 'https://other.news.test/', ...screen });
+  assert.throws(check, /script.ts: .*hide and visible/);
+  register({ page: 'https://www.news.test/', ...screen });
+  check();
+});
+
 test('common sources need all products, with each assertion pair on one page', t => {
   const { root, site, page, check, network, screen, register } = fixture(t);
   writeFileSync(join(root, 'global/network.txt'), '||cdn.test/ads.js');

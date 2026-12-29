@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { build } from 'esbuild';
 import project from '../../../package.json' with { type: 'json' };
-import { siteHosts } from '../../../scripts/site-hosts.ts';
+import { siteHosts } from '../../filters/src/site-hosts.ts';
 import { buildVersion } from '../../../scripts/version.ts';
 
 const updateUrl = `https://raw.githubusercontent.com/threepedalguru/korean-filters/dist/${project.name}.user.js`;
@@ -22,7 +22,9 @@ export async function buildUserscript(sites: string, outfile: string) {
     const hosts = siteHosts(resolve(sites, host));
     for (const name of hosts) matches.push(`// @match        *://${name}/*`);
     const condition =
-      hosts.length === 1 ? `location.hostname === "${host}"` : `${JSON.stringify(hosts)}.includes(location.hostname)`;
+      hosts.length === 1
+        ? `location.hostname === "${hosts[0]}"`
+        : `${JSON.stringify(hosts)}.includes(location.hostname)`;
     entry.push(`if (${condition}) require("./${host}/script.ts");`);
   }
 

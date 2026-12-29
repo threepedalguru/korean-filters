@@ -1,6 +1,0 @@
-{
-  "page": "https://m.sports.naver.com/kbaseball/record/kbo",
-  "products": ["adguard", "ubo", "wblock"],
-  "hide": ["[class^='AdBanner_ad_banner__']:has(> #sports_placard_top)"],
-  "visible": ["#sports_lnb_sub", "#content[class^='Home_record_home__']"]
-}

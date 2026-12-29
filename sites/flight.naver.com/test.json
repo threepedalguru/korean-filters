@@ -1,6 +1,0 @@
-{
-  "page": "https://flight.naver.com/",
-  "products": ["adguard", "ubo", "wblock"],
-  "hide": ["#TextBanner", "[class^='rollingBanner_RollingBanner__']"],
-  "visible": ["[class^='main_searchbox__']", "button[class^='searchBox_btn_search__']"]
-}

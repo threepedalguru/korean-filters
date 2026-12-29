@@ -98,10 +98,10 @@ test('wbe native reports missed blocks and false positives without exposing URLs
   const dist = fixture(t, ['||ads.test^$script']);
   const sample = { url: 'https://ads.test/?token=query-sentinel', type: 'script' } as const;
   assert.throws(() => checkWblock(dist, [{ ...news, block: [sample, { ...sample, type: 'image' }] }]), {
-    message: 'sites/www.news.test/test.json: block[1] wbe native image expected block, got allow',
+    message: 'sites/news.test/test.json: block[1] wbe native image expected block, got allow',
   });
   assert.throws(() => checkWblock(dist, [{ ...news, allow: [sample] }]), {
-    message: 'sites/www.news.test/test.json: allow[0] wbe native script expected allow, got block',
+    message: 'sites/news.test/test.json: allow[0] wbe native script expected allow, got block',
   });
 });
 
@@ -115,7 +115,7 @@ test('wBlock skips other products for native checks and runtime lookups', t => {
   ]);
   assert.throws(
     () => checkWblock(dist, [{ ...news, products: ['wblock'], caseIndex: 2, wblockHide: ['.missing'] }]),
-    /sites\/www\.news\.test\/test\.json\[2\]: wblockHide\[0\]/,
+    /sites\/news\.test\/test\.json\[2\]: wblockHide\[0\]/,
   );
 });
 
@@ -152,12 +152,10 @@ test('wBlock traces the winning native rule, including scoped exceptions and imp
 
   writeFileSync(join(dist, 'rule-map.json'), JSON.stringify({ wblock: sources }));
   assert.throws(() => checkWblock(dist, [{ ...news, caseIndex: 1, block: [player] }]), {
-    message:
-      'sites/www.news.test/test.json[1]: block[0] wbe native script expected block, got allow (global/wblock.txt:5)',
+    message: 'sites/news.test/test.json[1]: block[0] wbe native script expected block, got allow (global/wblock.txt:5)',
   });
   assert.throws(() => checkWblock(dist, [{ ...news, caseIndex: 0, allow: [ad] }]), {
-    message:
-      'sites/www.news.test/test.json[0]: allow[0] wbe native script expected allow, got block (global/wblock.txt:7)',
+    message: 'sites/news.test/test.json[0]: allow[0] wbe native script expected allow, got block (global/wblock.txt:7)',
   });
 });
 
@@ -252,7 +250,7 @@ test('wbe checks each runtime payload separately from native Safari hides', t =>
     (error: unknown) => {
       assert(error instanceof Error);
       assert(typeof error.stack === 'string');
-      assert.match(error.message, /sub\.example\.com\/test\.json: wblockHide\[0\]/);
+      assert.match(error.message, /sites\/example\.com\/test\.json: wblockHide\[0\]/);
       assert.doesNotMatch(error.stack, /https:|query-sentinel|\.promo/);
       return true;
     },

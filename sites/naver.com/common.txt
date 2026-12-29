@@ -1,0 +1,35 @@
+flight.naver.com###TextBanner:has([id^="tm_travel_flight_main_text_banner_"])
+flight.naver.com##[class^="rollingBanner_RollingBanner__"]:has([id^="tm_travel_flight_main_rolling_image_banner_"])
+
+m.comic.naver.com###naver_glad_da.section_da
+
+m.entertain.naver.com##[class^="AdBanner_ad_banner__"]
+
+m.naver.com##.cc_clip_item:has(> [id^="nmap_home_"])
+m.naver.com##.mfcui_BaseGrid_layout.ad_item
+m.naver.com##.mfcui_TmplFeedMixed_template_body_ad
+m.naver.com##li:has(> .mfcui_ModAdBasic_ad_item)
+! 광고가 있는 클립·피드 묶음만 남은 카드 수에 맞춰 한 줄로 배치한다.
+m.naver.com##:is(.cc_clip_list.type_square, .mfcui_TmplFeedMixed_template_body_list, .mfcui_TmplCommonEmphasis_template_body_list):has(> li > :is([id^="nmap_home_"], .mfcui_ModAdBasic_ad_item)):style(display: flex !important; flex-wrap: nowrap !important;)
+m.naver.com##:is(.cc_clip_list.type_square, .mfcui_TmplFeedMixed_template_body_list, .mfcui_TmplCommonEmphasis_template_body_list):has(> li > :is([id^="nmap_home_"], .mfcui_ModAdBasic_ad_item)) > li:style(flex: 1 1 0 !important; min-width: 0 !important;)
+
+||ssl.pstatic.net/adimg3.search/imp/nx/power/m/$image,domain=m.search.naver.com
+
+m.sports.naver.com##[class^="AdBanner_ad_banner__"]
+
+m.stock.naver.com###content > [class^="AdvertisementBanner_article__"]
+m.stock.naver.com###content > [class^="DividingLine_line__"] + [class^="AdvertisementBanner_article__"] + [class^="DividingLine_line__"]
+
+||map.naver.com/p/api/ads/brand-marker^$xhr,domain=map.naver.com
+
+||ssl.pstatic.net/adimg3.search/imp/nx/power/pc/$image,domain=search.naver.com
+
+search.shopping.naver.com###book_list > ul > li[class*="_type_ad"]:has(a[href^="https://ader.naver.com/v1/"])
+
+||www.google.co.kr/ads/ga-audiences^$image,domain=series.naver.com
+
+! 하단 버드 배너는 웨일 배너와 별도 데이터로 표시된다.
+www.naver.com##.banner_download.type_bird
+! 광고 요청 차단 뒤 남는 피드와 하단의 빈 공간
+www.naver.com###feed li:has(> [id^="pc-main-ad-div-"])
+www.naver.com##.nbanner_area:has(> #veta_time2)
