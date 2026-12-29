@@ -1,0 +1,11 @@
+{
+  "page": "https://m.naver.com/",
+  "products": ["adguard", "ubo", "wblock"],
+  "hide": [".cc_clip_item:has(> [id^='nmap_home_'])"],
+  "visible": [
+    "#MM_SEARCH_FAKE",
+    "#MM_home_menu_container",
+    "#MM_homefeed_react_root",
+    ".cc_clip_list.type_square:has(> li > [id^='nmap_home_']) > li > a.cc_link_clip"
+  ]
+}

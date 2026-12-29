@@ -1,0 +1,17 @@
+[
+  {
+    "page": "https://m.search.naver.com/search.naver?query=노트북",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [
+      { "url": "https://ader.naver.com/v1/", "type": "image" },
+      { "url": "https://ssl.pstatic.net/adimg3.search/imp/nx/power/m/251001/img/icon_favicon.png", "type": "image" }
+    ],
+    "allow": [{ "url": "https://shopping-phinf.pstatic.net/main_8869388/88693886707.17.jpg", "type": "image" }]
+  },
+  {
+    "page": "https://m.search.naver.com/search.naver?query=강남역%20맛집",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [{ "url": "https://ader.naver.com/v1/", "type": "xmlhttprequest" }],
+    "allow": [{ "url": "https://nx-api.place.naver.com/graphql", "type": "xmlhttprequest" }]
+  }
+]

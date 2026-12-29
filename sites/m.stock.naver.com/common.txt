@@ -1,0 +1,2 @@
+m.stock.naver.com###content > [class^="AdvertisementBanner_article__"]
+m.stock.naver.com###content > [class^="DividingLine_line__"] + [class^="AdvertisementBanner_article__"] + [class^="DividingLine_line__"]

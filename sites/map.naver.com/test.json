@@ -1,0 +1,9 @@
+{
+  "page": "https://map.naver.com/p/search/강남역%20맛집",
+  "products": ["adguard", "ubo", "wblock"],
+  "block": [{ "url": "https://map.naver.com/p/api/ads/brand-marker", "type": "xmlhttprequest" }],
+  "allow": [
+    { "url": "https://map.naver.com/p/api/search/query-analyze", "type": "xmlhttprequest" },
+    { "url": "https://map.naver.com/p/api/roadEvents/summary", "type": "xmlhttprequest" }
+  ]
+}

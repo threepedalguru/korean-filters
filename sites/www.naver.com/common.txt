@@ -1,0 +1,5 @@
+! 하단 버드 배너는 웨일 배너와 별도 데이터로 표시된다.
+www.naver.com##.banner_download.type_bird
+! 광고 요청 차단 뒤 남는 피드와 하단의 빈 공간
+www.naver.com###feed li:has(> [id^="pc-main-ad-div-"])
+www.naver.com##.nbanner_area:has(> #veta_time2)

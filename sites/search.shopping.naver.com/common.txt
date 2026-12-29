@@ -1,0 +1,1 @@
+search.shopping.naver.com###book_list > ul > li[class*="_type_ad"]:has(a[href^="https://ader.naver.com/v1/"])

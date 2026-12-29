@@ -8,3 +8,6 @@
 ||css-load.cc/script/$script
 ||html-load.cc/script/$script
 ||content-loader.cc/script/$script
+
+! 통합검색·도서 광고 노출 요청
+||ader.naver.com/v1/$image,xhr,domain=search.naver.com|search.shopping.naver.com

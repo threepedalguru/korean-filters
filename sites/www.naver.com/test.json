@@ -1,0 +1,6 @@
+{
+  "page": "https://www.naver.com/",
+  "products": ["adguard", "ubo", "wblock"],
+  "hide": ["#whale-banner-bottom .type_bird", ".nbanner_area:has(> #veta_time2)"],
+  "visible": ["#query", "#shortcutArea", "#newsstand", "#shopping", "#account", "#feed"]
+}

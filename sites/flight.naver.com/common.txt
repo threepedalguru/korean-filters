@@ -1,0 +1,2 @@
+flight.naver.com###TextBanner:has([id^="tm_travel_flight_main_text_banner_"])
+flight.naver.com##[class^="rollingBanner_RollingBanner__"]:has([id^="tm_travel_flight_main_rolling_image_banner_"])
