@@ -1,0 +1,12 @@
+{
+  "page": "https://everytime.kr/",
+  "block": [
+    { "url": "https://event-api.everytime.kr/v1/events", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://api.everytime.kr/find/community/web", "type": "xmlhttprequest" },
+    { "url": "https://api.everytime.kr/find/board/comment/list", "type": "xmlhttprequest" },
+    { "url": "https://api.everytime.kr/find/messageBox/unreadCount", "type": "xmlhttprequest" },
+    { "url": "https://account.everytime.kr/api/authenticate/login", "type": "xmlhttprequest" }
+  ]
+}

@@ -1,0 +1,1 @@
+||event-api.everytime.kr/v1/events^$xhr,domain=everytime.kr
