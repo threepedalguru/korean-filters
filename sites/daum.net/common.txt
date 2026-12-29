@@ -1,0 +1,3 @@
+||sl.ai.daum.net/lgs/opal-renderedlog^$xhr,domain=eeumcube.daum.net
+||sl.ai.daum.net/lgs/opal-actionlog^$xhr,domain=eeumcube.daum.net
+||sl.ai.daum.net/lgs/opal-feedbacklog^$xhr,domain=eeumcube.daum.net

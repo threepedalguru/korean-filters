@@ -1,0 +1,12 @@
+{
+  "page": "https://eeumcube.daum.net/moai",
+  "block": [
+    { "url": "https://sl.ai.daum.net/lgs/opal-renderedlog", "type": "xmlhttprequest" },
+    { "url": "https://sl.ai.daum.net/lgs/opal-actionlog", "type": "xmlhttprequest" },
+    { "url": "https://sl.ai.daum.net/lgs/opal-feedbacklog", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://eeumcube.daum.net/ai/moai/stream", "type": "xmlhttprequest" },
+    { "url": "https://eeumcube.daum.net/ai/moai/trend/ticket", "type": "xmlhttprequest" }
+  ]
+}
