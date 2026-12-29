@@ -47,6 +47,7 @@
 ||analytics.twitter.com/1/i/adsct^$image
 
 ! 세션 기록, 페이지 체류·스크롤 측정 및 방문자 식별
+||stat.tiara.kakao.com/track^
 ||clarity.ms/tag/$script
 ||clarity.ms/collect^
 ||c.clarity.ms/c.gif^$image

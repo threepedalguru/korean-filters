@@ -1,0 +1,6 @@
+{
+  "page": "https://adot.dabi.kr/",
+  "block": [{ "url": "https://adot.dabi.kr/aegra/v1/analytics/visits", "type": "xmlhttprequest" }],
+  "allow": [{ "url": "https://adot.dabi.kr/assets/guest-session-Cz-VxyUE.js", "type": "script" }],
+  "visible": ["textarea[placeholder]:not([placeholder=''])"]
+}

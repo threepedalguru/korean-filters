@@ -1,0 +1,2 @@
+||ai4all.go.kr/assets/js/counter.js^$script
+||ai4all.go.kr/api/visit^$xhr

@@ -1,0 +1,9 @@
+{
+  "page": "https://all.adot.ai/",
+  "block": [{ "url": "https://all.adot.ai/api/aog", "type": "xmlhttprequest" }],
+  "allow": [
+    { "url": "https://all.adot.ai/api/v1/events", "type": "xmlhttprequest" },
+    { "url": "https://all.adot.ai/api/v1/conversations", "type": "xmlhttprequest" }
+  ],
+  "visible": ["textarea"]
+}

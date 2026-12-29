@@ -1,0 +1,12 @@
+{
+  "page": "https://ai4all.go.kr/page/service",
+  "block": [
+    { "url": "https://ai4all.go.kr/assets/js/counter.js?v=1", "type": "script" },
+    { "url": "https://ai4all.go.kr/api/visit", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://ai4all.go.kr/assets/js/site.js", "type": "script" },
+    { "url": "https://ai4all.go.kr/api/cheer/counts", "type": "xmlhttprequest" }
+  ],
+  "visible": ["main", "h1"]
+}

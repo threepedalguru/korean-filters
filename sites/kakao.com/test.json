@@ -1,0 +1,13 @@
+{
+  "page": "https://ai4all.kakao.com/",
+  "block": [
+    { "url": "https://stat.tiara.kakao.com/track?d=example", "type": "image" },
+    { "url": "https://stat.tiara.kakao.com/track", "type": "xmlhttprequest" },
+    { "url": "https://stat.tiara.kakao.com/track", "type": "other" }
+  ],
+  "allow": [
+    { "url": "https://chatkit.kakao.com/api/v1/users/me/events", "type": "xmlhttprequest" },
+    { "url": "https://ai4all.kakao.com/api/v1/prompt-collections", "type": "xmlhttprequest" }
+  ],
+  "visible": ["main", "main textarea[aria-label]:visible"]
+}
