@@ -1,0 +1,14 @@
+! Ad-Shield: css-load.com stays reachable for the userscript (loader token + site CSS)
+@@||css-load.com/loader.min.js$script,xhr,domain=dogdrip.net
+@@||css-load.com/resources/dogdrip.net-css-bd-2$stylesheet,xhr,domain=dogdrip.net
+||html-load.com^$script,xhr,domain=dogdrip.net
+||content-loader.com^$script,xhr,domain=dogdrip.net
+||img-load.com^$script,xhr,domain=dogdrip.net
+||07c225f3.online^$script,domain=dogdrip.net
+||ad-delivery.net^$image,xhr,domain=dogdrip.net
+||error-report.com^$subdocument,xhr,domain=dogdrip.net
+www.dogdrip.net##.ddnad
+www.dogdrip.net##.clayerbox-left
+www.dogdrip.net##.clayerbox-left-ad
+www.dogdrip.net##.clayerbox-right-ad
+www.dogdrip.net##iframe[src*="error-report.com"]

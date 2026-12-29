@@ -1,0 +1,10 @@
+! 세 제품에 공통으로 적용할 네트워크 규칙
+! Ad-Shield: 유저스크립트가 로더를 선제 제거한다. 탐지·복구 요청만 남겨 둔다.
+||ad-delivery.net^$image,xhr
+||error-report.com^$subdocument,xhr
+||css-load.com/script/$script
+||html-load.com/script/$script
+||content-loader.com/script/$script
+||css-load.cc/script/$script
+||html-load.cc/script/$script
+||content-loader.cc/script/$script

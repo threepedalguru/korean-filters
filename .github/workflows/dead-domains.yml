@@ -1,0 +1,120 @@
+name: 미등록 도메인 검토
+
+on:
+  schedule:
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+
+concurrency: dead-domains
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  review:
+    if: github.event.repository.fork == false && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    env:
+      PROPOSAL_BRANCH: automation/dead-domains
+      PROPOSAL_TITLE: 미등록 도메인 필터 정리 제안
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.1'
+      - run: pnpm install --frozen-lockfile
+      - name: 미등록 후보와 필터 변경안 확인
+        id: scan
+        env:
+          DEAD_REPORT: ${{ runner.temp }}/dead-domains.txt
+        shell: bash
+        run: |
+          pnpm dead:check --propose | tee "$RUNNER_TEMP/scan.log"
+          test -f "$DEAD_REPORT"
+          if [[ ! -s "$DEAD_REPORT" ]]; then
+            if grep -q ': uncertain$' "$RUNNER_TEMP/scan.log"; then
+              echo '판정하지 못한 도메인이 있어 기존 이슈와 PR을 유지합니다.'
+              exit 0
+            fi
+            grep -q 'Unregistered domains: 0$' "$RUNNER_TEMP/scan.log"
+            echo 'candidates=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          pnpm lint
+          pnpm build
+          {
+            echo 'AdGuard DeadDomainsLinter 후보 중 DNS에서 NXDOMAIN이 나오고 등록기관의 RDAP 조회에서도 등록 대상 도메인을 찾지 못한 경우(404)만 추렸습니다.'
+            echo
+            LC_ALL=C sort -u "$DEAD_REPORT" | awk '{printf "- `%s`\n", $0}'
+            echo
+            echo '시간 초과나 일시적인 조회 오류는 제외했습니다. 검사 후 도메인이 다시 등록될 수 있으니 검토 시점에 DNS와 등록 상태를 다시 확인해 주세요.'
+            echo '여러 사이트에 적용되는 규칙과 예외 규칙에서 다른 도메인의 동작이 바뀌지 않는지도 확인해 주세요. 자동으로 병합하지 않습니다.'
+          } > "$RUNNER_TEMP/review.md"
+          echo 'candidates=true' >> "$GITHUB_OUTPUT"
+          {
+            echo 'paths<<END'
+            git diff --name-only -- global/{network,cosmetic,adguard,wblock,ubo}.txt \
+              ':(glob)sites/*/common.txt' ':(glob)sites/*/adguard.txt' \
+              ':(glob)sites/*/wblock.txt' ':(glob)sites/*/ubo.txt' |
+              LC_ALL=C awk '!/^(global|sites\/[A-Za-z0-9.-]+)\/[a-z]+\.txt$/ {exit 1} {print}'
+            echo END
+          } >> "$GITHUB_OUTPUT"
+      - name: 검토 이슈와 정리 PR 관리
+        if: steps.scan.outputs.candidates != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 미등록 도메인 필터 정리 검토
+          CANDIDATES: ${{ steps.scan.outputs.candidates }}
+          HAS_PATCH: ${{ steps.scan.outputs.paths != '' }}
+        shell: bash
+        run: |
+          body="$RUNNER_TEMP/review.md"
+          if [[ "$CANDIDATES" == false ]]; then body=/dev/null; fi
+          issue=$(gh api --paginate 'repos/{owner}/{repo}/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100' |
+            jq -sr --rawfile body "$body" 'first(.[][] | select(.pull_request == null and .user.login == "github-actions[bot]" and .title == env.TITLE) | [.number, (.body == $body)] | @tsv) // empty')
+          pulls=$(gh api --paginate -X GET 'repos/{owner}/{repo}/pulls' \
+            -f head="$GITHUB_REPOSITORY_OWNER:$PROPOSAL_BRANCH" -f state=open -f per_page=100 |
+            jq -sc '[.[][] | select(.head.repo.full_name == env.GITHUB_REPOSITORY and .head.ref == env.PROPOSAL_BRANCH)
+              | {number, managed: (.user.login == "github-actions[bot]" and .title == env.PROPOSAL_TITLE and .base.ref == env.GITHUB_REF_NAME)}]')
+
+          if [[ "$HAS_PATCH" == true ]]; then
+            # create-pull-request can force-update an existing branch, even without an open PR.
+            jq -e 'all(.[]; .managed)' <<< "$pulls" >/dev/null
+            sha=$(gh api "repos/{owner}/{repo}/git/matching-refs/heads/$PROPOSAL_BRANCH" |
+              jq -r '.[] | select(.ref == "refs/heads/" + env.PROPOSAL_BRANCH) | .object.sha')
+            if [[ -n "$sha" ]]; then
+              gh api "repos/{owner}/{repo}/commits/$sha" |
+                jq -e '.committer.login == "github-actions[bot]" and (.commit.message | rtrimstr("\n")) == env.PROPOSAL_TITLE' >/dev/null
+            fi
+          fi
+
+          read -r number unchanged <<< "$issue"
+          if [[ "$CANDIDATES" == false ]]; then
+            if [[ -n "$number" ]]; then gh issue close "$number"; fi
+          elif [[ -z "$issue" ]]; then
+            url=$(gh issue create --title "$TITLE" --body-file "$body")
+            number=${url##*/}
+          elif [[ "$unchanged" != true ]]; then
+            gh issue edit "$number" --body-file "$body"
+          fi
+          if [[ "$HAS_PATCH" == false ]]; then
+            pr=$(jq -r 'first(.[] | select(.managed) | .number) // empty' <<< "$pulls")
+            if [[ -n "$pr" ]]; then gh pr close "$pr"; fi
+            exit 0
+          fi
+          printf '\n관련 이슈: #%s\n' "$number" >> "$body"
+      - uses: peter-evans/create-pull-request@v8.1.4
+        if: steps.scan.outputs.candidates == 'true' && steps.scan.outputs.paths != ''
+        with:
+          branch: ${{ env.PROPOSAL_BRANCH }}
+          draft: always-true
+          add-paths: ${{ steps.scan.outputs.paths }}
+          commit-message: ${{ env.PROPOSAL_TITLE }}
+          title: ${{ env.PROPOSAL_TITLE }}
+          body-path: ${{ runner.temp }}/review.md

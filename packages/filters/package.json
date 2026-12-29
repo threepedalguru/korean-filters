@@ -1,0 +1,19 @@
+{
+  "name": "@korean-filters/filters",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node src/build.ts",
+    "dead:check": "node src/dead-domains.ts",
+    "lint": "node src/lint.ts",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@adguard/aglint": "3.0.3",
+    "@adguard/agtree": "5.0.1",
+    "@adguard/dead-domains-linter": "1.0.38",
+    "@types/node": "26.6.12",
+    "tldts": "7.6.10",
+    "typescript": "7.1.2"
+  }
+}

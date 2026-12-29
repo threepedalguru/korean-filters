@@ -1,0 +1,21 @@
+[
+  {
+    "page": "https://toki45.com/",
+    "block": [
+      { "url": "https://whoas.xyz/live/track.js", "type": "script" },
+      { "url": "https://whoas.xyz/collect", "type": "xmlhttprequest" },
+      { "url": "https://whoas.xyz/beacon", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://toki.peertrk.com/init/fp.js?v=b1798486726701", "type": "script" },
+      { "url": "https://toki45.com/api/me", "type": "xmlhttprequest" }
+    ],
+    "hide": ["section[data-br]", "[data-pm-ov]"],
+    "visible": ["main.container"]
+  },
+  {
+    "page": "https://toki45.com/webtoon/17631",
+    "hide": ["section[data-br]"],
+    "visible": ["main.container"]
+  }
+]

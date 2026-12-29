@@ -1,0 +1,16 @@
+{
+  "page": "https://www.dogdrip.net/",
+  "block": [
+    { "url": "https://html-load.com/loader.min.js", "type": "script" },
+    { "url": "https://ad-delivery.net/px.gif?ch=1", "type": "image" },
+    { "url": "https://report.error-report.com/modal?eventId=1", "type": "subdocument" },
+    { "url": "https://css-load.com/script/www.dogdrip.net.js?hash=1", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://css-load.com/loader.min.js", "type": "script" },
+    { "url": "https://css-load.com/resources/dogdrip.net-css-bd-2", "type": "stylesheet" },
+    { "url": "https://www.dogdrip.net/modules/dnad/assets/js/uf.js", "type": "script" }
+  ],
+  "hide": [".ddnad"],
+  "visible": [".eq.navbar", "main"]
+}

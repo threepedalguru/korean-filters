@@ -1,0 +1,19 @@
+{
+  "name": "@korean-filters/tester",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "regression": "node src/regression.ts"
+  },
+  "devDependencies": {
+    "@adguard/tsurlfilter": "7.0.1",
+    "@gorhill/ubo-core": "0.1.30",
+    "@types/node": "26.6.12",
+    "@types/pngjs": "6.0.5",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "typescript": "7.1.2"
+  }
+}

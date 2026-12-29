@@ -1,0 +1,6 @@
+! 뉴토끼 상단·상세 배너 광고 묶음
+{{hosts}}##section[data-br]
+! 닫기 전에 화면을 덮는 팝업 광고 오버레이
+{{hosts}}##[data-pm-ov]
+! whoas.xyz 실시간 접속·페이지뷰 분석 스크립트와 비콘
+||whoas.xyz^$domain={{hosts}}
