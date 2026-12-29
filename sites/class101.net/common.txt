@@ -1,0 +1,9 @@
+! Segment 설정 조회는 유지하고 광고 연동 스크립트와 이벤트 전송만 차단한다.
+||cdn-segment.class101.net/next-integrations/$script,domain=class101.net
+||api-segment.class101.net/v1/$domain=class101.net
+||capig.class101.net/events/$xhr,domain=class101.net
+
+! 자체 호스팅 픽셀과 성능 수집
+||class101.net/vendor/kp.js^$script,domain=class101.net
+||class101.net/vendor/nabus.js^$script,domain=class101.net
+||otel-collector.class101.net/v1/traces^$domain=class101.net

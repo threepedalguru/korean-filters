@@ -1,0 +1,50 @@
+[
+  {
+    "page": "https://class101.net/ko",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [
+      { "url": "https://cdn-segment.class101.net/next-integrations/integrations/facebook-pixel/2.11.5/facebook-pixel.dynamic.js.gz", "type": "script" },
+      { "url": "https://api-segment.class101.net/v1/b", "type": "xmlhttprequest" },
+      { "url": "https://class101.net/vendor/kp.js", "type": "script" },
+      { "url": "https://class101.net/vendor/nabus.js", "type": "script" },
+      { "url": "https://static.criteo.net/js/ld/ld.js", "type": "script" },
+      { "url": "https://dynamic.criteo.com/js/ld/ld.js", "type": "script" },
+      { "url": "https://gum.criteo.com/sid/json", "type": "xmlhttprequest" },
+      { "url": "https://wcs.naver.net/wcslog.js", "type": "script" },
+      { "url": "https://wcs.naver.com/b", "type": "other" },
+      { "url": "https://bc.ad.daum.net/bc", "type": "image" },
+      { "url": "https://analytics.twitter.com/1/i/adsct", "type": "image" },
+      { "url": "https://www.google.com/measurement/1p-conversion/", "type": "xmlhttprequest" },
+      { "url": "https://www.clarity.ms/tag/example", "type": "script" },
+      { "url": "https://www.googletagmanager.com/gtag/js", "type": "script" },
+      { "url": "https://prodregistryv2.org/v1/rgstr", "type": "xmlhttprequest" },
+      { "url": "https://beyondwickedmapping.org/v1/rgstr", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://cdn-segment.class101.net/v1/projects/example/integrations", "type": "xmlhttprequest" },
+      { "url": "https://developers.kakao.com/sdk/js/kakao.min.js", "type": "script" },
+      { "url": "https://connect.facebook.net/ko_KR/sdk.js", "type": "script" },
+      { "url": "https://featureassets.org/v1/initialize", "type": "xmlhttprequest" },
+      { "url": "https://class101.net/_next/static/chunks/main.js", "type": "script" }
+    ],
+    "visible": ["main:has(a[href^='/ko/products/'] img)", "main:has(a[href^='/ko/categories/'])"]
+  },
+  {
+    "page": "https://class101.net/ko/products/684629e4ede458edd4f20d5e",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [
+      { "url": "https://capig.class101.net/events/example", "type": "xmlhttprequest" },
+      { "url": "https://p9d7yl57za5z.cloud.run/events/1", "type": "xmlhttprequest" },
+      { "url": "https://api-segment.class101.net/v1/m", "type": "xmlhttprequest" },
+      { "url": "https://e.notifly.tech/records", "type": "xmlhttprequest" },
+      { "url": "https://otel-collector.class101.net/v1/traces", "type": "other" },
+      { "url": "https://o51867.ingest.us.sentry.io/api/1/envelope/", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://cdn-production-gateway.class101.net/graphql", "type": "xmlhttprequest" },
+      { "url": "https://api.class101.net/api/v1/auth/session/check", "type": "xmlhttprequest" },
+      { "url": "https://api.notifly.tech/sdk-configurations", "type": "xmlhttprequest" }
+    ],
+    "visible": ["main h1", "main:has(a[href^='/ko/creators/'])"]
+  }
+]
