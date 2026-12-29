@@ -12,6 +12,7 @@ const requestTypes = {
   subdocument: RequestType.SubDocument,
   font: RequestType.Font,
   media: RequestType.Media,
+  ping: RequestType.Ping,
   other: RequestType.Other,
 } satisfies Record<Sample['type'], RequestType>;
 

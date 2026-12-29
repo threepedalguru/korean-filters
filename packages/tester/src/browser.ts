@@ -21,6 +21,7 @@ function requestType(type: string): Sample['type'] {
     case 'stylesheet':
     case 'font':
     case 'media':
+    case 'ping':
       return type;
     default:
       return 'other';

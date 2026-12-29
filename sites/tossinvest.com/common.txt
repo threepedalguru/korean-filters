@@ -1,0 +1,3 @@
+! 토스증권 행동·성능 로그
+||wts-lc.tossinvest.com/api/v2/log/bulk^$xhr,domain=www.tossinvest.com
+||wts-lc.tossinvest.com/api/v1/perf-log/bulk^$xhr,domain=www.tossinvest.com

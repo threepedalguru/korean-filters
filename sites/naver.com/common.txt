@@ -1,3 +1,6 @@
+! 카페 클릭 추적
+||cc.naver.com/cc^$ping,domain=cafe.naver.com
+
 flight.naver.com###TextBanner:has([id^="tm_travel_flight_main_text_banner_"])
 flight.naver.com##[class^="rollingBanner_RollingBanner__"]:has([id^="tm_travel_flight_main_rolling_image_banner_"])
 
@@ -25,6 +28,9 @@ m.stock.naver.com###content > [class^="DividingLine_line__"] + [class^="Advertis
 ||ssl.pstatic.net/adimg3.search/imp/nx/power/pc/$image,domain=search.naver.com
 
 search.shopping.naver.com###book_list > ul > li[class*="_type_ad"]:has(a[href^="https://ader.naver.com/v1/"])
+
+! 네이버 증권 PC 세션·성능 로그
+||fe-collector-pinpoint.navercorp.com/api/rum/envelope/DEFAULT/npay-stock-pc^$xhr,domain=stock.naver.com
 
 ! 하단 버드 배너는 웨일 배너와 별도 데이터로 표시된다.
 www.naver.com##.banner_download.type_bird

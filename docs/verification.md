@@ -16,7 +16,7 @@ JSON 객체 하나 또는 객체를 하나 이상 담은 배열을 씁니다. �
 | `visible` | 선택자 문자열 배열입니다. 적용 전에는 하나 이상 일치하고 적용 후에는 일치 개수가 줄지 않아야 합니다. 전후 모두 일치한 요소가 전부 보여야 합니다. |
 | `wblockHide` | `products`를 생략하거나 `wblock`을 포함할 때만 씁니다. 각 선택자 문자열이 해당 페이지의 `wbe lookup` 런타임 `hide` 배열에 정확히 일치해야 합니다. Safari 네이티브 규칙이나 실제 화면은 검사하지 않습니다. |
 
-선택자는 빈 문자열이나 공백만으로 쓸 수 없습니다. 요청 객체에는 `url`과 `type` 문자열이 모두 필요합니다. 요청 호스트는 페이지와 달라도 됩니다. `type`은 `script`, `image`, `stylesheet`, `xmlhttprequest`, `subdocument`, `font`, `media`, `other` 중 하나입니다. `fetch`와 `xhr`은 `xmlhttprequest`로 적으세요.
+선택자는 빈 문자열이나 공백만으로 쓸 수 없습니다. 요청 객체에는 `url`과 `type` 문자열이 모두 필요합니다. 요청 호스트는 페이지와 달라도 됩니다. `type`은 `script`, `image`, `stylesheet`, `xmlhttprequest`, `subdocument`, `font`, `media`, `ping`, `other` 중 하나입니다. `fetch`와 `xhr`은 `xmlhttprequest`로, `navigator.sendBeacon()`은 `ping`으로 적으세요.
 
 ### URL과 개인정보
 

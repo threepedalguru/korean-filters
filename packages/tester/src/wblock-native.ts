@@ -9,9 +9,10 @@ const resourceTypes = {
   subdocument: 'document',
   font: 'font',
   media: 'media',
+  ping: 'ping',
   other: 'other',
 } satisfies Record<Sample['type'], string>;
-const resources = new Set([...Object.values(resourceTypes), 'raw', 'ping', 'websocket']);
+const resources = new Set([...Object.values(resourceTypes), 'raw', 'websocket']);
 
 function object(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);

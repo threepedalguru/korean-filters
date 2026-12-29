@@ -1,5 +1,14 @@
 [
   {
+    "page": "https://cafe.naver.com/",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [{ "url": "https://cc.naver.com/cc", "type": "ping" }],
+    "allow": [
+      { "url": "https://bff.cafe.naver.com/graphql", "type": "xmlhttprequest" },
+      { "url": "https://cc.naver.com/cc", "type": "xmlhttprequest" }
+    ]
+  },
+  {
     "page": "https://flight.naver.com/",
     "products": ["adguard", "ubo", "wblock"],
     "hide": ["#TextBanner", "[class^='rollingBanner_RollingBanner__']"],
@@ -95,6 +104,17 @@
     "products": ["adguard", "ubo", "wblock"],
     "block": [{ "url": "https://www.google.co.kr/ads/ga-audiences", "type": "image" }],
     "allow": [{ "url": "https://ssl.pstatic.net/static/nstore/series/sp_recommend.png", "type": "image" }]
+  },
+  {
+    "page": "https://stock.naver.com/",
+    "products": ["adguard", "ubo", "wblock"],
+    "block": [
+      { "url": "https://fe-collector-pinpoint.navercorp.com/api/rum/envelope/DEFAULT/npay-stock-pc", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://stock.naver.com/api/securityService/integration/price", "type": "xmlhttprequest" },
+      { "url": "https://cc.naver.com/cc", "type": "ping" }
+    ]
   },
   {
     "page": "https://www.naver.com/",

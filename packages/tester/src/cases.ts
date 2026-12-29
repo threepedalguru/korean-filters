@@ -10,6 +10,7 @@ const requestTypes = [
   'subdocument',
   'font',
   'media',
+  'ping',
   'other',
 ] as const;
 

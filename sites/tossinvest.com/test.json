@@ -1,0 +1,12 @@
+{
+  "page": "https://www.tossinvest.com/",
+  "products": ["adguard", "ubo", "wblock"],
+  "block": [
+    { "url": "https://wts-lc.tossinvest.com/api/v2/log/bulk", "type": "xmlhttprequest" },
+    { "url": "https://wts-lc.tossinvest.com/api/v1/perf-log/bulk", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://wts-info-api.tossinvest.com/api/v5/stock-prices", "type": "xmlhttprequest" },
+    { "url": "https://wts-api.tossinvest.com/api/v2/system/trading-hours/integrated", "type": "xmlhttprequest" }
+  ]
+}
