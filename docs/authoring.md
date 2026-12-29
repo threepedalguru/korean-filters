@@ -60,6 +60,8 @@ news.test##[data-ad-slot="article-top"]
 
 필터로 부족할 때만 `script.ts` 최상위에 실행 코드를 둡니다. 빌드가 `@match`를 만들고 `location.hostname`이 폴더명과 정확히 일치할 때만 실행합니다. `www.news.test`는 별도 대상입니다. `document-start`에는 본문이 아직 없을 수 있으므로 DOM이 필요하면 `DOMContentLoaded`를 기다립니다. 보조 함수는 같은 폴더의 `helper.ts`에서 내보내고 `script.ts`에서 `import { apply } from './helper.ts';`처럼 불러옵니다. 보조 파일만으로는 실행되지 않습니다.
 
+`global/script.ts`는 모든 사이트에서 사이트별 `script.ts`보다 먼저 실행됩니다. Ad-Shield 로더를 발견하면 실행 전에 제거하고 사이트의 CSS와 광고 차단 탐지 상태를 복구합니다.
+
 ### 두 자리 번호가 바뀌는 사이트
 
 `sites/toki45.com/hosts.json`의 `"toki{00..99}.com"`은 `toki00.com`부터 `toki99.com`까지를 뜻합니다. 같은 폴더에서 아래처럼 `{{hosts}}`를 쓰면 빌드 시 화면 규칙은 쉼표, 요청 규칙은 `|`로 호스트를 연결합니다. 아래 선택자와 경로는 문법 예시입니다.
