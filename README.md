@@ -21,6 +21,8 @@ korean-filters는 기존 필터가 놓치거나 차단하기 어려운 광고와
 
 유저스크립트 관리자가 설치된 브라우저에서 [GitHub Raw 설치 링크](https://raw.githubusercontent.com/threepedalguru/korean-filters/dist/korean-filters.user.js)나 [jsDelivr 설치 링크](https://cdn.jsdelivr.net/gh/threepedalguru/korean-filters@dist/korean-filters.user.js)를 열고 설치를 승인하세요. 공통 스크립트는 모든 웹사이트에서 실행됩니다. 어느 링크로 설치해도 자동 업데이트에는 GitHub Raw를 사용합니다.
 
+공통 유저스크립트는 Meta 픽셀과 PostHog의 추적을 차단합니다. 사이트 자체 주소로 이벤트를 보내더라도 SDK 설정이나 요청 형식으로 식별할 수 있으면 전송을 막습니다. 사이트 서버에서 직접 보내는 이벤트는 차단하지 못합니다.
+
 ### 업데이트
 
 GitHub Raw는 [jsDelivr의 브랜치 캐시(12시간)](https://github.com/jsdelivr/jsdelivr#caching)보다 변경 사항을 빠르게 반영합니다. 실제 적용 시점은 광고차단기와 유저스크립트 관리자의 갱신 주기에 따라 달라집니다.

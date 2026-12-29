@@ -1,7 +1,6 @@
-// Ad-Shield root block: remove the loader before it runs, restore the site CSS
-// that the loader would have injected, and clear its detection state.
-// Runs on every site; exits without touching pages that have no Ad-Shield loader.
+import './analytics.ts';
 
+// Ad-Shield: remove the loader, restore its CSS and clear detection state.
 import { PROFILE_TABLES } from './adshield-tables.ts';
 
 const AD_HOST =
