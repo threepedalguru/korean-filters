@@ -1,0 +1,2 @@
+{{hosts}}###advertiseMain.pp-container
+/index.php/ajax/hits?*type=update^$xhr,~third-party,domain={{hosts}}

@@ -1,0 +1,30 @@
+[
+  {
+    "page": "https://tvwiki24.com/",
+    "products": ["adguard", "ubo", "wblock"],
+    "hide": ["#advertiseMain .pp-wrap"],
+    "visible": ["#formsearch", "a.img-pic"]
+  },
+  {
+    "page": "https://tvwiki24.com/index.php/vod/type/id/2.html",
+    "hide": ["#advertiseMain .pp-wrap"],
+    "visible": ["a.img-pic"]
+  },
+  {
+    "page": "https://tvwiki24.com/index.php/vod/detail/id/34718.html",
+    "block": [
+      { "url": "https://tvwiki24.com/index.php/ajax/hits?mid=1&id=34718&type=update", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://tvwiki24.com/index.php/ajax/score?mid=1&id=34718", "type": "xmlhttprequest" },
+      { "url": "https://tvwiki24.com/static/js/home.js", "type": "script" }
+    ],
+    "hide": ["#advertiseMain .pp-wrap"],
+    "visible": ["h1", "a.vod-detail-thumb", ".details-play-list"]
+  },
+  {
+    "page": "https://tvwiki24.com/index.php/vod/play/id/34718/sid/1/nid/1.html",
+    "hide": ["#advertiseMain .pp-wrap"],
+    "visible": ["h1", ".details-play-list"]
+  }
+]
