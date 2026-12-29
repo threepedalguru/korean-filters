@@ -1,0 +1,10 @@
+{
+  "page": "https://chatgpt.com/",
+  "block": [
+    { "url": "https://chatgpt.com/ces/v1/rgstr?gz=1", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://chatgpt.com/ces/v1/initialize", "type": "xmlhttprequest" },
+    { "url": "https://chatgpt.com/backend-api/ads-manager/sidebar/opportunity", "type": "xmlhttprequest" }
+  ]
+}
