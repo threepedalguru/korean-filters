@@ -5,6 +5,8 @@ import project from '../../../package.json' with { type: 'json' };
 import { siteHosts } from '../../../scripts/site-hosts.ts';
 import { buildVersion } from '../../../scripts/version.ts';
 
+const updateUrl = `https://raw.githubusercontent.com/threepedalguru/korean-filters/dist/${project.name}.user.js`;
+
 export async function buildUserscript(sites: string, outfile: string) {
   const matches: string[] = [];
   const entry: string[] = [];
@@ -28,6 +30,8 @@ export async function buildUserscript(sites: string, outfile: string) {
 // @name         ${project.name}
 // @namespace    ${project.name}
 // @version      ${buildVersion()}
+// @updateURL    ${updateUrl}
+// @downloadURL  ${updateUrl}
 ${matches.length ? matches.join('\n') : '// @exclude      *'}
 // @run-at       document-start
 // @grant        none

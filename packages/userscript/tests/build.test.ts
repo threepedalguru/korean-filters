@@ -28,6 +28,10 @@ test('empty scripts exclude all pages; each site runs only on its own host', asy
   await buildUserscript(dir, outfile);
   const script = readFileSync(outfile, 'utf8');
   assert.ok(script.startsWith('// ==UserScript=='));
+  const metadata = script.slice(0, script.indexOf('// ==/UserScript=='));
+  const url = 'https://raw.githubusercontent.com/threepedalguru/korean-filters/dist/korean-filters.user.js';
+  assert.equal(/^\/\/ @updateURL\s+(\S+)$/m.exec(metadata)?.[1], url);
+  assert.equal(/^\/\/ @downloadURL\s+(\S+)$/m.exec(metadata)?.[1], url);
   assert.deepEqual(
     [...script.matchAll(/@match\s+(\S+)/g)].map(m => m[1]),
     ['*://one.test/*', '*://two.test/*'],

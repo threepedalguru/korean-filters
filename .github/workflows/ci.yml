@@ -1,6 +1,10 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches-ignore: [dist]
+    tags: ['**']
+  pull_request:
 
 permissions:
   contents: read
@@ -18,3 +22,50 @@ jobs:
       - run: pnpm setup:wbe
       - run: pnpm --filter @korean-filters/tester exec playwright install --with-deps --only-shell chromium
       - run: pnpm check
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: subscriptions
+          if-no-files-found: error
+          path: |
+            dist/adguard.txt
+            dist/wblock.txt
+            dist/ubo.txt
+            dist/korean-filters.user.js
+
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    concurrency: publish-dist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: subscriptions
+          path: ${{ runner.temp }}/subscriptions
+      - name: 검증한 구독 파일 배포
+        run: |
+          main=$(git ls-remote --exit-code origin refs/heads/main)
+          if [[ "${main%%[[:space:]]*}" != "$GITHUB_SHA" ]]; then
+            echo 'main에 새 커밋이 있어 이전 빌드는 배포하지 않습니다.'
+            exit 0
+          fi
+          if git show-ref --verify --quiet refs/remotes/origin/dist; then
+            git switch --track origin/dist
+          else
+            git switch --orphan dist
+          fi
+          files=(adguard.txt wblock.txt ubo.txt korean-filters.user.js)
+          for file in "${files[@]}"; do
+            test -s "$RUNNER_TEMP/subscriptions/$file"
+            cp "$RUNNER_TEMP/subscriptions/$file" .
+          done
+          git add -- "${files[@]}"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "구독 파일 갱신: $GITHUB_SHA"
+          git push origin HEAD:refs/heads/dist
