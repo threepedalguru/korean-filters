@@ -1,0 +1,14 @@
+{
+  "page": "https://www.brandi.co.kr/",
+  "block": [
+    { "url": "https://common.brandi.biz/tracker/event", "type": "xmlhttprequest" },
+    { "url": "https://websdk.appsflyer.com/?st=example", "type": "script" },
+    { "url": "https://t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html", "type": "subdocument" },
+    { "url": "https://t1.kakaocdn.net/adfit/static/kp.js", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://brandi-api.brandi.biz/v1/web/banners", "type": "xmlhttprequest" },
+    { "url": "https://capi.brandi.co.kr/v1/web/products/123/options", "type": "xmlhttprequest" },
+    { "url": "https://developers.kakao.com/sdk/js/kakao.min.js", "type": "script" }
+  ]
+}

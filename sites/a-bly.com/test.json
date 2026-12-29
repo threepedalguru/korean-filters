@@ -1,0 +1,14 @@
+{
+  "page": "https://mobile.a-bly.com/",
+  "block": [
+    { "url": "https://api.a-bly.com/api/v2/goods/123/mid_related_recommend_ad_goods/", "type": "xmlhttprequest" },
+    { "url": "https://api2.amplitude.com/2/httpapi", "type": "ping" },
+    { "url": "https://o123.ingest.sentry.io/api/123/envelope/", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://api.a-bly.com/api/v2/goods/123/recommend_related_goods_by_click_for_today/", "type": "xmlhttprequest" },
+    { "url": "https://api.a-bly.com/api/v2/screens/BEAUTY_DEPARTMENT/", "type": "xmlhttprequest" },
+    { "url": "https://api.a-bly.com/api/v2/popups/", "type": "xmlhttprequest" }
+  ],
+  "visible": ["a[href*=\"/goods/\"]:visible >> nth=0"]
+}

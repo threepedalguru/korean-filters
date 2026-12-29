@@ -1,0 +1,12 @@
+{
+  "page": "https://www.hiver.co.kr/",
+  "block": [
+    { "url": "https://rum.beusable.net/script/example/main.js", "type": "script" },
+    { "url": "https://ba.beusable.net/script/ba/example", "type": "script" },
+    { "url": "https://websdk.appsflyer.com/?st=example", "type": "script" }
+  ],
+  "allow": [
+    { "url": "https://hiver-api.brandi.biz/v1/web/products/personalized", "type": "xmlhttprequest" },
+    { "url": "https://widgets.cre.ma/brandi.co.jp/init.js", "type": "script" }
+  ]
+}

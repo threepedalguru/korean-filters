@@ -1,0 +1,32 @@
+[
+  {
+    "page": "https://www.oliveyoung.co.kr/",
+    "block": [
+      { "url": "https://api.dp.oliveyoung.co.kr/v1/log/event", "type": "xmlhttprequest" },
+      { "url": "https://receiver.ai.oliveyoung.co.kr/rest/logs?data=example", "type": "image" },
+      { "url": "https://www.datadoghq-browser-agent.com/datadog-rum.js", "type": "script" }
+    ],
+    "allow": [
+      { "url": "https://rts.ai.oliveyoung.co.kr/api/stats", "type": "xmlhttprequest" },
+      { "url": "https://rec.ai.oliveyoung.co.kr/rec/p001", "type": "xmlhttprequest" },
+      { "url": "https://www.oliveyoung.co.kr/store/main/getBestList.do", "type": "xmlhttprequest" }
+    ]
+  },
+  {
+    "page": "https://m.oliveyoung.co.kr/",
+    "block": [
+      { "url": "https://api.dp.oliveyoung.co.kr/v1/log/event", "type": "xmlhttprequest" },
+      { "url": "https://receiver.ai.oliveyoung.co.kr/rest/logs?data=example", "type": "image" },
+      { "url": "https://event-api.hackle.io/api/v2/w/events", "type": "xmlhttprequest" },
+      { "url": "https://event-api.hackle.io/api/v2/w/example/events", "type": "ping" },
+      { "url": "https://monitoring.hackle.io/metrics", "type": "ping" },
+      { "url": "https://api2.amplitude.com/2/httpapi", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://sdk-api.hackle.io/api/v1/cohorts", "type": "xmlhttprequest" },
+      { "url": "https://sdk-api.hackle.io/api/v2/workspaces/example/config", "type": "xmlhttprequest" },
+      { "url": "https://rts.ai.oliveyoung.co.kr/api/stat", "type": "xmlhttprequest" },
+      { "url": "https://m.oliveyoung.co.kr/discovery/api/v1/ranking/best-goods", "type": "xmlhttprequest" }
+    ]
+  }
+]

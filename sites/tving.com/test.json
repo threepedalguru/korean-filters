@@ -1,0 +1,25 @@
+{
+  "page": "https://www.tving.com/",
+  "block": [
+    { "url": "https://gw-ad.tving.com/v1/events?ev=impression", "type": "xmlhttprequest" },
+    { "url": "https://tving-tr.moloco.com/rtb/imp", "type": "xmlhttprequest" },
+    { "url": "https://gw.tving.com/ad/display-ads/banner", "type": "xmlhttprequest" },
+    { "url": "https://gw.tving.com/ad/outstream", "type": "xmlhttprequest" },
+    { "url": "https://mas.tving.com/example/creative/banner.png", "type": "image" },
+    { "url": "https://event.hackle.io/api/v2/w/events", "type": "xmlhttprequest" },
+    { "url": "https://t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html", "type": "subdocument" },
+    { "url": "https://api2.amplitude.com/2/httpapi", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://gw.tving.com/bff/web/v3/schedule/example", "type": "xmlhttprequest" },
+    { "url": "https://gw.tving.com/bff/web/v3/boot/popup/module", "type": "xmlhttprequest" },
+    { "url": "https://image.tving.com/ntgs/contents/example.jpg", "type": "image" },
+    { "url": "https://client-sdk.hackle.io/api/v1/user-targets", "type": "xmlhttprequest" }
+  ],
+  "hide": ["img[src*=\"mas.tving.com/\"][src*=\"/creative/\"]"],
+  "visible": [
+    "main",
+    "nav",
+    "a[href*=\"/content\"]:visible >> nth=0"
+  ]
+}

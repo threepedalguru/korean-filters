@@ -1,0 +1,11 @@
+{
+  "page": "https://www.coupang.com/",
+  "block": [
+    { "url": "https://ljc.coupang.com/api/v3/web/submit?market=example", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://www.coupang.com/n-api/recommend/feeds", "type": "xmlhttprequest" },
+    { "url": "https://www.coupang.com/n-api/homeunit/LINE_BANNER", "type": "xmlhttprequest" },
+    { "url": "https://www.coupang.com/m/r", "type": "xmlhttprequest" }
+  ]
+}

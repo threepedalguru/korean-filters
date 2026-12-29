@@ -1,0 +1,10 @@
+{
+  "page": "https://lgestore.co.kr/",
+  "block": [
+    { "url": "https://lgestore.co.kr/backpg/add_visit_log.cm", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://lgestore.co.kr/_/fo-shopping/add-to-cart.magnet.json", "type": "xmlhttprequest" },
+    { "url": "https://lgestore.co.kr/_/fo-chat/index.magnet.json", "type": "xmlhttprequest" }
+  ]
+}

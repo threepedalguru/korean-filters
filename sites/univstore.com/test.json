@@ -1,0 +1,13 @@
+{
+  "page": "https://www.univstore.com/",
+  "block": [
+    { "url": "https://web-api.univstore.com/api/v1/banners/impression", "type": "xmlhttprequest" },
+    { "url": "https://www.univstore.com/mp/track?verbose=1", "type": "xmlhttprequest" },
+    { "url": "https://event-api.univstore.com/api/v1/events", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://web-api.univstore.com/api/v1/banners/main", "type": "xmlhttprequest" },
+    { "url": "https://web-api.univstore.com/api/v1/popup-banners", "type": "xmlhttprequest" },
+    { "url": "https://web-api.univstore.com/api/v2/storefront/main-tabs", "type": "xmlhttprequest" }
+  ]
+}

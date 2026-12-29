@@ -1,0 +1,12 @@
+{
+  "page": "https://www.coupangplay.com/",
+  "block": [
+    { "url": "https://ljc.coupang.com/api/v3/web/submit", "type": "xmlhttprequest" },
+    { "url": "https://obs.coupangstreaming.com/web/collect", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://www.coupangplay.com/api/playback/play", "type": "xmlhttprequest" },
+    { "url": "https://www.coupangplay.com/api/discover/v3/discover/feed/reco", "type": "xmlhttprequest" },
+    { "url": "https://www.coupangplay.com/api/abtest", "type": "xmlhttprequest" }
+  ]
+}

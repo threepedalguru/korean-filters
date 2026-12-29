@@ -1,0 +1,2 @@
+||asset.ads.cxp.musinsa.com/ad-assets/$image,domain=www.musinsa.com
+www.musinsa.com##div[data-ad-tracking]:has(> a > img[src^="https://asset.ads.cxp.musinsa.com/ad-assets/"])

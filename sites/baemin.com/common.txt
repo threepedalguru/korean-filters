@@ -1,0 +1,3 @@
+||gw-api-mart.baemin.com/front-api/v1/abtest/log^$xhr,domain=mart.baemin.com
+||gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_$xhr,domain=mart.baemin.com
+||weblog.woowa.in/v2/jsonlog/log-ceo-site/RELEASE^$xhr,domain=ceo.baemin.com

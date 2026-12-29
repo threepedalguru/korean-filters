@@ -1,0 +1,36 @@
+[
+  {
+    "page": "https://mart.baemin.com/",
+    "block": [
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/abtest/log", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_CATEGORY_TREE_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_MAIN_BOTTOM_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_ALL_FLOATINGSIDEBAR_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_MAIN_MID_01_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_MAIN_MID_02_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_MAIN_MID_03_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_MAIN_MID_04_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/ad/inventories/BMMART_GOODS_DETAIL_PC?deviceType=PC", "type": "xmlhttprequest" },
+      { "url": "https://o123.ingest.sentry.io/api/123/envelope/", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://gw-api-mart.baemin.com/front-api/v2/abtest/decision", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v2/abtest/feature-flags/decision", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v2/front/target/inventory", "type": "xmlhttprequest" },
+      { "url": "https://gw-api-mart.baemin.com/front-api/v1/recommend-goods/pdp", "type": "xmlhttprequest" }
+    ],
+    "visible": ["a[href*=\"/goods/\"]:visible >> nth=0"]
+  },
+  {
+    "page": "https://ceo.baemin.com/",
+    "block": [
+      { "url": "https://weblog.woowa.in/v2/jsonlog/log-ceo-site/RELEASE", "type": "xmlhttprequest" },
+      { "url": "https://o123.ingest.sentry.io/api/123/envelope/", "type": "xmlhttprequest" }
+    ],
+    "allow": [
+      { "url": "https://ceo-square-api.baemin.com/api/ceo/v1/marketingPopup/today", "type": "xmlhttprequest" },
+      { "url": "https://ceo-square-api.baemin.com/v2/banner", "type": "xmlhttprequest" },
+      { "url": "https://ceo-square-api.baemin.com/v1/slot/findSlotData", "type": "xmlhttprequest" }
+    ]
+  }
+]

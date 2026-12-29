@@ -1,0 +1,1 @@
+||api.a-bly.com/api/v2/goods/*/mid_related_recommend_ad_goods/$xhr,domain=m.a-bly.com|mobile.a-bly.com

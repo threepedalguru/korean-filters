@@ -1,0 +1,1 @@
+||collect.lge.co.kr/api/v1/track^$xhr,domain=www.lge.co.kr

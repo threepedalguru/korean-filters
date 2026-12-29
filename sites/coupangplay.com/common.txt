@@ -1,0 +1,1 @@
+||obs.coupangstreaming.com/web/collect^$xhr,domain=www.coupangplay.com

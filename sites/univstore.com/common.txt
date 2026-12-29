@@ -1,0 +1,3 @@
+||web-api.univstore.com/api/v1/banners/impression^$xhr,domain=www.univstore.com
+||www.univstore.com/mp/track^$xhr,domain=www.univstore.com
+||event-api.univstore.com/api/v1/events^$xhr,domain=www.univstore.com

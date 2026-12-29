@@ -1,0 +1,10 @@
+{
+  "page": "https://www.lge.co.kr/",
+  "block": [
+    { "url": "https://collect.lge.co.kr/api/v1/track", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://apiv2.lge.co.kr/displaysvc/ajax/v1/home-main/recommendation-product-list", "type": "xmlhttprequest" },
+    { "url": "https://www.lge.co.kr/shop/commonModule/miniCart.lgajax", "type": "xmlhttprequest" }
+  ]
+}

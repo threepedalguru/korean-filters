@@ -1,0 +1,1 @@
+||common.brandi.biz/tracker/event^$xhr,domain=www.brandi.co.kr

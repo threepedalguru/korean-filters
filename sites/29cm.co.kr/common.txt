@@ -1,0 +1,2 @@
+! sendBeacon과 XHR로 같은 경로에 보낸다.
+||dataplatform-collector.29cm.co.kr/api/track^$ping,xhr,domain=www.29cm.co.kr

@@ -1,0 +1,17 @@
+{
+  "page": "https://www.musinsa.com/",
+  "block": [
+    { "url": "https://asset.ads.cxp.musinsa.com/ad-assets/example/1/banner.jpg", "type": "image" }
+  ],
+  "allow": [
+    { "url": "https://api.musinsa.com/api2/hm/v16/pans/recommend", "type": "xmlhttprequest" },
+    { "url": "https://api.musinsa.com/api2/campaign/event-banners/v1/home_header_checkin", "type": "xmlhttprequest" },
+    { "url": "https://image.msscdn.net/images/goods_img/example.jpg", "type": "image" }
+  ],
+  "hide": ["div[data-ad-tracking]:has(> a > img[src^=\"https://asset.ads.cxp.musinsa.com/ad-assets/\"])"],
+  "visible": [
+    "main",
+    "a[href*=\"/products/\"]:visible >> nth=0",
+    "[class*=\"UIQuickMenuHighlight__ViewAllItem\"]:visible >> nth=0"
+  ]
+}

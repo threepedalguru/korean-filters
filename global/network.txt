@@ -36,6 +36,8 @@
 ||nam.veta.naver.com/nac/2^$xhr
 ||t1.daumcdn.net/adfit/static/kp.js^$script
 ||t1.kakaocdn.net/kas/static/kp.js^$script
+||t1.kakaocdn.net/adfit/static/kp.js^$script
+||t1.kakaocdn.net/kas/static/third-party/cookie/ct2.html^$subdocument
 ||bc.ds.kakao.com/bc^
 ||bc.ad.daum.net/bc^$image
 ||connect.facebook.net/*/fbevents.js^$script
@@ -54,22 +56,36 @@
 ||c.bing.com/c.gif^$image
 ||static.chartbeat.com/js/chartbeat.js^$script
 ||rum.beusable.net/load/$script
+||rum.beusable.net/script/$script
+||ba.beusable.net/script/ba/$script
+||websdk.appsflyer.com/?st=$script
 ||fs.bizspring.net/insight/$script
 ||cdn.nhnace.com/libs/aceat.js^$script
 ||cdn.evgnet.com/beacon/$script,domain=www.chosun.com|www.edaily.co.kr
 ||evergage.com/api2/event/$xhr,domain=www.chosun.com|www.edaily.co.kr
 ||analytics.edaily.co.kr/matomo.js^$script,domain=isplus.com|www.edaily.co.kr
 ||analytics.edaily.co.kr/matomo.php^$domain=isplus.com|www.edaily.co.kr
+||www.datadoghq-browser-agent.com/datadog-rum.js^$script
 
 ! SDK 초기화와 기능 설정은 유지하고 이벤트·성능 보고만 차단한다.
 ||prodregistryv2.org/v1/rgstr^
 ||beyondwickedmapping.org/v1/rgstr^
 ||e.notifly.tech/records^$xhr
+||api2.amplitude.com/2/httpapi^$ping,xhr
+||event.hackle.io/api/v2/w/events^$xhr
+||event-api.hackle.io/api/v2/w/events^$xhr
+||event-api.hackle.io/api/v2/w/*/events^$ping,xhr
+||monitoring.hackle.io/metrics^$ping
+||events.launchdarkly.com/events/diagnostic/$xhr
+||ingest.sentry.io/api/*/envelope/$xhr
 ||ingest.us.sentry.io/api/*/envelope/$xhr
 ||browser-intake-datadoghq.com/api/v2/rum^
 ||browser-intake-datadoghq.com/api/v2/logs^
 ||static.cloudflareinsights.com/beacon.min.js^$script
 ||s.go-mpulse.net/boomerang/$script
+
+! 쿠팡과 쿠팡플레이가 공유하는 행동 로그
+||ljc.coupang.com/api/v3/web/submit^$xhr,domain=www.coupang.com|www.coupangplay.com
 
 ! 디스플레이 광고. 보상형 광고와 추천 콘텐츠가 섞이는 로더는 적용 사이트를 한정한다.
 ||ad.ad4989.co.kr/cgi-bin/PelicanC.dll^$script,subdocument

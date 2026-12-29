@@ -1,0 +1,5 @@
+||gw-ad.tving.com/v1/events^$xhr,domain=www.tving.com
+||tving-tr.moloco.com/rtb/imp^$xhr,domain=www.tving.com
+||gw.tving.com/ad/display-ads/banner^$xhr,domain=www.tving.com
+||gw.tving.com/ad/outstream^$xhr,domain=www.tving.com
+||mas.tving.com/*/creative/$image,domain=www.tving.com

@@ -1,0 +1,2 @@
+||api.dp.oliveyoung.co.kr/v1/log/event^$xhr,domain=m.oliveyoung.co.kr|www.oliveyoung.co.kr
+||receiver.ai.oliveyoung.co.kr/rest/logs^$image,domain=m.oliveyoung.co.kr|www.oliveyoung.co.kr

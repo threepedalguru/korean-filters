@@ -1,0 +1,10 @@
+{
+  "page": "https://my.smartthings.com/",
+  "block": [
+    { "url": "https://events.launchdarkly.com/events/diagnostic/example", "type": "xmlhttprequest" }
+  ],
+  "allow": [
+    { "url": "https://app.launchdarkly.com/sdk/evalx/example/contexts/example", "type": "xmlhttprequest" },
+    { "url": "https://clientstream.launchdarkly.com/eval/example/example", "type": "other" }
+  ]
+}
